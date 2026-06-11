@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "deploy": "npx wrangler pages deploy out --project-name=scroll-museum-cg",
+    "deploy:pages": "npx wrangler pages deploy out --project-name=scroll-museum-cg",
     "start": "next start",
     "lint": "eslint"
   },
