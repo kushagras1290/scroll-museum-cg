@@ -2,6 +2,11 @@
 
 Production-oriented Next.js implementation built from `Scroll Museum Technical Documentation.docx` and the supplied `stitch_the_digital_reliquary.zip`.
 
+## Live Links
+
+- Production site: https://scroll-museum-cg.pages.dev
+- GitHub repository: https://github.com/kushagras1290/scroll-museum-cg
+
 ## What Is Built
 
 - Cinematic scroll-first homepage with stitched museum visuals.
@@ -32,7 +37,10 @@ npm run build
 
 ## Production Notes
 
-- Deploy target: Vercel or any Next.js-compatible Node host.
+- Deploy target: Cloudflare Pages static export.
+- Cloudflare Pages build command: `npm run build`.
+- Cloudflare Pages output directory: `out`.
+- Production branch: `master`.
 - Add persistent storage before using guestbook, likes, admin publishing, or moderation in production.
 - Good backend choices: Supabase or Neon Postgres with Prisma/Drizzle.
 - Protect `/admin` with Clerk, Auth.js, or Supabase Auth and enforce an `ADMIN` role on the server.
