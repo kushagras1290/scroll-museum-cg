@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Heatmap Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@400;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#001a1a",
+                      "surface-variant": "#1e1e30",
+                      "tertiary-fixed-dim": "#ffe04a",
+                      "surface-container-low": "#111118",
+                      "surface-container-lowest": "#0a0a12",
+                      "surface-bright": "#1a1a2e",
+                      "secondary-container": "#004d3d",
+                      "on-tertiary": "#1a1000",
+                      "on-error": "#1a0000",
+                      "on-primary-fixed-variant": "#8c0038",
+                      "tertiary-fixed": "#fff0c0",
+                      "tertiary-container": "#665200",
+                      "on-background": "#e8e0f0",
+                      "tertiary": "#ffe04a",
+                      "error-container": "#3d0f0f",
+                      "surface-container": "#141422",
+                      "on-primary": "#1a0010",
+                      "on-secondary-container": "#c0fff4",
+                      "inverse-on-surface": "#0a0a12",
+                      "error": "#ff4444",
+                      "on-tertiary-fixed": "#1a1000",
+                      "on-secondary": "#001a1a",
+                      "primary": "#ff2d78",
+                      "outline": "#5a5068",
+                      "inverse-primary": "#8c0038",
+                      "primary-fixed-dim": "#ff80aa",
+                      "surface-container-high": "#1e1e30",
+                      "surface": "#0f0f1a",
+                      "inverse-surface": "#e8e0f0",
+                      "primary-container": "#b3004e",
+                      "background": "#0a0a12",
+                      "secondary-fixed-dim": "#00e6b8",
+                      "surface-container-highest": "#28283e",
+                      "outline-variant": "#302840",
+                      "on-primary-container": "#ffe0ec",
+                      "on-surface-variant": "#a098b0",
+                      "on-surface": "#e8e0f0",
+                      "surface-tint": "#ff2d78",
+                      "on-tertiary-fixed-variant": "#665200",
+                      "secondary-fixed": "#c0fff4",
+                      "secondary": "#00ffcc",
+                      "on-tertiary-container": "#fff0c0",
+                      "primary-fixed": "#ffe0ec",
+                      "on-secondary-fixed-variant": "#004d4d",
+                      "on-primary-fixed": "#3d0020",
+                      "on-error-container": "#ffa0a0",
+                      "surface-dim": "#0f0f1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Sora", "sans-serif"
+                      ],
+                      "display": [
+                              "Sora", "sans-serif"
+                      ],
+                      "body": [
+                              "Inter", "sans-serif"
+                      ],
+                      "label": [
+                              "Space Grotesk", "sans-serif"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+      </script>
+<style>
+        /* Neon Glow Utilities */
+        .glow-text-primary { text-shadow: 0 0 8px currentColor; }
+        .glow-text-secondary { text-shadow: 0 0 8px currentColor; }
+        .glow-text-tertiary { text-shadow: 0 0 8px currentColor; }
+        
+        .glow-box-primary { box-shadow: 0 0 16px rgba(255, 45, 120, 0.4); }
+        .glow-border-primary { 
+            border: 1px solid rgba(255, 45, 120, 0.5); 
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1); 
+        }
+        
+        .glow-border-secondary {
+            border: 1px solid rgba(0, 255, 204, 0.5);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1);
+        }
+
+        /* Base Setup */
+        body {
+            background-color: #0a0a12;
+            color: #e8e0f0;
+            background-image: 
+                linear-gradient(rgba(30, 30, 48, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 30, 48, 0.3) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #302840;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff2d78;
+        }
+    </style>
+</head>
+<body class="font-body overflow-hidden h-screen w-screen flex">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.05)] flex flex-col h-full py-6 z-40">
+<!-- Brand -->
+<div class="px-6 mb-10 flex items-center gap-4">
+<img alt="Admin Avatar" class="w-10 h-10 rounded-full border border-primary/50 shadow-[0_0_10px_rgba(255,45,120,0.5)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmP83FSSApe-TAE4DoDJRg0q_DURDkn-8bzwmJOY6UydPBRi0UpJXeVLyCrnUGd7sFyIommlckqKWvOgC7q30YEoC715Sak6dCNAODWeeWxMmNa81QTcflyvz4xhwZrauuF-ii6q6InO5yY9gJyExr1JKtT2O0tCf9nrRy3ilZCI9bmbrlScJAAmLjrcV6Ibb2M_FVcra76HJJdBoL1fQa7nZ9strGzNVFf59qJJXmx0oIWIqiKzyt5Bha4PClcybxGyyiglmvacH-"/>
+<div>
+<h1 class="text-xl font-headline font-bold tracking-wider text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">Scroll Museum</h1>
+<p class="text-sm font-label text-on-surface-variant">Curator Portal</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto px-2 space-y-2">
+<!-- Active: Overview -->
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 border-r-2 border-primary shadow-[0_0_15px_rgba(255,45,120,0.3)] transition-all duration-300 ease-in-out font-label group rounded-l" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300 transition-all duration-300 ease-in-out font-label group rounded" href="#">
+<span class="material-symbols-outlined">museum</span>
+<span>Exhibits</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300 transition-all duration-300 ease-in-out font-label group rounded" href="#">
+<span class="material-symbols-outlined">collections_bookmark</span>
+<span>Collections</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300 transition-all duration-300 ease-in-out font-label group rounded" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Guestbook</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300 transition-all duration-300 ease-in-out font-label group rounded" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</div>
+<!-- CTA -->
+<div class="px-6 mt-6">
+<button class="w-full py-3 px-4 bg-surface-container rounded border border-primary/50 text-primary font-headline font-bold text-sm tracking-wide hover:bg-primary/10 transition-all duration-300 glow-border-primary hover:glow-box-primary flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Exhibit
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col h-screen relative">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 flex justify-between items-center h-16 px-8">
+<div class="hidden">
+<span class="text-primary font-bold font-headline">Scroll Museum</span>
+</div>
+<div class="flex-1 max-w-md">
+<!-- Search on Left -->
+<div class="relative group focus-within:ring-1 focus-within:ring-secondary/50 rounded transition-all">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-secondary transition-colors">search</span>
+<input class="w-full bg-surface-container-high border-b border-outline-variant/50 focus:border-secondary text-on-surface py-2 pl-10 pr-4 rounded-t focus:outline-none focus:ring-0 font-label text-sm transition-colors focus:bg-surface-container-highest" placeholder="Search sectors or exhibits..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6 ml-auto">
+<button class="text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Canvas Area -->
+<div class="flex-1 mt-16 p-6 flex gap-6 overflow-hidden">
+<!-- 3D Map Area (Wireframe Floorplan) -->
+<div class="flex-1 relative rounded-xl bg-surface-container-low border border-outline-variant/30 overflow-hidden flex flex-col glow-border-secondary">
+<div class="absolute top-4 left-4 z-10 flex items-center gap-3">
+<h2 class="font-headline font-bold text-xl text-secondary glow-text-secondary">Live Heatmap</h2>
+<span class="flex h-3 w-3 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+</div>
+<!-- Controls overlay -->
+<div class="absolute bottom-4 right-4 z-10 flex flex-col gap-2 bg-surface/80 backdrop-blur-md p-2 rounded border border-outline-variant/50">
+<button class="w-8 h-8 flex items-center justify-center text-on-surface hover:text-secondary hover:bg-surface-variant rounded transition-colors"><span class="material-symbols-outlined text-sm">add</span></button>
+<button class="w-8 h-8 flex items-center justify-center text-on-surface hover:text-secondary hover:bg-surface-variant rounded transition-colors"><span class="material-symbols-outlined text-sm">remove</span></button>
+<div class="h-px bg-outline-variant/50 my-1"></div>
+<button class="w-8 h-8 flex items-center justify-center text-on-surface hover:text-secondary hover:bg-surface-variant rounded transition-colors"><span class="material-symbols-outlined text-sm">3d_rotation</span></button>
+</div>
+<!-- Fake 3D Wireframe Canvas -->
+<div class="w-full h-full relative" style="perspective: 1000px;">
+<div class="absolute inset-0 flex items-center justify-center transform rotate-x-[60deg] rotate-z-[-30deg] scale-110 transform-origin-center transition-transform duration-1000">
+<!-- Floor grid -->
+<div class="w-[800px] h-[800px] border border-secondary/30 relative" style="background-image: linear-gradient(rgba(0, 255, 204, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 204, 0.1) 1px, transparent 1px); background-size: 50px 50px;">
+<!-- Rooms / Zones -->
+<div class="absolute top-[100px] left-[100px] w-[200px] h-[300px] border-2 border-secondary/50 bg-secondary/5 flex items-center justify-center">
+<span class="font-label text-secondary/50 text-xs">Atrium</span>
+</div>
+<!-- High Traffic Blob -->
+<div class="absolute top-[150px] left-[150px] w-[100px] h-[100px] rounded-full bg-primary/40 blur-xl mix-blend-screen animate-pulse"></div>
+<div class="absolute top-[170px] left-[170px] w-[60px] h-[60px] rounded-full bg-primary/60 blur-md mix-blend-screen"></div>
+<!-- Sector 7G -->
+<div class="absolute top-[100px] left-[350px] w-[300px] h-[200px] border-2 border-primary/50 bg-primary/5 flex items-center justify-center shadow-[inset_0_0_20px_rgba(255,45,120,0.1)]">
+<span class="font-label text-primary/80 text-xs glow-text-primary">Sector 7G</span>
+</div>
+<!-- Severe Traffic Blob -->
+<div class="absolute top-[120px] left-[400px] w-[150px] h-[150px] rounded-full bg-tertiary/40 blur-2xl mix-blend-screen animate-pulse" style="animation-duration: 2s;"></div>
+<div class="absolute top-[140px] left-[420px] w-[100px] h-[100px] rounded-full bg-primary/70 blur-xl mix-blend-screen animate-pulse" style="animation-duration: 1.5s;"></div>
+<div class="absolute top-[160px] left-[440px] w-[50px] h-[50px] rounded-full bg-white/80 blur-md mix-blend-screen"></div>
+<div class="absolute top-[350px] left-[350px] w-[300px] h-[250px] border-2 border-secondary/30 bg-secondary/5 flex items-center justify-center">
+<span class="font-label text-secondary/50 text-xs">Modern Art</span>
+</div>
+<!-- Medium Traffic Blob -->
+<div class="absolute top-[400px] left-[400px] w-[120px] h-[120px] rounded-full bg-secondary/30 blur-xl mix-blend-screen"></div>
+<div class="absolute top-[420px] left-[420px] w-[60px] h-[60px] rounded-full bg-secondary/50 blur-md mix-blend-screen"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Info Panel (Bento Grid Style) -->
+<aside class="w-80 flex flex-col gap-4 overflow-y-auto pr-2 pb-6">
+<!-- Status Card -->
+<div class="bg-surface-container rounded-xl p-5 border border-outline-variant/30 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary/10 rounded-bl-full blur-xl group-hover:bg-primary/20 transition-colors"></div>
+<h3 class="font-headline font-semibold text-on-surface mb-1">Current Occupancy</h3>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="text-4xl font-display font-bold text-primary glow-text-primary">1,428</span>
+<span class="text-sm font-label text-on-surface-variant">/ 2,000 max</span>
+</div>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[71%] shadow-[0_0_8px_rgba(255,45,120,0.8)]"></div>
+</div>
+</div>
+<!-- Active Sectors List -->
+<div class="bg-surface-container rounded-xl border border-outline-variant/30 flex-1 flex flex-col">
+<div class="p-5 border-b border-outline-variant/30">
+<h3 class="font-headline font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">sensors</span>
+                            Active Sectors
+                        </h3>
+</div>
+<div class="flex-1 overflow-y-auto p-3 space-y-2">
+<!-- Critical Item -->
+<div class="p-3 rounded-lg bg-surface-bright border border-primary/40 flex flex-col gap-2 relative overflow-hidden group hover:bg-surface-container-highest transition-colors cursor-pointer">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary glow-box-primary"></div>
+<div class="flex justify-between items-start">
+<span class="font-label font-bold text-on-surface">Sector 7G</span>
+<span class="text-xs font-label px-2 py-0.5 rounded bg-primary/20 text-primary border border-primary/30">Critical</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-sm font-body text-on-surface-variant">Contemporary Wing</span>
+<span class="text-lg font-display text-primary">450 <span class="text-xs text-on-surface-variant">pax</span></span>
+</div>
+</div>
+<!-- High Item -->
+<div class="p-3 rounded-lg bg-surface border border-tertiary/30 flex flex-col gap-2 hover:bg-surface-bright transition-colors cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="font-label font-bold text-on-surface">Atrium</span>
+<span class="text-xs font-label px-2 py-0.5 rounded bg-tertiary/20 text-tertiary border border-tertiary/30">High</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-sm font-body text-on-surface-variant">Main Entrance</span>
+<span class="text-lg font-display text-tertiary">320 <span class="text-xs text-on-surface-variant">pax</span></span>
+</div>
+</div>
+<!-- Normal Item -->
+<div class="p-3 rounded-lg bg-surface border border-secondary/20 flex flex-col gap-2 hover:bg-surface-bright transition-colors cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="font-label font-bold text-on-surface">Modern Art</span>
+<span class="text-xs font-label px-2 py-0.5 rounded bg-secondary/10 text-secondary border border-secondary/20">Normal</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-sm font-body text-on-surface-variant">North Hall</span>
+<span class="text-lg font-display text-secondary">156 <span class="text-xs text-on-surface-variant">pax</span></span>
+</div>
+</div>
+<!-- Normal Item -->
+<div class="p-3 rounded-lg bg-surface border border-secondary/20 flex flex-col gap-2 hover:bg-surface-bright transition-colors cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="font-label font-bold text-on-surface">Sculpture Garden</span>
+<span class="text-xs font-label px-2 py-0.5 rounded bg-secondary/10 text-secondary border border-secondary/20">Normal</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-sm font-body text-on-surface-variant">Exterior</span>
+<span class="text-lg font-display text-secondary">89 <span class="text-xs text-on-surface-variant">pax</span></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Alert Mini Card -->
+<div class="bg-error-container/20 rounded-xl p-4 border border-error/30 flex items-start gap-3">
+<span class="material-symbols-outlined text-error mt-0.5">warning</span>
+<div>
+<h4 class="font-label font-semibold text-error text-sm mb-1">Congestion Warning</h4>
+<p class="text-xs font-body text-on-surface-variant leading-relaxed">Sector 7G exceeding optimal capacity by 15%. Consider redirecting guided tours.</p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</body></html>

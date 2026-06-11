@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Legacy Key - Scroll Museum</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700;800&amp;family=Space+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from Design System -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+                    "on-primary-fixed": "#3d0020",
+                    "on-tertiary-container": "#fff0c0",
+                    "on-secondary-container": "#c0fff4",
+                    "secondary-container": "#004d3d",
+                    "primary-fixed-dim": "#ff80aa",
+                    "primary-container": "#b3004e",
+                    "outline": "#5a5068",
+                    "surface-container-low": "#111118",
+                    "tertiary-fixed": "#fff0c0",
+                    "surface-tint": "#ff2d78",
+                    "surface-container-high": "#1e1e30",
+                    "on-secondary": "#001a1a",
+                    "on-primary-fixed-variant": "#8c0038",
+                    "secondary": "#00ffcc",
+                    "surface-container-lowest": "#0a0a12",
+                    "on-surface-variant": "#a098b0",
+                    "secondary-fixed": "#c0fff4",
+                    "inverse-primary": "#8c0038",
+                    "surface-variant": "#1e1e30",
+                    "surface-container": "#141422",
+                    "on-surface": "#e8e0f0",
+                    "on-tertiary": "#1a1000",
+                    "tertiary": "#ffe04a",
+                    "inverse-on-surface": "#0a0a12",
+                    "tertiary-container": "#665200",
+                    "on-error": "#1a0000",
+                    "background": "#0a0a12",
+                    "surface-bright": "#1a1a2e",
+                    "on-background": "#e8e0f0",
+                    "secondary-fixed-dim": "#00e6b8",
+                    "primary": "#ff2d78",
+                    "on-primary-container": "#ffe0ec",
+                    "on-error-container": "#ffa0a0",
+                    "primary-fixed": "#ffe0ec",
+                    "on-tertiary-fixed-variant": "#665200",
+                    "inverse-surface": "#e8e0f0",
+                    "surface-dim": "#0f0f1a",
+                    "error-container": "#3d0f0f",
+                    "on-secondary-fixed-variant": "#004d4d",
+                    "tertiary-fixed-dim": "#ffe04a",
+                    "surface-container-highest": "#28283e",
+                    "error": "#ff4444",
+                    "on-primary": "#1a0010",
+                    "outline-variant": "#302840",
+                    "on-tertiary-fixed": "#1a1000",
+                    "on-secondary-fixed": "#001a1a",
+                    "surface": "#0f0f1a"
+            },
+            borderRadius: {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            fontFamily: {
+                    "headline": ["Sora"],
+                    "display": ["Sora"],
+                    "body": ["Inter"],
+                    "label": ["Space Grotesk"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Custom Utilities for Neon Tokyo Theme */
+        .neon-text-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-text-secondary { text-shadow: 0 0 8px currentColor; }
+        .neon-text-tertiary { text-shadow: 0 0 8px currentColor; }
+        
+        .neon-border-primary {
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+        .neon-border-secondary {
+            border: 1px solid rgba(0, 255, 204, 0.5);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1);
+        }
+
+        .neon-hover-btn:hover {
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4);
+            border-color: rgba(255, 45, 120, 0.8);
+        }
+        
+        .glass-panel {
+            background: rgba(20, 20, 34, 0.7); /* surface-container with opacity */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Hex background canvas */
+        #hex-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .content-layer {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-screen overflow-x-hidden">
+<!-- Interactive Hex Background -->
+<canvas id="hex-canvas"></canvas>
+<!-- App Shell: SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.05)] py-6 z-50">
+<!-- Header -->
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center border border-outline-variant/50 overflow-hidden">
+<img alt="Admin Avatar" class="w-full h-full object-cover" data-alt="A futuristic, cyberpunk-style portrait of a digital curator. Dark moody lighting with subtle neon pink and cyan rim lights. The subject wears tech-wear inspired clothing. Background is a blurred dark server room. High fidelity, cinematic framing, moody atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEmjNNpws9L9bUCfbt_gmpYlgFAD1loi8onsQGygkYw6uWvINrvJuBMdMUOee-lGxi4RcukAWqVUbLPo1wWMbfI2UK-_TqzRbbXWyUh2cP_1qJeLCpZY2cpo5ksnG8_2ZAxhBToi6lEuwMrZgLUOBvcc3ZZEH8grcSI98PPWpOnjlxhYkSfEcAp3uod4wW7TL9zFAz46qXW5Z4dI8PgV1QBmjvthEWG14JPxH7SspBpqUeg4kNghzPz-bUAaRy93lVfLuiKlWC_Nl_"/>
+</div>
+<div>
+<h1 class="text-xl font-headline font-bold tracking-wider text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">Scroll Museum</h1>
+<p class="text-xs font-label text-on-surface-variant">Curator Portal</p>
+</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<ul class="flex flex-col gap-1 px-2 flex-grow">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label">Overview</span>
+</a>
+</li>
+<li>
+<!-- ACTIVE STATE: Context is a deep-dive on a specific artifact/hash -->
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 border-r-2 border-primary shadow-[0_0_15px_rgba(255,45,120,0.3)] rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="museum" data-weight="fill" style="font-variation-settings: 'FILL' 1;">museum</span>
+<span class="font-label">Exhibits</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="collections_bookmark">collections_bookmark</span>
+<span class="font-label">Collections</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label">Guestbook</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label">Settings</span>
+</a>
+</li>
+</ul>
+<!-- CTA -->
+<div class="px-4 mt-auto">
+<button class="w-full py-3 bg-surface-container border border-outline-variant/50 text-primary font-label rounded-lg transition-all duration-300 hover:bg-surface-variant/50 hover:text-secondary neon-hover-btn flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Exhibit
+            </button>
+</div>
+</nav>
+<!-- App Shell: TopAppBar -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] z-40 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 flex justify-between items-center h-16 px-8">
+<!-- Search (Left) -->
+<div class="flex-1 max-w-md">
+<div class="relative group focus-within:ring-1 focus-within:ring-secondary/50 rounded-lg transition-all">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-secondary transition-colors">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant/50 rounded-lg py-2 pl-10 pr-4 text-on-surface font-body placeholder-on-surface-variant/50 focus:outline-none focus:border-secondary/50 focus:bg-surface-container transition-colors" placeholder="Search archives..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary transition-all relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full shadow-[0_0_5px_rgba(255,45,120,0.8)]"></span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-0 md:ml-64 pt-24 px-6 md:px-12 pb-12 content-layer">
+<!-- Header Section -->
+<div class="mb-10 max-w-4xl">
+<div class="flex items-center gap-2 mb-4 text-secondary font-label text-sm tracking-widest uppercase opacity-80">
+<span class="material-symbols-outlined text-sm">memory</span>
+<span>Artifact / 0x0001</span>
+</div>
+<h2 class="text-5xl md:text-7xl font-headline font-bold text-on-surface mb-4 tracking-tight">
+                The <span class="text-primary neon-text-primary">Legacy Key</span>
+</h2>
+<p class="text-xl text-on-surface-variant font-body max-w-2xl leading-relaxed">
+                The genesis hash. The foundational cryptographic block upon which the entire Scroll Museum infrastructure was compiled. A relic of the old web, preserving the first immutable truth.
+            </p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[minmax(180px,auto)]">
+<!-- Card 1: The Raw Hash (Hero Card) -->
+<div class="col-span-1 md:col-span-8 glass-panel neon-border-secondary rounded-xl p-8 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-secondary text-4xl">vpn_key</span>
+</div>
+<h3 class="font-label text-on-surface-variant text-sm mb-6 uppercase tracking-wider">Raw Output Segment</h3>
+<div class="font-label text-2xl md:text-4xl text-secondary break-all leading-tight tracking-widest neon-text-secondary opacity-90 select-all selection:bg-primary/30 selection:text-white">
+                    0x8F9A2C<wbr/>4E1D7B<wbr/>5F3A9C<wbr/>8E2D1B<wbr/>4F6A8C<wbr/>9E7D5B<wbr/>3A1F2C<wbr/>4E9D8B<wbr/>7A5F6C<wbr/>3E1D2B
+                </div>
+<div class="mt-8 flex gap-4">
+<button class="px-4 py-2 bg-secondary-container/20 text-secondary border border-secondary/30 rounded font-label text-sm hover:bg-secondary/20 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">content_copy</span> Copy Hash
+                    </button>
+<button class="px-4 py-2 bg-surface-variant/30 text-on-surface-variant border border-outline-variant/30 rounded font-label text-sm hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">history</span> View Provenance
+                    </button>
+</div>
+</div>
+<!-- Card 2: Metadata / Diagnostics -->
+<div class="col-span-1 md:col-span-4 glass-panel border border-outline-variant/30 rounded-xl p-6 flex flex-col justify-between">
+<div>
+<h3 class="font-label text-on-surface-variant text-sm mb-4 uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">analytics</span> Diagnostics
+                    </h3>
+<ul class="space-y-4 font-label text-sm">
+<li class="flex justify-between border-b border-outline-variant/20 pb-2">
+<span class="text-on-surface-variant">Algorithm</span>
+<span class="text-on-surface">SHA-256 (Modified)</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/20 pb-2">
+<span class="text-on-surface-variant">Block Height</span>
+<span class="text-tertiary neon-text-tertiary">0000001</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/20 pb-2">
+<span class="text-on-surface-variant">Entropy</span>
+<span class="text-on-surface">99.998%</span>
+</li>
+<li class="flex justify-between pb-2">
+<span class="text-on-surface-variant">Timestamp</span>
+<span class="text-on-surface">2045-10-24T08:15Z</span>
+</li>
+</ul>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/20">
+<div class="flex items-center justify-between text-xs font-label">
+<span class="text-on-surface-variant">Network Status</span>
+<span class="flex items-center gap-1 text-secondary"><span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_5px_rgba(0,255,204,0.8)]"></span> Syncing</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Interactive Decryption Console -->
+<div class="col-span-1 md:col-span-6 glass-panel border border-outline-variant/30 rounded-xl p-6 flex flex-col">
+<h3 class="font-label text-on-surface-variant text-sm mb-4 uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">terminal</span> Decryption Sequence
+                </h3>
+<div class="flex-grow bg-surface-container-lowest border border-outline-variant/30 rounded p-4 font-label text-sm text-on-surface-variant overflow-y-auto max-h-48 mb-4 shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]" id="console-output">
+                    &gt; Initializing decryption protocol...<br/>
+                    &gt; Target: Legacy_Key_Hash<br/>
+                    &gt; Awaiting operator input...
+                </div>
+<div class="flex gap-2">
+<input class="flex-grow bg-surface-container border border-outline-variant/50 rounded px-3 py-2 text-on-surface font-label focus:outline-none focus:border-primary/50 focus:shadow-[0_0_8px_rgba(255,45,120,0.2)] transition-all placeholder-on-surface-variant/30" id="decrypt-input" placeholder="Enter override passkey..." type="text"/>
+<button class="px-6 py-2 bg-surface border border-primary/50 text-primary font-label rounded hover:bg-primary/10 neon-hover-btn transition-all duration-300" id="decrypt-btn">
+                        EXECUTE
+                    </button>
+</div>
+<div class="mt-3 h-1 w-full bg-surface-variant rounded overflow-hidden">
+<div class="h-full bg-primary w-0 transition-all duration-1000 shadow-[0_0_8px_rgba(255,45,120,0.8)]" id="decrypt-progress"></div>
+</div>
+</div>
+<!-- Card 4: Visual Artifact Representation -->
+<div class="col-span-1 md:col-span-6 glass-panel border border-outline-variant/30 rounded-xl overflow-hidden relative min-h-[250px] group">
+<div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=800&amp;q=80')] bg-cover bg-center opacity-40 mix-blend-luminosity group-hover:opacity-60 transition-opacity duration-500" data-alt="A highly complex, abstract rendering of data structures resembling a glowing cybernetic brain or a complex integrated circuit. The color palette is dark, dominated by deep blacks and midnight blues, illuminated by striking veins of neon cyan and hot pink. The style is futuristic, intricate, and somewhat menacing, capturing a cyberpunk aesthetic."></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<h3 class="font-headline font-bold text-xl text-on-surface flex items-center gap-2 drop-shadow-md">
+<span class="material-symbols-outlined text-primary">visibility</span>
+                        Visual Interpretation
+                    </h3>
+<p class="font-body text-sm text-on-surface-variant mt-1 max-w-sm drop-shadow">
+                        Neural mapping of the hash structure reveals geometric patterns consistent with early AGI constraints.
+                    </p>
+</div>
+</div>
+<!-- Card 5: Historical Context -->
+<div class="col-span-1 md:col-span-12 glass-panel border border-outline-variant/30 rounded-xl p-8 relative overflow-hidden">
+<!-- Decorative accent -->
+<div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-primary via-secondary to-transparent"></div>
+<div class="max-w-4xl ml-4">
+<h3 class="font-headline font-bold text-2xl text-on-surface mb-4">The Fall of the Old Web</h3>
+<p class="font-body text-on-surface-variant leading-relaxed mb-4">
+                         Before the fragmentation and the rise of isolated sub-nets, there was a unified protocol. The Legacy Key represents the final snapshot of the global consensus ledger before the "Great Desync" of 2045. It is not just data; it is an anchor point in digital history.
+                     </p>
+<p class="font-body text-on-surface-variant leading-relaxed">
+                         Attempts to reverse-engineer its full contents have led to numerous breakthroughs in quantum decryption, yet the core payload remains sealed. Curators at the Scroll Museum maintain its integrity, displaying the hash as a monument to digital permanence in an era of ephemeral data.
+                     </p>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // --- Hex Background Animation (Matrix Style) ---
+        const canvas = document.getElementById('hex-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const hexChars = '0123456789ABCDEF'.split('');
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        for (let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function draw() {
+            ctx.fillStyle = 'rgba(10, 10, 18, 0.05)'; // Fade effect
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = 'rgba(0, 255, 204, 0.3)'; // Neon Cyan color for hex
+            ctx.font = fontSize + 'px "Space Grotesk", monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = hexChars[Math.floor(Math.random() * hexChars.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(draw, 50);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // --- Interactive Decryption Console Logic ---
+        const decryptBtn = document.getElementById('decrypt-btn');
+        const decryptInput = document.getElementById('decrypt-input');
+        const consoleOutput = document.getElementById('console-output');
+        const progressBar = document.getElementById('decrypt-progress');
+
+        decryptBtn.addEventListener('click', () => {
+            const inputVal = decryptInput.value.trim();
+            if (!inputVal) return;
+
+            decryptBtn.disabled = true;
+            decryptInput.disabled = true;
+            decryptBtn.classList.add('opacity-50');
+            
+            // Append operator input
+            consoleOutput.innerHTML += `<br><span class="text-on-surface">> Input accepted: ${'*'.repeat(inputVal.length)}</span>`;
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+
+            // Simulate processing
+            setTimeout(() => {
+                consoleOutput.innerHTML += `<br><span class="text-tertiary">> Processing hash collisions...</span>`;
+                consoleOutput.scrollTop = consoleOutput.scrollHeight;
+                progressBar.style.width = '30%';
+            }, 800);
+
+            setTimeout(() => {
+                consoleOutput.innerHTML += `<br><span class="text-primary">> WARNING: Access Denied. Key anomaly detected.</span>`;
+                consoleOutput.scrollTop = consoleOutput.scrollHeight;
+                progressBar.style.width = '80%';
+                progressBar.classList.replace('bg-primary', 'bg-error'); // Turn red
+                progressBar.classList.replace('shadow-[0_0_8px_rgba(255,45,120,0.8)]', 'shadow-[0_0_8px_rgba(255,68,68,0.8)]');
+            }, 2000);
+
+            setTimeout(() => {
+                consoleOutput.innerHTML += `<br><span class="text-error">> Session Terminated. Connection logged.</span>`;
+                consoleOutput.scrollTop = consoleOutput.scrollHeight;
+                progressBar.style.width = '100%';
+                
+                // Reset after delay
+                setTimeout(() => {
+                    decryptBtn.disabled = false;
+                    decryptInput.disabled = false;
+                    decryptInput.value = '';
+                    decryptBtn.classList.remove('opacity-50');
+                    progressBar.style.width = '0%';
+                    progressBar.classList.replace('bg-error', 'bg-primary');
+                    progressBar.classList.replace('shadow-[0_0_8px_rgba(255,68,68,0.8)]', 'shadow-[0_0_8px_rgba(255,45,120,0.8)]');
+                }, 3000);
+            }, 2800);
+        });
+        
+        // Add enter key support
+        decryptInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                decryptBtn.click();
+            }
+        });
+    </script>
+</body></html>

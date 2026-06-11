@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - The Infinite Scroll</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Sora:wght@400;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#3d0020",
+                    "on-tertiary-container": "#fff0c0",
+                    "on-secondary-container": "#c0fff4",
+                    "secondary-container": "#004d3d",
+                    "primary-fixed-dim": "#ff80aa",
+                    "primary-container": "#b3004e",
+                    "outline": "#5a5068",
+                    "surface-container-low": "#111118",
+                    "tertiary-fixed": "#fff0c0",
+                    "surface-tint": "#ff2d78",
+                    "surface-container-high": "#1e1e30",
+                    "on-secondary": "#001a1a",
+                    "on-primary-fixed-variant": "#8c0038",
+                    "secondary": "#00ffcc",
+                    "surface-container-lowest": "#0a0a12",
+                    "on-surface-variant": "#a098b0",
+                    "secondary-fixed": "#c0fff4",
+                    "inverse-primary": "#8c0038",
+                    "surface-variant": "#1e1e30",
+                    "surface-container": "#141422",
+                    "on-surface": "#e8e0f0",
+                    "on-tertiary": "#1a1000",
+                    "tertiary": "#ffe04a",
+                    "inverse-on-surface": "#0a0a12",
+                    "tertiary-container": "#665200",
+                    "on-error": "#1a0000",
+                    "background": "#0a0a12",
+                    "surface-bright": "#1a1a2e",
+                    "on-background": "#e8e0f0",
+                    "secondary-fixed-dim": "#00e6b8",
+                    "primary": "#ff2d78",
+                    "on-primary-container": "#ffe0ec",
+                    "on-error-container": "#ffa0a0",
+                    "primary-fixed": "#ffe0ec",
+                    "on-tertiary-fixed-variant": "#665200",
+                    "inverse-surface": "#e8e0f0",
+                    "surface-dim": "#0f0f1a",
+                    "error-container": "#3d0f0f",
+                    "on-secondary-fixed-variant": "#004d4d",
+                    "tertiary-fixed-dim": "#ffe04a",
+                    "surface-container-highest": "#28283e",
+                    "error": "#ff4444",
+                    "on-primary": "#1a0010",
+                    "outline-variant": "#302840",
+                    "on-tertiary-fixed": "#1a1000",
+                    "on-secondary-fixed": "#001a1a",
+                    "surface": "#0f0f1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Sora"],
+                    "display": ["Sora"],
+                    "body": ["Inter"],
+                    "label": ["Space Grotesk"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #0a0a12;
+            color: #e8e0f0;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(10, 10, 18, 0.9), rgba(10, 10, 18, 0.9)),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 204, 0.03) 2px, rgba(0, 255, 204, 0.03) 4px);
+        }
+        
+        .neon-glow-primary {
+            text-shadow: 0 0 8px currentColor;
+        }
+        
+        .neon-glow-secondary {
+            text-shadow: 0 0 8px currentColor;
+        }
+        
+        .btn-glow:hover {
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4);
+        }
+        
+        .card-glow {
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.05);
+        }
+
+        .pulse-void {
+            animation: pulse-void 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-void {
+            0% { transform: scale(0.95); opacity: 0.8; filter: drop-shadow(0 0 20px rgba(255, 45, 120, 0.2)); }
+            100% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 0 40px rgba(255, 45, 120, 0.6)); }
+        }
+
+        .data-stream {
+            animation: scroll-up 20s linear infinite;
+        }
+
+        @keyframes scroll-up {
+            0% { transform: translateY(100%); }
+            100% { transform: translateY(-100%); }
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a12; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff2d78; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b3004e; 
+        }
+    </style>
+</head>
+<body class="font-body antialiased min-h-screen flex flex-col relative selection:bg-primary selection:text-on-primary">
+<!-- Ambient Gradient Backing -->
+<div class="fixed inset-0 z-[-1] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-background to-background pointer-events-none"></div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full bg-surface-container/80 backdrop-blur-md shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] z-50">
+<div class="flex justify-between items-center px-8 h-20 w-full border-b border-primary/30 shadow-[0_4px_20px_rgba(255,45,120,0.1)]">
+<div class="font-display font-black text-2xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)] tracking-tighter">
+                SCROLL_MUSEUM
+            </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-headline font-bold uppercase tracking-widest text-sm text-primary drop-shadow-[0_0_8px_currentColor] border-b-2 border-primary pb-1 active:scale-95 transition-transform" href="#">ARCHIVE</a>
+<a class="font-headline font-bold uppercase tracking-widest text-sm text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300 active:scale-95 transition-transform" href="#">TIMELINE</a>
+<a class="font-headline font-bold uppercase tracking-widest text-sm text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300 active:scale-95 transition-transform" href="#">CITADEL</a>
+<a class="font-headline font-bold uppercase tracking-widest text-sm text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300 active:scale-95 transition-transform" href="#">DECRYPT</a>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/50 text-sm">search</span>
+<input class="bg-surface-container-high border-b border-secondary/30 text-secondary font-label text-xs tracking-widest px-10 py-2 w-48 focus:outline-none focus:border-secondary focus:shadow-[0_0_8px_rgba(0,255,204,0.3)] transition-all bg-transparent placeholder-on-surface-variant/30" placeholder="QUERY..." type="text"/>
+</div>
+<button class="font-label text-xs tracking-widest font-bold uppercase border border-primary text-primary px-6 py-2 rounded btn-glow transition-all hover:bg-primary/10">
+                    ACCESS_PORTAL
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content Layout -->
+<div class="flex flex-1 pt-20">
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="hidden md:flex flex-col fixed left-0 top-20 h-[calc(100vh-5rem)] w-64 bg-surface-container-low/95 backdrop-blur-xl border-r border-secondary/20 shadow-[4px_0_24px_rgba(0,255,204,0.05)] py-6 z-40">
+<div class="px-6 mb-10 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full border border-secondary/50 p-0.5 overflow-hidden flex-shrink-0">
+<img alt="Curator Neural Interface" class="w-full h-full object-cover rounded-full grayscale opacity-80" data-alt="A futuristic, cybernetic portrait of an AI curator. Dark, moody lighting with subtle cyan highlights reflecting off synthetic skin. The style is highly detailed, photorealistic cyberpunk art, focusing on the interface nodes on the temple." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACMnkjxhOIf3xMVGIabw_lihDmsM3rD2hlX9_6gQ9m1Uts6NzV0dXLzuifHnaA2XjJLYPdjycxVEFkChf_WaSf1hB9ozVpfE3kvg8vMhYBGlUvjsjgYHsIKt1Uvhy1SP_s-K_SdEL6FwjSmWcpzgs0K3OXv-7XY2CT6HHdT868Wm7N_LEZ2zGPD-01F5LqI7Tu-UpaT3bU_qOYEsc5AbytLSPuUEzjtunM9IEyUTTmCs6_9pPeXWfEI09n_2ZPUI5_E8fG10HjSlcr"/>
+</div>
+<div>
+<h3 class="font-headline font-bold text-secondary text-sm tracking-widest">CURATOR_OS</h3>
+<p class="font-label text-[10px] text-on-surface-variant/60 tracking-widest">V.2077.A4</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 flex-1 overflow-y-auto overflow-x-hidden px-2">
+<a class="bg-secondary-container/20 text-secondary border-l-4 border-secondary px-4 py-3 flex items-center gap-3 font-label uppercase text-xs tracking-tighter hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+<span>DASHBOARD</span>
+</a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 font-label uppercase text-xs tracking-tighter hover:bg-secondary/10 hover:text-secondary transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-lg">inventory_2</span>
+<span>RELIC_MANAGER</span>
+</a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 font-label uppercase text-xs tracking-tighter hover:bg-secondary/10 hover:text-secondary transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-lg">analytics</span>
+<span>SIGNAL_LOGS</span>
+</a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 font-label uppercase text-xs tracking-tighter hover:bg-secondary/10 hover:text-secondary transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-lg">admin_panel_settings</span>
+<span>USER_PERMITS</span>
+</a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 font-label uppercase text-xs tracking-tighter hover:bg-secondary/10 hover:text-secondary transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-lg">terminal</span>
+<span>SYSTEM_CORE</span>
+</a>
+</div>
+<div class="px-6 mt-auto flex flex-col gap-4">
+<button class="w-full font-label text-[10px] tracking-widest uppercase border border-error/50 text-error px-4 py-2 rounded hover:bg-error/10 hover:shadow-[0_0_12px_rgba(255,68,68,0.3)] transition-all">
+                    PURGE_CACHE
+                </button>
+<div class="flex justify-between border-t border-secondary/20 pt-4">
+<a class="text-on-surface-variant/60 hover:text-secondary transition-colors flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[16px] group-hover:scale-110 transition-transform">settings</span>
+<span class="font-label text-[8px] tracking-widest">SETTINGS</span>
+</a>
+<a class="text-on-surface-variant/60 hover:text-error transition-colors flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[16px] group-hover:scale-110 transition-transform">power_settings_new</span>
+<span class="font-label text-[8px] tracking-widest">LOGOUT</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 md:ml-64 p-6 lg:p-12 flex flex-col gap-12 relative min-h-screen">
+<!-- Hero / Artifact Display -->
+<section class="relative w-full h-[614px] min-h-[500px] flex items-center justify-center rounded-xl border border-primary/20 overflow-hidden bg-surface-container-low shadow-[inset_0_0_40px_rgba(255,45,120,0.05)] group">
+<!-- Abstract Void Graphic -->
+<div class="absolute inset-0 flex items-center justify-center opacity-40">
+<div class="w-96 h-96 rounded-full border border-primary/30 pulse-void flex items-center justify-center">
+<div class="w-64 h-64 rounded-full border border-secondary/40 pulse-void" style="animation-delay: -1s;">
+<div class="w-32 h-32 rounded-full border border-tertiary/50 pulse-void bg-primary/5 blur-md" style="animation-delay: -2s;"></div>
+</div>
+</div>
+</div>
+<!-- Overlay Grid -->
+<div class="absolute inset-0 bg-[linear-gradient(rgba(0,255,204,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(0,255,204,0.05)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none mask-image-radial-center"></div>
+<div class="relative z-10 text-center flex flex-col items-center max-w-2xl px-6">
+<span class="font-label text-secondary text-xs tracking-[0.3em] uppercase mb-4 opacity-80">Artifact Designation // 0x4B9A</span>
+<h1 class="font-headline font-black text-5xl md:text-7xl text-on-surface mb-6 tracking-tighter uppercase drop-shadow-2xl">
+                        The Infinite <br/>
+<span class="text-primary neon-glow-primary">Scroll</span>
+</h1>
+<p class="font-body text-on-surface-variant text-lg md:text-xl font-light leading-relaxed mb-8 max-w-lg">
+                        A conceptual representation of the endless void. Where content ceases to hold meaning, and momentum becomes the only constant.
+                    </p>
+<div class="flex gap-4">
+<button class="bg-surface-container-high border border-primary text-primary font-label text-sm tracking-widest px-8 py-3 btn-glow transition-all uppercase flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span> Initialize
+                        </button>
+</div>
+</div>
+<!-- Technical HUD Overlays -->
+<div class="absolute top-4 left-4 font-label text-[10px] text-secondary/60 tracking-widest uppercase text-left">
+<div class="flex items-center gap-2 mb-1"><span class="w-2 h-2 bg-secondary rounded-full animate-pulse"></span> SYSTEM: STABLE</div>
+<div>Y-AXIS: <span class="text-on-surface">∞</span></div>
+<div>FRICTION: <span class="text-on-surface">0.00</span></div>
+</div>
+</section>
+<!-- Technical Metrics Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Metric 1 -->
+<div class="card-glow bg-surface-container rounded-lg p-6 flex flex-col justify-between relative overflow-hidden group hover:bg-surface-container-high transition-colors">
+<div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-4xl text-secondary">speed</span>
+</div>
+<div class="mb-8">
+<h4 class="font-label text-xs text-on-surface-variant uppercase tracking-widest mb-1">Velocity Terminal</h4>
+<div class="text-3xl font-headline font-bold text-secondary neon-glow-secondary">9.8m/s²</div>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded overflow-hidden">
+<div class="h-full bg-secondary w-3/4 shadow-[0_0_8px_#00ffcc]"></div>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="card-glow bg-surface-container rounded-lg p-6 flex flex-col justify-between relative overflow-hidden group hover:bg-surface-container-high transition-colors md:col-span-2">
+<div class="flex justify-between items-start mb-4">
+<h4 class="font-label text-xs text-on-surface-variant uppercase tracking-widest">Cognitive Load Distribution</h4>
+<span class="material-symbols-outlined text-tertiary">memory</span>
+</div>
+<div class="flex-1 flex items-end gap-2 h-24">
+<!-- Abstract Bar Chart -->
+<div class="w-1/6 bg-primary/20 h-[30%] hover:bg-primary transition-colors border-t border-primary relative group/bar cursor-crosshair"><div class="hidden group-hover/bar:block absolute -top-6 left-1/2 -translate-x-1/2 font-label text-[10px] text-primary">12%</div></div>
+<div class="w-1/6 bg-primary/40 h-[50%] hover:bg-primary transition-colors border-t border-primary relative group/bar cursor-crosshair"><div class="hidden group-hover/bar:block absolute -top-6 left-1/2 -translate-x-1/2 font-label text-[10px] text-primary">34%</div></div>
+<div class="w-1/6 bg-secondary/60 h-[80%] hover:bg-secondary transition-colors border-t border-secondary relative group/bar cursor-crosshair"><div class="hidden group-hover/bar:block absolute -top-6 left-1/2 -translate-x-1/2 font-label text-[10px] text-secondary">68%</div></div>
+<div class="w-1/6 bg-primary/30 h-[40%] hover:bg-primary transition-colors border-t border-primary relative group/bar cursor-crosshair"><div class="hidden group-hover/bar:block absolute -top-6 left-1/2 -translate-x-1/2 font-label text-[10px] text-primary">28%</div></div>
+<div class="w-1/6 bg-primary/10 h-[20%] hover:bg-primary transition-colors border-t border-primary relative group/bar cursor-crosshair"><div class="hidden group-hover/bar:block absolute -top-6 left-1/2 -translate-x-1/2 font-label text-[10px] text-primary">05%</div></div>
+<div class="w-1/6 bg-tertiary/80 h-[95%] hover:bg-tertiary transition-colors border-t border-tertiary relative group/bar cursor-crosshair"><div class="hidden group-hover/bar:block absolute -top-6 left-1/2 -translate-x-1/2 font-label text-[10px] text-tertiary">95%</div></div>
+</div>
+</div>
+<!-- Metric 3 - Log Stream -->
+<div class="card-glow bg-surface-container rounded-lg p-6 md:col-span-3 h-64 flex flex-col relative overflow-hidden">
+<div class="flex justify-between items-center border-b border-outline-variant/30 pb-2 mb-4">
+<h4 class="font-label text-xs text-on-surface-variant uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">terminal</span> Session Logs
+                        </h4>
+<div class="font-label text-[10px] text-secondary animate-pulse">RECORDING...</div>
+</div>
+<!-- Data Stream Container -->
+<div class="flex-1 overflow-hidden relative font-label text-[11px] text-on-surface-variant/70 leading-relaxed font-mono">
+<div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-surface-container via-transparent to-surface-container z-10"></div>
+<div class="data-stream space-y-1">
+<p>[SYS] 08:42:11 - User initiated downward momentum.</p>
+<p>[WARN] 08:42:15 - Dopamine spikes detected. Threshold exceeded.</p>
+<p class="text-primary">[ERR] 08:42:22 - Temporal awareness degrading.</p>
+<p>[SYS] 08:42:30 - Auto-loading batch sequence #9042.</p>
+<p>[SYS] 08:42:45 - Render loop optimized for infinite trajectory.</p>
+<p class="text-secondary">[INFO] 08:43:01 - User has scrolled equivalent of 1.2 kilometers.</p>
+<p>[SYS] 08:43:10 - Content novelty dropping below 15%.</p>
+<p>[WARN] 08:43:18 - Engagement loop locked. Exit vectors compromised.</p>
+<p>[SYS] 08:42:11 - User initiated downward momentum.</p>
+<p>[WARN] 08:42:15 - Dopamine spikes detected. Threshold exceeded.</p>
+<p class="text-primary">[ERR] 08:42:22 - Temporal awareness degrading.</p>
+<p>[SYS] 08:42:30 - Auto-loading batch sequence #9042.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-8 bg-surface-container-lowest border-t border-outline-variant/10 z-10 relative">
+<div class="flex flex-col items-center gap-4 w-full">
+<div class="flex gap-6 font-label text-[10px] tracking-widest uppercase opacity-50">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">PROTOCOLS</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">ENCRYPTION_KEY</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">SUPPORT</a>
+</div>
+<p class="font-label text-[10px] tracking-widest uppercase opacity-50 text-on-surface-variant">
+                © 2077 NEON_TOKYO_ARCHIVE // ALL RIGHTS RESERVED
+            </p>
+</div>
+</footer>
+</body></html>

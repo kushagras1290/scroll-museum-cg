@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Content Moderation</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700;800&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#3d0020",
+                        "on-tertiary-container": "#fff0c0",
+                        "on-secondary-container": "#c0fff4",
+                        "secondary-container": "#004d3d",
+                        "primary-fixed-dim": "#ff80aa",
+                        "primary-container": "#b3004e",
+                        "outline": "#5a5068",
+                        "surface-container-low": "#111118",
+                        "tertiary-fixed": "#fff0c0",
+                        "surface-tint": "#ff2d78",
+                        "surface-container-high": "#1e1e30",
+                        "on-secondary": "#001a1a",
+                        "on-primary-fixed-variant": "#8c0038",
+                        "secondary": "#00ffcc",
+                        "surface-container-lowest": "#0a0a12",
+                        "on-surface-variant": "#a098b0",
+                        "secondary-fixed": "#c0fff4",
+                        "inverse-primary": "#8c0038",
+                        "surface-variant": "#1e1e30",
+                        "surface-container": "#141422",
+                        "on-surface": "#e8e0f0",
+                        "on-tertiary": "#1a1000",
+                        "tertiary": "#ffe04a",
+                        "inverse-on-surface": "#0a0a12",
+                        "tertiary-container": "#665200",
+                        "on-error": "#1a0000",
+                        "background": "#0a0a12",
+                        "surface-bright": "#1a1a2e",
+                        "on-background": "#e8e0f0",
+                        "secondary-fixed-dim": "#00e6b8",
+                        "primary": "#ff2d78",
+                        "on-primary-container": "#ffe0ec",
+                        "on-error-container": "#ffa0a0",
+                        "primary-fixed": "#ffe0ec",
+                        "on-tertiary-fixed-variant": "#665200",
+                        "inverse-surface": "#e8e0f0",
+                        "surface-dim": "#0f0f1a",
+                        "error-container": "#3d0f0f",
+                        "on-secondary-fixed-variant": "#004d4d",
+                        "tertiary-fixed-dim": "#ffe04a",
+                        "surface-container-highest": "#28283e",
+                        "error": "#ff4444",
+                        "on-primary": "#1a0010",
+                        "outline-variant": "#302840",
+                        "on-tertiary-fixed": "#1a1000",
+                        "on-secondary-fixed": "#001a1a",
+                        "surface": "#0f0f1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Sora"],
+                        "display": ["Sora"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Neon Glow Utilities not easily handled by standard Tailwind Arbitrary values without clutter */
+        .neon-text-primary { text-shadow: 0 0 8px #ff2d78; }
+        .neon-text-secondary { text-shadow: 0 0 8px #00ffcc; }
+        .neon-text-tertiary { text-shadow: 0 0 8px #ffe04a; }
+        .neon-border-primary { border: 1px solid rgba(255, 45, 120, 0.5); box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1); }
+        .neon-button-hover:hover { box-shadow: 0 0 16px rgba(255, 45, 120, 0.4); border-color: #ff2d78; text-shadow: 0 0 8px currentColor; }
+        
+        /* Scanline effect for background */
+        .scanlines {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen selection:bg-primary/30 selection:text-primary">
+<!-- Scanline Overlay -->
+<div class="fixed inset-0 scanlines z-0 opacity-20"></div>
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low text-primary h-screen w-64 fixed left-0 top-0 border-r border-outline-variant/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.05)] flex flex-col h-full py-6 z-40 transition-all duration-300 ease-in-out">
+<!-- Brand Header -->
+<div class="px-6 mb-10 flex flex-col items-start">
+<h1 class="text-xl font-headline font-bold tracking-wider text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)] uppercase">Scroll Museum</h1>
+<span class="text-xs font-label text-on-surface-variant tracking-widest mt-1">Curator Portal</span>
+</div>
+<!-- Navigation Links -->
+<ul class="flex flex-col flex-grow space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:neon-text-secondary">dashboard</span>
+<span class="font-label text-sm tracking-wide">Overview</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:neon-text-secondary">museum</span>
+<span class="font-label text-sm tracking-wide">Exhibits</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:neon-text-secondary">collections_bookmark</span>
+<span class="font-label text-sm tracking-wide">Collections</span>
+</a>
+</li>
+<!-- Active State: Guestbook matches "Content Moderation for guestbook entries" -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 border-r-2 border-primary shadow-[0_0_15px_rgba(255,45,120,0.3)]" href="#">
+<span class="material-symbols-outlined text-[20px] neon-text-primary" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-label text-sm tracking-wide neon-text-primary font-bold">Guestbook</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:neon-text-secondary">settings</span>
+<span class="font-label text-sm tracking-wide">Settings</span>
+</a>
+</li>
+</ul>
+<!-- Bottom Actions -->
+<div class="px-4 mt-auto">
+<button class="w-full py-3 px-4 bg-surface border border-outline-variant/50 rounded-DEFAULT font-label text-sm tracking-wide text-primary neon-button-hover transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Exhibit
+            </button>
+</div>
+</nav>
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-md fixed top-0 right-0 w-[calc(100%-16rem)] z-50 border-b border-outline-variant/30 flex justify-between items-center h-16 px-8 transition-all duration-300 ease-in-out">
+<!-- Search Area -->
+<div class="flex-1 flex items-center">
+<div class="relative w-full max-w-md focus-within:ring-1 focus-within:ring-secondary/50 rounded-DEFAULT transition-all">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-surface-container-high border border-outline-variant/30 rounded-DEFAULT py-2 pl-10 pr-4 text-sm font-body text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-secondary/50 focus:bg-surface transition-colors" placeholder="Search entries, users, or tags..." type="text"/>
+<div class="absolute bottom-0 left-0 w-full h-[1px] bg-secondary/0 transition-all duration-300 peer-focus:bg-secondary/50"></div>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-secondary transition-all group relative">
+<span class="material-symbols-outlined group-hover:neon-text-secondary">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full animate-pulse shadow-[0_0_8px_#ff2d78]"></span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-all group flex items-center gap-2">
+<span class="material-symbols-outlined group-hover:neon-text-secondary" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen relative z-10 flex flex-col">
+<div class="flex-1 p-8 lg:p-12 max-w-7xl mx-auto w-full">
+<!-- Page Header -->
+<div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="text-3xl font-headline font-bold text-on-surface tracking-tight mb-2">Content Moderation</h2>
+<p class="text-on-surface-variant font-body max-w-2xl text-sm leading-relaxed">
+                        Review pending guestbook entries and user-submitted artifacts. Ensure all public content adheres to the museum's digital conduct guidelines.
+                    </p>
+</div>
+<!-- Quick Stats -->
+<div class="flex gap-4">
+<div class="bg-surface-container border border-outline-variant/30 rounded-lg px-4 py-3 min-w-[120px]">
+<span class="block text-xs font-label text-on-surface-variant uppercase tracking-wider mb-1">Pending</span>
+<span class="text-2xl font-headline font-bold text-tertiary neon-text-tertiary">24</span>
+</div>
+<div class="bg-surface-container border border-outline-variant/30 rounded-lg px-4 py-3 min-w-[120px]">
+<span class="block text-xs font-label text-on-surface-variant uppercase tracking-wider mb-1">Flagged Today</span>
+<span class="text-2xl font-headline font-bold text-primary neon-text-primary">03</span>
+</div>
+</div>
+</div>
+<!-- Filters & Controls -->
+<div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4 border-b border-outline-variant/30 pb-4">
+<div class="flex gap-2">
+<button class="px-4 py-2 font-label text-sm tracking-wide rounded-DEFAULT transition-all duration-300 bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-variant">
+                        All
+                    </button>
+<!-- Active Filter -->
+<button class="px-4 py-2 font-label text-sm tracking-wide rounded-DEFAULT transition-all duration-300 bg-surface-container-high neon-border-primary text-primary neon-text-primary font-bold">
+                        Pending
+                    </button>
+<button class="px-4 py-2 font-label text-sm tracking-wide rounded-DEFAULT transition-all duration-300 bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-variant">
+                        Approved
+                    </button>
+<button class="px-4 py-2 font-label text-sm tracking-wide rounded-DEFAULT transition-all duration-300 bg-surface-container text-on-surface-variant hover:text-error hover:bg-error-container/20">
+                        Flagged
+                    </button>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-label text-on-surface-variant uppercase tracking-widest">Sort By:</span>
+<select class="bg-surface-container border border-outline-variant/50 rounded-DEFAULT text-sm font-body text-on-surface py-1.5 pl-3 pr-8 focus:ring-1 focus:ring-secondary/50 focus:border-secondary/50">
+<option>Newest First</option>
+<option>Oldest First</option>
+<option>Severity Flag</option>
+</select>
+</div>
+</div>
+<!-- Dashboard Table / Grid List -->
+<div class="bg-surface-container rounded-xl border border-outline-variant/30 overflow-hidden relative group">
+<!-- Decorative subtle glow behind table -->
+<div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none"></div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/50 border-b border-outline-variant/30">
+<th class="py-4 px-6 font-label text-xs uppercase tracking-widest text-on-surface-variant font-semibold">User / Artifact</th>
+<th class="py-4 px-6 font-label text-xs uppercase tracking-widest text-on-surface-variant font-semibold w-1/2">Content Payload</th>
+<th class="py-4 px-6 font-label text-xs uppercase tracking-widest text-on-surface-variant font-semibold">Submitted</th>
+<th class="py-4 px-6 font-label text-xs uppercase tracking-widest text-on-surface-variant font-semibold">Status</th>
+<th class="py-4 px-6 font-label text-xs uppercase tracking-widest text-on-surface-variant font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<!-- Row 1: Pending Text Entry -->
+<tr class="hover:bg-surface-variant/30 transition-colors duration-200 group/row">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<img alt="User Avatar" class="w-10 h-10 rounded-full border border-outline-variant/50 group-hover/row:border-secondary/50 transition-colors object-cover" data-alt="A futuristic cyberpunk avatar portrait of a young individual with glowing cyan cybernetic implants around the eyes, set against a dark moody background with subtle neon pink rim lighting. High resolution, crisp details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDC8f9dw13fuRz9MIO-IdYdooGdeYGs2DITWkczXOrKCYswGoNZ0qvtXJqi03mHH--jzepeP9z-z46Mo00ZSNGBrlkMCdovZTEWpr0yosUPjqEDxutIvPRb6NZI-hfQ80eSUFAmUxDQYQ4wyLAnLFWjSc6z09OyqUaXhyfKaHwegatM2R0LPcjzvZzrJ2GdtuJLhpRp0Cpwn0Pt9KAaMP0WbEyk_UhmkS-R4mDdVLmH6ds2w3gkh9M7IuaajazV6_vZHLo6zsYYZ-de"/>
+<div>
+<p class="font-headline text-sm font-semibold text-on-surface">@NeoDreamer99</p>
+<p class="font-label text-xs text-on-surface-variant">Guestbook Entry</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<p class="font-body text-sm text-on-surface/90 line-clamp-2">
+                                        "The holographic exhibit in sector 4 completely blew my mind. The way the data visualizes structural decay over centuries is terrifyingly beautiful. 10/10 experience."
+                                    </p>
+</td>
+<td class="py-4 px-6">
+<p class="font-body text-sm text-on-surface-variant">10m ago</p>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary/10 border border-tertiary/30 text-tertiary font-label text-[11px] uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse shadow-[0_0_5px_#ffe04a]"></span>
+                                        Pending
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 rounded-DEFAULT text-on-surface-variant hover:text-secondary hover:bg-secondary/10 transition-all group/btn" title="Approve">
+<span class="material-symbols-outlined text-[20px] group-hover/btn:neon-text-secondary">check_circle</span>
+</button>
+<button class="p-2 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-all group/btn" title="Flag / Reject">
+<span class="material-symbols-outlined text-[20px] group-hover/btn:neon-text-primary">flag</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Pending Image Upload -->
+<tr class="hover:bg-surface-variant/30 transition-colors duration-200 group/row">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</div>
+<div>
+<p class="font-headline text-sm font-semibold text-on-surface">Anonymous_X</p>
+<p class="font-label text-xs text-secondary neon-text-secondary">Artifact Upload</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-start gap-4">
+<div class="w-16 h-12 bg-surface-container-high rounded border border-outline-variant/50 overflow-hidden relative cursor-pointer group-hover/row:border-secondary/30 transition-colors">
+<!-- Placeholder for submitted image -->
+<img alt="Submitted Artifact" class="w-full h-full object-cover opacity-80" data-alt="A distorted digital glitch art image featuring vivid neon pink and cyan artifacts disrupting a dark, abstract geometric background. The style is heavily retro-futuristic and chaotic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDun9Fs9msNYGJkxS3_xkyZvwqkZNctPh28Xat6eHJtT5Np0-8XEK8QH3Srx7NuN9z5JcDExpfbqcDmeRMtx7IhN2gP6WyOtAiJuA7KET-SK6I4U-kmortUcEzSoUN57fGiMS3PGJ0rmwl7xYaa_u2JsYTbZx7m1RnS7NvShdmGM5vaUuLOcQw7OgsWpVZ_J3Wdz4AO0H8dCP0SLKc5axZEqfhD4E-WFcM8QjlivlqmiEyKShW4wrho80oAm8_XRd8MkgQY48f6SfDn"/>
+<div class="absolute inset-0 bg-background/50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-[18px]">zoom_in</span>
+</div>
+</div>
+<div>
+<p class="font-body text-sm text-on-surface/90 italic">"Found this glitched texture map near the neon district."</p>
+<p class="font-label text-[10px] text-on-surface-variant mt-1 tracking-widest uppercase">File: glitch_v2.png (2.4MB)</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<p class="font-body text-sm text-on-surface-variant">45m ago</p>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary/10 border border-tertiary/30 text-tertiary font-label text-[11px] uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse shadow-[0_0_5px_#ffe04a]"></span>
+                                        Pending
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 rounded-DEFAULT text-on-surface-variant hover:text-secondary hover:bg-secondary/10 transition-all group/btn" title="Approve">
+<span class="material-symbols-outlined text-[20px] group-hover/btn:neon-text-secondary">check_circle</span>
+</button>
+<button class="p-2 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-all group/btn" title="Flag / Reject">
+<span class="material-symbols-outlined text-[20px] group-hover/btn:neon-text-primary">flag</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Flagged Entry -->
+<tr class="bg-error/5 hover:bg-error/10 transition-colors duration-200 group/row border-l-2 border-l-error">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<img alt="User Avatar" class="w-10 h-10 rounded-full border border-outline-variant/50 object-cover grayscale opacity-70" data-alt="A portrait of an individual wearing a dark synthwave styled helmet that obscures the face, reflecting neon city lights. Cyberpunk aesthetic, moody lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7pKdAMlzAf0JV4lrjr1-4LGiw8JiMwA0yAymGWjXgaiGQ4K03spzlt6j8GfGmQ8b6NI_q88H-tIMYTTwQ4E1l2iBCs9Po7-XoAC156hao3gnFvrrulkZIx0sPvo7AipCXB_RnPbqP6MMVelMh56HY8OzQnF37FNgUifrCEqbNvx0-RRTcDV1FQCrXu56na3TD8oIX7HXTiPgDKg0xanmSX1HFRvqYcsNTn5X22GwjOg5L2x9gGPVd8mxgwoFHpzhMpmYtcM0YvmYt"/>
+<div>
+<p class="font-headline text-sm font-semibold text-on-surface opacity-70">@VoidWalker</p>
+<p class="font-label text-xs text-on-surface-variant">Guestbook Entry</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<p class="font-body text-sm text-on-surface/90 line-clamp-2">
+                                        "Spam link inserted here: [LINK REMOVED BY AUTOMOD]. Absolute garbage exhibit anyway."
+                                    </p>
+<div class="mt-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-error">smart_toy</span>
+<span class="font-label text-[10px] text-error tracking-wider uppercase">Auto-flagged: Suspicious Link</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<p class="font-body text-sm text-on-surface-variant">2h ago</p>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error/10 border border-error/30 text-error font-label text-[11px] uppercase tracking-wider">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+                                        Flagged
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 rounded-DEFAULT text-on-surface-variant hover:text-secondary hover:bg-secondary/10 transition-all group/btn" title="Restore">
+<span class="material-symbols-outlined text-[20px] group-hover/btn:neon-text-secondary">settings_backup_restore</span>
+</button>
+<button class="p-2 rounded-DEFAULT text-error bg-error/10 hover:bg-error/20 transition-all border border-error/20 hover:border-error/50 group/btn" title="Delete Permanently">
+<span class="material-symbols-outlined text-[20px] group-hover/btn:neon-text-primary">delete_forever</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Pending Text Entry -->
+<tr class="hover:bg-surface-variant/30 transition-colors duration-200 group/row">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</div>
+<div>
+<p class="font-headline text-sm font-semibold text-on-surface">@CyberDoc</p>
+<p class="font-label text-xs text-on-surface-variant">Comment on Collection</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<p class="font-body text-sm text-on-surface/90 line-clamp-2">
+                                        "The historical accuracy of the silicon wafers in Collection B is slightly off. The etching patterns look more late 21st century than mid."
+                                    </p>
+</td>
+<td class="py-4 px-6">
+<p class="font-body text-sm text-on-surface-variant">3h ago</p>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary/10 border border-tertiary/30 text-tertiary font-label text-[11px] uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse shadow-[0_0_5px_#ffe04a]"></span>
+                                        Pending
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 rounded-DEFAULT text-on-surface-variant hover:text-secondary hover:bg-secondary/10 transition-all group/btn" title="Approve">
+<span class="material-symbols-outlined text-[20px] group-hover/btn:neon-text-secondary">check_circle</span>
+</button>
+<button class="p-2 rounded-DEFAULT text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-all group/btn" title="Flag / Reject">
+<span class="material-symbols-outlined text-[20px] group-hover/btn:neon-text-primary">flag</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer -->
+<div class="px-6 py-4 border-t border-outline-variant/30 bg-surface-container-low flex items-center justify-between">
+<span class="text-xs font-label text-on-surface-variant tracking-wider">Showing 1 to 4 of 24 entries</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-high border border-outline-variant/50 text-on-surface-variant hover:text-on-surface hover:border-secondary/50 transition-all disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-high border border-primary/50 text-primary shadow-[inset_0_0_8px_rgba(255,45,120,0.1)] transition-all font-label text-sm">
+                            1
+                        </button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-high border border-outline-variant/50 text-on-surface-variant hover:text-secondary hover:border-secondary/50 transition-all font-label text-sm">
+                            2
+                        </button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-high border border-outline-variant/50 text-on-surface-variant hover:text-on-surface hover:border-secondary/50 transition-all">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

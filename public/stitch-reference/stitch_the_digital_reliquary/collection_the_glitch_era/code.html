@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Glitch Era - Scroll Museum</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#3d0020",
+                    "on-tertiary-container": "#fff0c0",
+                    "on-secondary-container": "#c0fff4",
+                    "secondary-container": "#004d3d",
+                    "primary-fixed-dim": "#ff80aa",
+                    "primary-container": "#b3004e",
+                    "outline": "#5a5068",
+                    "surface-container-low": "#111118",
+                    "tertiary-fixed": "#fff0c0",
+                    "surface-tint": "#ff2d78",
+                    "surface-container-high": "#1e1e30",
+                    "on-secondary": "#001a1a",
+                    "on-primary-fixed-variant": "#8c0038",
+                    "secondary": "#00ffcc",
+                    "surface-container-lowest": "#0a0a12",
+                    "on-surface-variant": "#a098b0",
+                    "secondary-fixed": "#c0fff4",
+                    "inverse-primary": "#8c0038",
+                    "surface-variant": "#1e1e30",
+                    "surface-container": "#141422",
+                    "on-surface": "#e8e0f0",
+                    "on-tertiary": "#1a1000",
+                    "tertiary": "#ffe04a",
+                    "inverse-on-surface": "#0a0a12",
+                    "tertiary-container": "#665200",
+                    "on-error": "#1a0000",
+                    "background": "#0a0a12",
+                    "surface-bright": "#1a1a2e",
+                    "on-background": "#e8e0f0",
+                    "secondary-fixed-dim": "#00e6b8",
+                    "primary": "#ff2d78",
+                    "on-primary-container": "#ffe0ec",
+                    "on-error-container": "#ffa0a0",
+                    "primary-fixed": "#ffe0ec",
+                    "on-tertiary-fixed-variant": "#665200",
+                    "inverse-surface": "#e8e0f0",
+                    "surface-dim": "#0f0f1a",
+                    "error-container": "#3d0f0f",
+                    "on-secondary-fixed-variant": "#004d4d",
+                    "tertiary-fixed-dim": "#ffe04a",
+                    "surface-container-highest": "#28283e",
+                    "error": "#ff4444",
+                    "on-primary": "#1a0010",
+                    "outline-variant": "#302840",
+                    "on-tertiary-fixed": "#1a1000",
+                    "on-secondary-fixed": "#001a1a",
+                    "surface": "#0f0f1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Sora", "sans-serif"],
+                    "display": ["Sora", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Space Grotesk", "monospace"]
+            }
+          }
+        }
+      }
+    </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;700;800&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Cyberpunk Global Styles */
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+
+        .scanlines {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.3));
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* Glow Utilities */
+        .neon-text-primary { text-shadow: 0 0 8px theme('colors.primary'); }
+        .neon-text-secondary { text-shadow: 0 0 8px theme('colors.secondary'); }
+        .neon-text-tertiary { text-shadow: 0 0 8px theme('colors.tertiary'); }
+        
+        .neon-border { 
+            border: 1px solid rgba(255, 45, 120, 0.3); 
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1); 
+            transition: all 0.3s ease;
+        }
+        .neon-border:hover { 
+            border-color: theme('colors.primary');
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4), inset 0 0 12px rgba(255, 45, 120, 0.2); 
+        }
+
+        /* Glitch Animations */
+        .glitch-wrapper {
+            position: relative;
+        }
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: theme('colors.background');
+        }
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 theme('colors.secondary');
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -2px 0 theme('colors.primary');
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(29px, 9999px, 86px, 0); }
+            20% { clip: rect(69px, 9999px, 16px, 0); }
+            40% { clip: rect(13px, 9999px, 75px, 0); }
+            60% { clip: rect(81px, 9999px, 34px, 0); }
+            80% { clip: rect(45px, 9999px, 98px, 0); }
+            100% { clip: rect(12px, 9999px, 55px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(12px, 9999px, 45px, 0); }
+            20% { clip: rect(85px, 9999px, 21px, 0); }
+            40% { clip: rect(34px, 9999px, 99px, 0); }
+            60% { clip: rect(76px, 9999px, 12px, 0); }
+            80% { clip: rect(23px, 9999px, 88px, 0); }
+            100% { clip: rect(90px, 9999px, 33px, 0); }
+        }
+
+        .img-glitch-hover:hover {
+            animation: shake 0.3s cubic-bezier(.36,.07,.19,.97) both infinite;
+            filter: hue-rotate(90deg) saturate(200%);
+            mix-blend-mode: hard-light;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        /* Terminal Scrollbar */
+        .terminal-scroll::-webkit-scrollbar { width: 4px; }
+        .terminal-scroll::-webkit-scrollbar-track { background: theme('colors.surface-container'); }
+        .terminal-scroll::-webkit-scrollbar-thumb { background: theme('colors.secondary'); }
+    </style>
+</head>
+<body class="font-body antialiased min-h-screen flex selection:bg-primary selection:text-on-primary">
+<!-- Global Scanline Overlay -->
+<div class="fixed inset-0 scanlines"></div>
+<!-- JSON Component: SideNavBar -->
+<nav class="hidden md:flex h-screen w-64 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.05)] z-50 transition-all duration-300 ease-in-out flex-col py-6">
+<!-- Header -->
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-primary/50 overflow-hidden flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</div>
+<div>
+<h1 class="text-xl font-headline font-bold tracking-wider text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)] uppercase">Scroll Museum</h1>
+<p class="text-xs font-label text-on-surface-variant uppercase tracking-widest">Curator Portal</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<ul class="flex flex-col gap-2 px-2 flex-grow">
+<!-- Overview -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label text-sm uppercase">Overview</span>
+</a>
+</li>
+<!-- Exhibits -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300 rounded-lg" href="#">
+<span class="material-symbols-outlined">museum</span>
+<span class="font-label text-sm uppercase">Exhibits</span>
+</a>
+</li>
+<!-- Collections (ACTIVE) -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 border-r-2 border-primary shadow-[0_0_15px_rgba(255,45,120,0.3)] rounded-l-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">collections_bookmark</span>
+<span class="font-label text-sm uppercase font-bold">Collections</span>
+</a>
+</li>
+<!-- Guestbook -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300 rounded-lg" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label text-sm uppercase">Guestbook</span>
+</a>
+</li>
+<!-- Settings -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label text-sm uppercase">Settings</span>
+</a>
+</li>
+</ul>
+<!-- CTA -->
+<div class="px-6 mt-auto">
+<button class="w-full py-3 bg-surface-container neon-border font-label text-primary uppercase text-sm font-bold flex items-center justify-center gap-2 hover:text-secondary">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Exhibit
+            </button>
+</div>
+</nav>
+<!-- Content Wrapper -->
+<div class="flex-1 md:ml-64 relative flex flex-col min-h-screen bg-surface-container-lowest">
+<!-- JSON Component: TopAppBar -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] z-40 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 flex justify-between items-center h-16 px-8">
+<!-- Search -->
+<div class="flex-1 max-w-md focus-within:ring-1 focus-within:ring-secondary/50 rounded bg-surface-container-high flex items-center px-3 border border-outline-variant/50">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-transparent border-none text-on-surface font-body text-sm focus:ring-0 placeholder-on-surface-variant/50" placeholder="Search archive..." type="text"/>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-6 ml-4">
+<button class="text-on-surface-variant hover:text-secondary transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full shadow-[0_0_8px_rgba(255,45,120,1)]"></span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 mt-16 p-6 md:p-12 z-10">
+<!-- Hero Section -->
+<div class="mb-12 relative border-l-4 border-primary pl-6 py-2">
+<div class="absolute -left-[5px] top-0 w-2 h-8 bg-primary shadow-[0_0_12px_rgba(255,45,120,0.8)]"></div>
+<h2 class="font-label text-secondary text-sm uppercase tracking-widest mb-2 neon-text-secondary">SYS.COLLECTION.004</h2>
+<div class="glitch-wrapper inline-block">
+<h1 class="text-5xl md:text-7xl font-headline font-extrabold text-on-surface uppercase tracking-tight glitch-text" data-text="The Glitch Era">
+                        The Glitch Era
+                    </h1>
+</div>
+<p class="mt-6 text-on-surface-variant font-body max-w-2xl text-lg leading-relaxed border-b border-outline-variant/30 pb-6">
+                    A curated repository of accidental digital beauty. Exploring the intersection of hardware failure, corrupted data streams, and unintended aesthetic emergence within the neural network's visual cortex.
+                </p>
+</div>
+<!-- Asymmetric Bento Grid for Artworks -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-12">
+<!-- Large Feature Piece (Spans 8) -->
+<div class="md:col-span-8 group relative rounded-lg overflow-hidden bg-surface-container neon-border h-[400px]">
+<div class="absolute inset-0 bg-primary/10 mix-blend-overlay z-10 pointer-events-none transition-opacity group-hover:opacity-0"></div>
+<img alt="Abstract digital glitch art" class="w-full h-full object-cover grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 img-glitch-hover" data-alt="A chaotic digital glitch art landscape in a dark cyberpunk aesthetic. Bright neon hot pink and cyan horizontal distortions slash across a deep black void. The composition feels like a corrupted video feed from a futuristic city, with sharp geometric noise and fragmented scanlines overlaying abstract architectural shapes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8CfxSj5LjhxrIde4OoK_W1l_tTKRBfl4n5u2mRACw9O8-qG4VrQHyWflqCkJEy_RyZsSRcYatnai_JMDHbGi3XNabewN-KWZt1WYoEJDGWImYpTSJdp9LCSy36ljwj2kGVXqi0X5O9nWmtPvXpjA3533vbxTBu5ndBeUrjuXdMDkrKL1FGcF8M0QZXIme8u_VTYhNvtSsKjo5nv99WEZeLpNZc35fWM3NJFwuZNVvEbA0-bZ3uGLEqVGX1FQfAsWwylkLGQO-emZK"/>
+<div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-background to-transparent z-20">
+<span class="inline-block px-2 py-1 bg-primary/20 text-primary font-label text-xs uppercase border border-primary/50 mb-2">Corrupted Frame</span>
+<h3 class="font-headline font-bold text-2xl text-on-surface neon-text-primary">Entity_Null_Void</h3>
+<p class="font-label text-sm text-on-surface-variant">Sector 7 Visual Buffer Overflow</p>
+</div>
+</div>
+<!-- Terminal / Corruption Log (Spans 4) -->
+<div class="md:col-span-4 bg-[#050508] border border-secondary/30 shadow-[inset_0_0_20px_rgba(0,255,204,0.05)] rounded-lg p-4 flex flex-col h-[400px] relative overflow-hidden">
+<div class="flex items-center justify-between border-b border-secondary/20 pb-2 mb-4">
+<span class="font-label text-secondary text-xs uppercase flex items-center gap-2 neon-text-secondary">
+<span class="w-2 h-2 bg-secondary rounded-full animate-pulse"></span>
+                            Live Corruption Log
+                        </span>
+<span class="material-symbols-outlined text-secondary text-sm">terminal</span>
+</div>
+<div class="flex-1 overflow-y-auto terminal-scroll font-label text-xs text-secondary/70 flex flex-col gap-1 pr-2" id="terminal-output">
+<div>&gt; INITIALIZING STREAM INTERCEPT...</div>
+<div class="text-primary">&gt; WARNING: UNSTABLE MEMORY BLOCK DETECTED</div>
+<div>&gt; Parsing fragments: [OK]</div>
+<div>&gt; Decoding hex stream...</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-[#050508] to-transparent pointer-events-none"></div>
+</div>
+<!-- Secondary Piece A (Spans 6) -->
+<div class="md:col-span-6 group relative rounded-lg overflow-hidden bg-surface-container neon-border h-[300px]">
+<img alt="Binary code projection" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-300 img-glitch-hover" data-alt="A moody, close-up shot of glowing green and cyan binary code projected onto a textured dark surface. The light is diffused, creating a hazy, retro-futuristic hacker aesthetic. The edges of the image are vignetted in deep black, emphasizing the luminous data streams in the center." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmg-jjjupkQMpl8NgwaEPTV7HpWLdWipt5U-Bg1OW69KHFRyGNPjt6yvGrBEtJF_vDsW_nU67KCpR8kG5mg0u-BgD9XTQFuRLRQnLllZkAngoAYxTgl1nGBOwzB_sm-P2fDs_bHd0MGC-kilnGJLDIrKI-8jYZUYo3PIRRsaTfmPVIx_flVuofvu4ZRYPw3PAK8CaHGs_YMqNuM1fsJwcWE59zU9QcyMKQB5rxxJZiIjSbOeHEIwqH045MscG7wMAO4TmfEHbLqaza"/>
+<div class="absolute top-4 left-4 z-20">
+<h3 class="font-headline font-bold text-lg text-on-surface">Data Bleed</h3>
+<p class="font-label text-xs text-secondary">Hex extraction failed</p>
+</div>
+</div>
+<!-- Secondary Piece B (Spans 6) -->
+<div class="md:col-span-6 group relative rounded-lg overflow-hidden bg-surface-container neon-border h-[300px]">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjMGEwYTEyIj48L3JlY3Q+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZjJkNzgiIG9wYWNpdHk9IjAuMSI+PC9yZWN0Pgo8L3N2Zz4=')] opacity-50 z-10 pointer-events-none"></div>
+<img alt="Matrix style code" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-300 img-glitch-hover mix-blend-luminosity group-hover:mix-blend-normal" data-alt="Abstract macro photography of a shattered LED screen emitting jagged shards of hot pink and stark white light. The dark background emphasizes the broken geometry of the technological failure. The image feels sharp, dangerous, and inherently tied to digital decay and cyberpunk themes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyo8MBLFZDGL59JLhsGprI5lDVlESw4q4_cv-QfhYr7p--l3LuzgApFFD9HolIIOq5ckV9g10mAInHroOjH-Lf5DQPOcStcVR7YR5lquyLnGYjbn-_AxVMsLi0fD9xe-6G4qE1I9jWC8eybZ0A9QOJCfN5Nac6nkFiCj7DaRhhjsVvFdz_k2Y41rm0Fz8rwvp8kzlQ016O8wyvNQU_tqOwPMVD9nx-cRLNpWMA1KopQHPD4JkZwkEWFi-4k5iecVA3NDN3tvYeXyPo"/>
+<div class="absolute bottom-4 right-4 text-right z-20">
+<h3 class="font-headline font-bold text-lg text-on-surface">Hardware Fracture</h3>
+<p class="font-label text-xs text-primary">Physical layer breach</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Simple JS for Terminal Effect -->
+<script>
+        const terminal = document.getElementById('terminal-output');
+        const logs = [
+            "ERR: Checksum mismatch at 0x00F8A",
+            "RECOVERING visual artifact...",
+            "WARN: Neon levels exceeding safety threshold",
+            "SYS.COLLECTION syncing...",
+            "Found erratic pixel cluster. Isolating.",
+            "01000111 01001100 01001001 01010100 01000011 01001000",
+            "Attempting to render corrupted geometry...",
+            "FAIL. Aesthetic anomaly retained.",
+            "> Listening for anomalies..."
+        ];
+
+        function addLog() {
+            const newLog = document.createElement('div');
+            const isError = Math.random() > 0.8;
+            newLog.className = isError ? "text-primary" : "text-secondary/70";
+            newLog.textContent = `[${new Date().toISOString().substring(11,23)}] ${logs[Math.floor(Math.random() * logs.length)]}`;
+            terminal.appendChild(newLog);
+            terminal.scrollTop = terminal.scrollHeight;
+
+            // Keep log from growing infinitely
+            if (terminal.children.length > 20) {
+                terminal.removeChild(terminal.firstChild);
+            }
+
+            setTimeout(addLog, Math.random() * 2000 + 500);
+        }
+
+        setTimeout(addLog, 1000);
+    </script>
+</body></html>

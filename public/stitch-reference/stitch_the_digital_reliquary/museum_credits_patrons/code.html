@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Credits</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#3d0020",
+                      "on-tertiary-container": "#fff0c0",
+                      "on-secondary-container": "#c0fff4",
+                      "secondary-container": "#004d3d",
+                      "primary-fixed-dim": "#ff80aa",
+                      "primary-container": "#b3004e",
+                      "outline": "#5a5068",
+                      "surface-container-low": "#111118",
+                      "tertiary-fixed": "#fff0c0",
+                      "surface-tint": "#ff2d78",
+                      "surface-container-high": "#1e1e30",
+                      "on-secondary": "#001a1a",
+                      "on-primary-fixed-variant": "#8c0038",
+                      "secondary": "#00ffcc",
+                      "surface-container-lowest": "#0a0a12",
+                      "on-surface-variant": "#a098b0",
+                      "secondary-fixed": "#c0fff4",
+                      "inverse-primary": "#8c0038",
+                      "surface-variant": "#1e1e30",
+                      "surface-container": "#141422",
+                      "on-surface": "#e8e0f0",
+                      "on-tertiary": "#1a1000",
+                      "tertiary": "#ffe04a",
+                      "inverse-on-surface": "#0a0a12",
+                      "tertiary-container": "#665200",
+                      "on-error": "#1a0000",
+                      "background": "#0a0a12",
+                      "surface-bright": "#1a1a2e",
+                      "on-background": "#e8e0f0",
+                      "secondary-fixed-dim": "#00e6b8",
+                      "primary": "#ff2d78",
+                      "on-primary-container": "#ffe0ec",
+                      "on-error-container": "#ffa0a0",
+                      "primary-fixed": "#ffe0ec",
+                      "on-tertiary-fixed-variant": "#665200",
+                      "inverse-surface": "#e8e0f0",
+                      "surface-dim": "#0f0f1a",
+                      "error-container": "#3d0f0f",
+                      "on-secondary-fixed-variant": "#004d4d",
+                      "tertiary-fixed-dim": "#ffe04a",
+                      "surface-container-highest": "#28283e",
+                      "error": "#ff4444",
+                      "on-primary": "#1a0010",
+                      "outline-variant": "#302840",
+                      "on-tertiary-fixed": "#1a1000",
+                      "on-secondary-fixed": "#001a1a",
+                      "surface": "#0f0f1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Sora"
+                      ],
+                      "display": [
+                              "Sora"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            font-family: theme('fontFamily.body');
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        .neon-text-primary {
+            text-shadow: 0 0 8px currentColor;
+        }
+        
+        .neon-text-secondary {
+            text-shadow: 0 0 8px currentColor;
+        }
+
+        .neon-border-primary {
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+
+        .neon-border-secondary {
+            border: 1px solid rgba(0, 255, 204, 0.5);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1);
+        }
+
+        .cyber-grid {
+            background-image: 
+                linear-gradient(rgba(0, 255, 204, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 204, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-position: center;
+        }
+
+        /* Glitch effect for hover states */
+        .glitch-hover:hover {
+            animation: glitch-anim 0.2s linear infinite;
+        }
+
+        @keyframes glitch-anim {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 1px) }
+            40% { transform: translate(-1px, -1px) }
+            60% { transform: translate(2px, 1px) }
+            80% { transform: translate(1px, -1px) }
+            100% { transform: translate(0) }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: theme('colors.surface-container-lowest');
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.surface-variant');
+            border-radius: theme('borderRadius.DEFAULT');
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.primary');
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative cyber-grid">
+<!-- Ambient Background Lighting -->
+<div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-[100%] blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-secondary/5 rounded-[100%] blur-[150px]"></div>
+<div class="absolute top-[40%] left-[60%] w-[30%] h-[30%] bg-tertiary/5 rounded-[100%] blur-[100px]"></div>
+</div>
+<!-- TopNavBar -->
+<nav class="bg-surface-container/80 backdrop-blur-md fixed top-0 w-full border-b border-primary/30 shadow-[0_4px_20px_rgba(255,45,120,0.1)] shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] flex justify-between items-center px-8 h-20 w-full z-50">
+<div class="flex items-center gap-12">
+<a class="font-display font-black text-2xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]" href="#">SCROLL_MUSEUM</a>
+<div class="hidden md:flex gap-8">
+<a class="font-headline font-bold uppercase tracking-widest text-sm text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300 active:scale-95 transition-transform" href="#">ARCHIVE</a>
+<a class="font-headline font-bold uppercase tracking-widest text-sm text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300 active:scale-95 transition-transform" href="#">TIMELINE</a>
+<a class="font-headline font-bold uppercase tracking-widest text-sm text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300 active:scale-95 transition-transform" href="#">CITADEL</a>
+<a class="font-headline font-bold uppercase tracking-widest text-sm text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300 active:scale-95 transition-transform" href="#">DECRYPT</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="font-headline font-bold uppercase tracking-widest text-sm text-primary neon-border-primary px-6 py-2 rounded hover:shadow-[0_0_16px_rgba(255,45,120,0.4)] transition-all duration-300">
+                ACCESS_PORTAL
+            </button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto w-full flex flex-col gap-24">
+<!-- Hero Section -->
+<section class="text-center space-y-6 pt-12 fade-in-up">
+<h1 class="font-display font-black text-5xl md:text-7xl text-on-background tracking-tighter">
+                THE <span class="text-secondary neon-text-secondary">ARCHITECTS</span>
+</h1>
+<p class="font-body text-on-surface-variant max-w-2xl mx-auto text-lg leading-relaxed">
+                Acknowledging the neural architects, code weavers, and patron entities who constructed the Scroll Museum infrastructure.
+            </p>
+<div class="w-24 h-1 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto mt-8 opacity-50"></div>
+</section>
+<!-- Technical Team (Bento Grid) -->
+<section class="space-y-12 fade-in-up">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-tertiary">terminal</span>
+<h2 class="font-headline font-bold text-2xl tracking-wide text-on-background">CORE_SYSTEM_ENGINEERS</h2>
+<div class="flex-grow h-px bg-gradient-to-r from-outline-variant to-transparent"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Lead Architect -->
+<div class="col-span-1 md:col-span-2 bg-surface-container rounded-lg p-8 neon-border-secondary relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="relative z-10 flex flex-col md:flex-row gap-8 items-start md:items-center">
+<img alt="Portrait of Lead Architect" class="w-32 h-32 rounded-full object-cover border-2 border-secondary/30 grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A striking portrait of a cybernetic software architect in a dimly lit server room. Neon cyan light strips reflect off their metallic augmentations and dark clothing. The atmosphere is intense, focused, and futuristic, embodying a cyberpunk aesthetic. Moody shadows contrast with bright, localized technical readouts." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXBZZT9H-s_qDwffVsCUutpAXCsQd6O4SFN_i3awXm5leQMNdzqFtFNtaMeFrV_Iouay6X_fCAyq0I38G5howYqY0OwiiCHcSX7MUDE1G2O0Z1iUydRs4Y5fn-IuJyZ_ys8moXasolddNktW_q1_37j48y6_gZYdlBGnKE_eqlrnKl6Dt66itHd76DnwCNw84NO_qeze33ddzNNw1EeCe3Lo_Ng5g9X0wAfcxG4tkENQ0DQmvD9tpCVsbTGL8jEzykuzzbE6nx3P9f"/>
+<div class="space-y-2">
+<div class="font-label text-secondary text-sm tracking-widest">LEAD_ARCHITECT // LEVEL_01</div>
+<h3 class="font-headline font-bold text-3xl">Dr. Aris Vance</h3>
+<p class="font-body text-on-surface-variant text-sm max-w-md">Designed the quantum neural routing protocol that powers the core exhibition space. Specializes in low-latency holographic data streaming.</p>
+</div>
+</div>
+</div>
+<!-- Security Ops -->
+<div class="bg-surface-container rounded-lg p-8 border border-outline-variant hover:border-primary/50 transition-colors duration-300 flex flex-col justify-between group">
+<div class="space-y-4">
+<div class="flex justify-between items-start">
+<div class="font-label text-primary text-xs tracking-widest opacity-80">SEC_OPS</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">shield</span>
+</div>
+<h3 class="font-headline font-bold text-xl">Kaelen "Null" Thorne</h3>
+<p class="font-body text-on-surface-variant text-xs">Developed the intrusion counter-measures and firewall matrices for the artifact vaults.</p>
+</div>
+</div>
+<!-- UI/UX Designer -->
+<div class="bg-surface-container rounded-lg p-8 border border-outline-variant hover:border-tertiary/50 transition-colors duration-300 flex flex-col justify-between group">
+<div class="space-y-4">
+<div class="flex justify-between items-start">
+<div class="font-label text-tertiary text-xs tracking-widest opacity-80">INTERFACE_DESIGN</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-tertiary transition-colors">brush</span>
+</div>
+<h3 class="font-headline font-bold text-xl">Ria Chen</h3>
+<p class="font-body text-on-surface-variant text-xs">Crafted the optic-nerve translation layers and the tactile haptic feedback systems.</p>
+</div>
+</div>
+<!-- Database Admin -->
+<div class="col-span-1 md:col-span-2 bg-surface-container rounded-lg p-8 border border-outline-variant hover:border-secondary/50 transition-colors duration-300 flex flex-col md:flex-row gap-6 items-center group">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-secondary transition-colors">database</span>
+<div class="space-y-2">
+<div class="font-label text-secondary text-xs tracking-widest opacity-80">DATA_WEAVER</div>
+<h3 class="font-headline font-bold text-xl">Jax "Query" Moross</h3>
+<p class="font-body text-on-surface-variant text-xs max-w-lg">Maintains the petabyte-scale archival arrays deep within the museum's subterranean cooling levels.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Patrons & Supporters (Glassmorphism List) -->
+<section class="space-y-12 fade-in-up">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">diamond</span>
+<h2 class="font-headline font-bold text-2xl tracking-wide text-on-background">EXALTED_PATRONS</h2>
+<div class="flex-grow h-px bg-gradient-to-r from-outline-variant to-transparent"></div>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Patron Tier 1 -->
+<div class="bg-surface-container-high/40 backdrop-blur-sm border-l-4 border-primary p-6 rounded-r-lg flex justify-between items-center hover:bg-surface-container-high transition-colors group">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 bg-primary/10 rounded flex items-center justify-center text-primary font-label text-xl font-bold group-hover:bg-primary group-hover:text-on-primary transition-all">01</div>
+<div>
+<h4 class="font-headline font-bold text-lg text-on-surface">The Obsidian Syndicate</h4>
+<div class="font-label text-on-surface-variant text-xs mt-1">TIER: OMEGA // FUNDING: CLASSIFIED</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary/50 group-hover:text-primary transition-colors">stars</span>
+</div>
+<!-- Patron Tier 2 -->
+<div class="bg-surface-container-high/40 backdrop-blur-sm border-l-4 border-secondary p-6 rounded-r-lg flex justify-between items-center hover:bg-surface-container-high transition-colors group">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 bg-secondary/10 rounded flex items-center justify-center text-secondary font-label text-xl font-bold group-hover:bg-secondary group-hover:text-on-secondary transition-all">02</div>
+<div>
+<h4 class="font-headline font-bold text-lg text-on-surface">Neo-Kyoto Preservation Trust</h4>
+<div class="font-label text-on-surface-variant text-xs mt-1">TIER: ALPHA // FUNDING: 500K CREDITS</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary/50 group-hover:text-secondary transition-colors">account_balance</span>
+</div>
+<!-- Patron Tier 3 -->
+<div class="bg-surface-container-high/40 backdrop-blur-sm border-l-4 border-tertiary p-6 rounded-r-lg flex justify-between items-center hover:bg-surface-container-high transition-colors group">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 bg-tertiary/10 rounded flex items-center justify-center text-tertiary font-label text-xl font-bold group-hover:bg-tertiary group-hover:text-on-tertiary transition-all">03</div>
+<div>
+<h4 class="font-headline font-bold text-lg text-on-surface">Dr. Elena Rostova</h4>
+<div class="font-label text-on-surface-variant text-xs mt-1">TIER: BETA // ARTIFACT DONOR</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary/50 group-hover:text-tertiary transition-colors">military_tech</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-8 border-t border-outline-variant/10 flex flex-col items-center gap-4 w-full mt-auto relative z-10">
+<div class="flex gap-8">
+<a class="font-label text-[10px] tracking-widest uppercase opacity-50 text-on-surface-variant hover:text-primary transition-colors" href="#">PROTOCOLS</a>
+<a class="font-label text-[10px] tracking-widest uppercase opacity-50 text-on-surface-variant hover:text-primary transition-colors" href="#">ENCRYPTION_KEY</a>
+<a class="font-label text-[10px] tracking-widest uppercase opacity-50 text-on-surface-variant hover:text-primary transition-colors" href="#">SUPPORT</a>
+</div>
+<div class="font-label text-[10px] tracking-widest uppercase opacity-50 text-on-surface-variant">
+            © 2077 NEON_TOKYO_ARCHIVE // ALL RIGHTS RESERVED
+        </div>
+</footer>
+<script>
+        // Simple intersection observer for fade-in animations on scroll
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach((el) => {
+                observer.observe(el);
+            });
+            
+            // Trigger initial visible elements
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in-up').forEach((el) => {
+                    const rect = el.getBoundingClientRect();
+                    if(rect.top < window.innerHeight) {
+                        el.classList.add('visible');
+                    }
+                });
+            }, 100);
+        });
+    </script>
+</body></html>

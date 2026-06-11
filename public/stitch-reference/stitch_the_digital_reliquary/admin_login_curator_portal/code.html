@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Curator Access</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700;800&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#1a0000",
+                        "tertiary": "#ffe04a",
+                        "surface-bright": "#1a1a2e",
+                        "inverse-primary": "#8c0038",
+                        "surface-container-highest": "#28283e",
+                        "primary-fixed": "#ffe0ec",
+                        "on-tertiary-fixed": "#1a1000",
+                        "error-container": "#3d0f0f",
+                        "surface-container-high": "#1e1e30",
+                        "on-primary": "#1a0010",
+                        "surface-container": "#141422",
+                        "surface-variant": "#1e1e30",
+                        "outline-variant": "#302840",
+                        "on-tertiary-container": "#fff0c0",
+                        "on-tertiary": "#1a1000",
+                        "surface-dim": "#0f0f1a",
+                        "on-error-container": "#ffa0a0",
+                        "on-primary-fixed": "#3d0020",
+                        "on-primary-container": "#ffe0ec",
+                        "on-primary-fixed-variant": "#8c0038",
+                        "on-secondary-fixed": "#001a1a",
+                        "tertiary-fixed": "#fff0c0",
+                        "secondary": "#00ffcc",
+                        "on-surface-variant": "#a098b0",
+                        "error": "#ff4444",
+                        "primary-container": "#b3004e",
+                        "tertiary-fixed-dim": "#ffe04a",
+                        "inverse-on-surface": "#0a0a12",
+                        "on-secondary-container": "#c0fff4",
+                        "inverse-surface": "#e8e0f0",
+                        "primary": "#ff2d78",
+                        "tertiary-container": "#665200",
+                        "primary-fixed-dim": "#ff80aa",
+                        "on-tertiary-fixed-variant": "#665200",
+                        "secondary-fixed": "#c0fff4",
+                        "surface": "#0f0f1a",
+                        "surface-container-lowest": "#0a0a12",
+                        "on-surface": "#e8e0f0",
+                        "surface-container-low": "#111118",
+                        "outline": "#5a5068",
+                        "on-secondary-fixed-variant": "#004d4d",
+                        "background": "#0a0a12",
+                        "secondary-fixed-dim": "#00e6b8",
+                        "on-background": "#e8e0f0",
+                        "surface-tint": "#ff2d78",
+                        "on-secondary": "#001a1a",
+                        "secondary-container": "#004d3d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Sora", "sans-serif"],
+                        "display": ["Sora", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Space Grotesk", "monospace"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Electric Nightscape Core Effects */
+        .neon-text-glow-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-text-glow-secondary { text-shadow: 0 0 8px currentColor; }
+        .neon-box-glow-primary { box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1), 0 0 16px rgba(255, 45, 120, 0.2); }
+        .neon-box-glow-hover:hover { box-shadow: inset 0 0 15px rgba(255, 45, 120, 0.2), 0 0 24px rgba(255, 45, 120, 0.4); }
+        .neon-border-glow { border: 1px solid rgba(255, 45, 120, 0.3); }
+        
+        .scanline-overlay {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.1) 50%,
+                rgba(0,0,0,0.1)
+            );
+            background-size: 100% 4px;
+        }
+
+        .bg-spotlight {
+            background: radial-gradient(circle at 50% 40%, rgba(255, 45, 120, 0.08) 0%, rgba(10, 10, 18, 1) 60%);
+        }
+
+        /* Particle Animation */
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 45, 120, 0.4);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            animation: float 8s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            20% { opacity: 0.8; box-shadow: 0 0 8px rgba(255, 45, 120, 0.6); }
+            80% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) translateX(20px); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen overflow-hidden relative antialiased selection:bg-primary/30 selection:text-primary">
+<!-- Environmental Layers -->
+<div class="fixed inset-0 bg-spotlight z-0"></div>
+<div class="fixed inset-0 scanline-overlay z-0 pointer-events-none opacity-50 mix-blend-overlay"></div>
+<div class="fixed inset-0 z-0 overflow-hidden pointer-events-none" id="particles-container"></div>
+<!-- Main Canvas -->
+<main class="relative z-10 min-h-screen flex flex-col items-center justify-center p-6">
+<!-- Login Container (Glassmorphism + Neon) -->
+<div class="w-full max-w-md backdrop-blur-xl bg-surface-container/80 rounded-lg p-8 sm:p-10 neon-border-glow neon-box-glow-primary flex flex-col gap-8 shadow-2xl relative">
+<!-- Header Section -->
+<header class="text-center space-y-3">
+<h1 class="font-headline font-extrabold text-3xl tracking-wider text-primary drop-shadow-[0_0_12px_rgba(255,45,120,0.6)] uppercase">
+                    SCROLL MUSEUM
+                </h1>
+<p class="font-label text-xs tracking-widest text-secondary neon-text-glow-secondary uppercase">
+                    CURATOR ACCESS REQUIRED
+                </p>
+<div class="w-16 h-px bg-primary/40 mx-auto mt-4 drop-shadow-[0_0_4px_rgba(255,45,120,0.8)]"></div>
+</header>
+<!-- Login Form -->
+<form class="space-y-6" onsubmit="event.preventDefault();">
+<!-- Personnel ID Input -->
+<div class="space-y-2 group">
+<label class="block font-label text-xs text-on-surface-variant uppercase tracking-wide group-focus-within:text-primary transition-colors" for="personnel-id">
+                        Personnel ID
+                    </label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-secondary text-lg group-focus-within:text-primary transition-colors" style="font-variation-settings: 'FILL' 0;">
+                            account_circle
+                        </span>
+<input class="w-full bg-surface-dim border-b border-outline-variant/50 border-t-0 border-l-0 border-r-0 rounded-none py-3 pl-10 pr-4 text-on-surface font-label text-sm placeholder:text-on-surface-variant/30 focus:border-primary focus:ring-0 focus:outline-none transition-all focus:bg-surface-dim/80 shadow-[inset_0_-1px_0_rgba(255,45,120,0)] focus:shadow-[inset_0_-2px_8px_rgba(255,45,120,0.2)]" id="personnel-id" placeholder="ID_ALPHA_09X" type="text"/>
+</div>
+</div>
+<!-- Cipher Input -->
+<div class="space-y-2 group">
+<label class="block font-label text-xs text-on-surface-variant uppercase tracking-wide group-focus-within:text-primary transition-colors flex justify-between" for="cipher">
+<span>Cipher</span>
+<a class="text-on-surface-variant hover:text-secondary hover:underline decoration-secondary/50 transition-colors" href="#">Override?</a>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-secondary text-lg group-focus-within:text-primary transition-colors" style="font-variation-settings: 'FILL' 0;">
+                            fingerprint
+                        </span>
+<input class="w-full bg-surface-dim border-b border-outline-variant/50 border-t-0 border-l-0 border-r-0 rounded-none py-3 pl-10 pr-4 text-on-surface font-label text-sm tracking-widest placeholder:text-on-surface-variant/30 focus:border-primary focus:ring-0 focus:outline-none transition-all focus:bg-surface-dim/80 shadow-[inset_0_-1px_0_rgba(255,45,120,0)] focus:shadow-[inset_0_-2px_8px_rgba(255,45,120,0.2)]" id="cipher" placeholder="••••••••••••" type="password"/>
+</div>
+</div>
+<!-- CTA -->
+<div class="pt-4">
+<button class="w-full group relative flex items-center justify-center gap-3 bg-surface-dim border border-primary/40 rounded-DEFAULT py-4 px-6 text-primary font-headline font-bold tracking-widest uppercase transition-all duration-300 neon-box-glow-hover hover:border-primary hover:bg-primary/5 active:scale-[0.98]" type="submit">
+<span class="neon-text-glow-primary">INITIATE SESSION</span>
+<span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform group-hover:text-tertiary" style="font-variation-settings: 'FILL' 0;">
+                            arrow_forward
+                        </span>
+</button>
+</div>
+</form>
+<!-- Diagnostic decorative elements -->
+<div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-primary/50"></div>
+<div class="absolute top-0 right-0 w-2 h-2 border-t border-r border-primary/50"></div>
+<div class="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-primary/50"></div>
+<div class="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-primary/50"></div>
+</div>
+<!-- Footer Notice -->
+<footer class="absolute bottom-6 w-full text-center px-4">
+<p class="font-label text-[10px] text-on-surface-variant/50 tracking-widest uppercase flex items-center justify-center gap-2">
+<span class="w-2 h-2 bg-error rounded-full animate-pulse shadow-[0_0_8px_rgba(255,68,68,0.8)]"></span>
+                UNAUTHORIZED ACCESS IS LOGGED // SYSTEM.HALT
+            </p>
+</footer>
+</main>
+<!-- Vanilla JS for Particle Ambient Effect -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('particles-container');
+            const particleCount = 20;
+
+            for (let i = 0; i < particleCount; i++) {
+                createParticle();
+            }
+
+            function createParticle() {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Randomize properties
+                const size = Math.random() * 3 + 1; // 1px to 4px
+                const startX = Math.random() * 100; // 0vw to 100vw
+                const duration = Math.random() * 10 + 5; // 5s to 15s
+                const delay = Math.random() * 10; // 0s to 10s
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${startX}vw`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+
+                container.appendChild(particle);
+
+                // Recreate particle when animation ends to keep loop infinite
+                particle.addEventListener('animationend', () => {
+                    particle.remove();
+                    createParticle();
+                });
+            }
+        });
+    </script>
+</body></html>

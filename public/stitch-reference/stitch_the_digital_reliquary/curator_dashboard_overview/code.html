@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Curator Dashboard - Scroll Museum</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#e8e0f0",
+                        "on-surface-variant": "#a098b0",
+                        "on-background": "#e8e0f0",
+                        "on-tertiary": "#1a1000",
+                        "background": "#0a0a12",
+                        "inverse-surface": "#e8e0f0",
+                        "tertiary-fixed": "#fff0c0",
+                        "surface-tint": "#ff2d78",
+                        "surface-container-low": "#111118",
+                        "surface": "#0f0f1a",
+                        "inverse-primary": "#8c0038",
+                        "surface-dim": "#0f0f1a",
+                        "tertiary-fixed-dim": "#ffe04a",
+                        "tertiary": "#ffe04a",
+                        "on-primary-container": "#ffe0ec",
+                        "primary-fixed-dim": "#ff80aa",
+                        "surface-variant": "#1e1e30",
+                        "secondary-fixed-dim": "#00e6b8",
+                        "surface-container-lowest": "#0a0a12",
+                        "outline-variant": "#302840",
+                        "on-tertiary-fixed-variant": "#665200",
+                        "on-secondary-container": "#c0fff4",
+                        "on-tertiary-fixed": "#1a1000",
+                        "on-secondary-fixed-variant": "#004d4d",
+                        "secondary-container": "#004d3d",
+                        "on-error": "#1a0000",
+                        "secondary": "#00ffcc",
+                        "surface-container": "#141422",
+                        "on-error-container": "#ffa0a0",
+                        "primary-container": "#b3004e",
+                        "on-primary-fixed": "#3d0020",
+                        "surface-container-high": "#1e1e30",
+                        "on-tertiary-container": "#fff0c0",
+                        "tertiary-container": "#665200",
+                        "secondary-fixed": "#c0fff4",
+                        "on-secondary-fixed": "#001a1a",
+                        "primary-fixed": "#ffe0ec",
+                        "error-container": "#3d0f0f",
+                        "error": "#ff4444",
+                        "primary": "#ff2d78",
+                        "on-secondary": "#001a1a",
+                        "on-primary-fixed-variant": "#8c0038",
+                        "surface-container-highest": "#28283e",
+                        "on-primary": "#1a0010",
+                        "surface-bright": "#1a1a2e",
+                        "outline": "#5a5068",
+                        "inverse-on-surface": "#0a0a12"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    fontFamily: {
+                        "headline": ["Sora"],
+                        "display": ["Sora"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .neon-glow-primary { box-shadow: 0 0 16px rgba(255, 45, 120, 0.2); }
+        .neon-glow-primary-hover:hover { box-shadow: 0 0 24px rgba(255, 45, 120, 0.4); border-color: rgba(255, 45, 120, 0.8); }
+        .neon-glow-secondary-hover:hover { box-shadow: 0 0 24px rgba(0, 255, 204, 0.4); border-color: rgba(0, 255, 204, 0.8); }
+        .neon-glow-tertiary-hover:hover { box-shadow: 0 0 24px rgba(255, 224, 74, 0.4); border-color: rgba(255, 224, 74, 0.8); }
+        .neon-text-primary { text-shadow: 0 0 8px currentColor; }
+        
+        /* Scanline effect for background subtle texture */
+        .bg-scanlines {
+            background-image: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body overflow-x-hidden bg-scanlines min-h-screen flex">
+<!-- SideNavBar Component -->
+<nav class="bg-surface-container-low dark:bg-surface-container-low h-screen w-64 fixed left-0 top-0 border-r border-outline-variant/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.05)] flex flex-col h-full py-6 z-40 transition-all duration-300 ease-in-out">
+<!-- Header/Brand -->
+<div class="px-6 mb-10 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/50 shadow-[0_0_8px_rgba(255,45,120,0.4)]">
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="text-xl font-headline font-bold tracking-wider text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)] uppercase">Scroll Museum</h1>
+<p class="font-label text-xs text-on-surface-variant uppercase tracking-widest mt-1">Curator Portal</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-2 px-2 font-label">
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 border-r-2 border-primary shadow-[0_0_15px_rgba(255,45,120,0.3)] transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="tracking-wide">Overview</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50" href="#">
+<span class="material-symbols-outlined">museum</span>
+<span class="tracking-wide">Exhibits</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50" href="#">
+<span class="material-symbols-outlined">collections_bookmark</span>
+<span class="tracking-wide">Collections</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="tracking-wide">Guestbook</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="tracking-wide">Settings</span>
+</a>
+</div>
+<!-- CTA -->
+<div class="px-6 mt-auto">
+<button class="w-full py-3 px-4 bg-surface-container border border-primary/50 text-primary font-label uppercase tracking-widest text-sm rounded hover:bg-primary hover:text-on-primary transition-all duration-300 neon-glow-primary neon-glow-primary-hover flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Exhibit
+            </button>
+</div>
+</nav>
+<!-- TopAppBar Component -->
+<header class="bg-surface/80 backdrop-blur-md text-primary dark:text-primary fixed top-0 right-0 w-[calc(100%-16rem)] z-50 border-b border-outline-variant/30 flex justify-between items-center h-16 px-8">
+<!-- Search -->
+<div class="flex-1 flex items-center">
+<div class="relative w-96 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-secondary transition-colors">search</span>
+<input class="w-full bg-surface-container-high border-b border-outline-variant focus:border-secondary/50 text-on-surface font-body text-sm px-10 py-2 outline-none focus:ring-0 focus-within:ring-1 focus-within:ring-secondary/50 transition-all placeholder:text-on-surface-variant/50" placeholder="Search exhibits, artifacts, logs..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-secondary transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full shadow-[0_0_6px_rgba(255,45,120,0.8)]"></span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 w-[calc(100%-16rem)] pt-16 min-h-screen p-8">
+<!-- Dashboard Header -->
+<div class="mb-10 flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-headline font-bold text-on-surface mb-1">System Overview</h2>
+<p class="font-label text-on-surface-variant text-sm tracking-wide">Live Feed • <span class="text-secondary neon-text-primary">Connected</span></p>
+</div>
+<div class="font-label text-sm text-on-surface-variant bg-surface-container-low px-4 py-2 rounded border border-outline-variant/30">
+                Cycle: 489.2A // Sector 7
+            </div>
+</div>
+<!-- KPI Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- KPI: Visitors -->
+<div class="bg-surface-container border border-primary/20 rounded-lg p-6 relative overflow-hidden group transition-all duration-500 neon-glow-primary-hover">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-all"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<span class="font-label text-on-surface-variant text-sm uppercase tracking-widest">Total Visitors</span>
+<span class="material-symbols-outlined text-primary">groups</span>
+</div>
+<div class="relative z-10">
+<h3 class="text-4xl font-headline font-bold text-on-surface">14,208</h3>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-secondary text-sm">trending_up</span>
+<span class="text-secondary font-label text-xs">+12.5% this cycle</span>
+</div>
+</div>
+</div>
+<!-- KPI: Likes -->
+<div class="bg-surface-container border border-secondary/20 rounded-lg p-6 relative overflow-hidden group transition-all duration-500 neon-glow-secondary-hover">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-secondary/5 rounded-full blur-2xl group-hover:bg-secondary/10 transition-all"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<span class="font-label text-on-surface-variant text-sm uppercase tracking-widest">Artifact Likes</span>
+<span class="material-symbols-outlined text-secondary">favorite</span>
+</div>
+<div class="relative z-10">
+<h3 class="text-4xl font-headline font-bold text-on-surface">8,942</h3>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-secondary text-sm">trending_up</span>
+<span class="text-secondary font-label text-xs">+5.2% this cycle</span>
+</div>
+</div>
+</div>
+<!-- KPI: Guestbook -->
+<div class="bg-surface-container border border-tertiary/20 rounded-lg p-6 relative overflow-hidden group transition-all duration-500 neon-glow-tertiary-hover">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-tertiary/5 rounded-full blur-2xl group-hover:bg-tertiary/10 transition-all"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<span class="font-label text-on-surface-variant text-sm uppercase tracking-widest">Guestbook Pending</span>
+<span class="material-symbols-outlined text-tertiary">rate_review</span>
+</div>
+<div class="relative z-10">
+<h3 class="text-4xl font-headline font-bold text-on-surface">156</h3>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-tertiary text-sm">hourglass_empty</span>
+<span class="text-tertiary font-label text-xs">Action Required</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Lower Grid: Feed & Chart -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Latest Activity Feed -->
+<div class="lg:col-span-2 bg-surface-container border border-outline-variant/30 rounded-lg p-6">
+<div class="flex justify-between items-center mb-6 border-b border-outline-variant/30 pb-4">
+<h3 class="font-headline font-bold text-lg text-on-surface">Latest Activity Network</h3>
+<button class="text-secondary font-label text-xs hover:text-primary transition-colors">View All Logs</button>
+</div>
+<div class="space-y-4">
+<!-- Feed Item 1 -->
+<div class="flex gap-4 items-start p-3 hover:bg-surface-container-high rounded transition-colors group">
+<div class="w-8 h-8 rounded bg-primary/10 border border-primary/30 flex items-center justify-center flex-shrink-0 group-hover:border-primary/80 transition-all shadow-[0_0_8px_rgba(255,45,120,0.1)]">
+<span class="material-symbols-outlined text-primary text-sm">visibility</span>
+</div>
+<div class="flex-1">
+<p class="font-body text-sm text-on-surface"><span class="text-secondary font-medium">User_992</span> viewed <span class="text-on-surface font-medium">Cyber-Samurai Armor (Exh-04)</span></p>
+<p class="font-label text-xs text-on-surface-variant mt-1">2 mins ago</p>
+</div>
+</div>
+<!-- Feed Item 2 -->
+<div class="flex gap-4 items-start p-3 hover:bg-surface-container-high rounded transition-colors group">
+<div class="w-8 h-8 rounded bg-tertiary/10 border border-tertiary/30 flex items-center justify-center flex-shrink-0 group-hover:border-tertiary/80 transition-all shadow-[0_0_8px_rgba(255,224,74,0.1)]">
+<span class="material-symbols-outlined text-tertiary text-sm">draw</span>
+</div>
+<div class="flex-1">
+<p class="font-body text-sm text-on-surface">New entry submitted to <span class="text-tertiary font-medium">Neon Grid Guestbook</span></p>
+<p class="font-label text-xs text-on-surface-variant mt-1">15 mins ago • Pending Review</p>
+</div>
+</div>
+<!-- Feed Item 3 -->
+<div class="flex gap-4 items-start p-3 hover:bg-surface-container-high rounded transition-colors group">
+<div class="w-8 h-8 rounded bg-secondary/10 border border-secondary/30 flex items-center justify-center flex-shrink-0 group-hover:border-secondary/80 transition-all shadow-[0_0_8px_rgba(0,255,204,0.1)]">
+<span class="material-symbols-outlined text-secondary text-sm">favorite</span>
+</div>
+<div class="flex-1">
+<p class="font-body text-sm text-on-surface"><span class="text-secondary font-medium">Anomaly_Detect</span> flagged high engagement on <span class="text-on-surface font-medium">Data-Core Sculptures</span></p>
+<p class="font-label text-xs text-on-surface-variant mt-1">1 hour ago</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Mini Chart: Daily Scroll Depth -->
+<div class="bg-surface-container border border-outline-variant/30 rounded-lg p-6 flex flex-col">
+<div class="mb-4">
+<h3 class="font-headline font-bold text-lg text-on-surface">Daily Scroll Depth</h3>
+<p class="font-label text-xs text-on-surface-variant mt-1">Avg. user penetration per exhibit</p>
+</div>
+<!-- Abstract Chart Visualization (CSS based for premium feel without heavy assets) -->
+<div class="flex-1 relative mt-4 flex items-end gap-2 h-32 border-b border-l border-outline-variant/50 p-2">
+<div class="w-full bg-gradient-to-t from-primary/20 to-transparent h-[40%] rounded-t border-t border-primary/50 relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-label text-primary opacity-0 group-hover:opacity-100 transition-opacity">40%</div>
+</div>
+<div class="w-full bg-gradient-to-t from-secondary/20 to-transparent h-[65%] rounded-t border-t border-secondary/50 relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-label text-secondary opacity-0 group-hover:opacity-100 transition-opacity">65%</div>
+</div>
+<div class="w-full bg-gradient-to-t from-primary/40 to-transparent h-[85%] rounded-t border-t border-primary/80 shadow-[0_-5px_15px_rgba(255,45,120,0.2)] relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-label text-primary opacity-0 group-hover:opacity-100 transition-opacity neon-text-primary">85%</div>
+</div>
+<div class="w-full bg-gradient-to-t from-secondary/30 to-transparent h-[50%] rounded-t border-t border-secondary/50 relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-label text-secondary opacity-0 group-hover:opacity-100 transition-opacity">50%</div>
+</div>
+<div class="w-full bg-gradient-to-t from-primary/20 to-transparent h-[70%] rounded-t border-t border-primary/50 relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-label text-primary opacity-0 group-hover:opacity-100 transition-opacity">70%</div>
+</div>
+</div>
+<div class="flex justify-between mt-2 font-label text-[10px] text-on-surface-variant">
+<span>Exh-01</span>
+<span>Exh-02</span>
+<span>Exh-03</span>
+<span>Exh-04</span>
+<span>Exh-05</span>
+</div>
+</div>
+</div>
+</main>
+</body></html>

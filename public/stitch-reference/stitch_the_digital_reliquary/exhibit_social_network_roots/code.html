@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Social Network Roots</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;900&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#3d0020",
+                    "on-tertiary-container": "#fff0c0",
+                    "on-secondary-container": "#c0fff4",
+                    "secondary-container": "#004d3d",
+                    "primary-fixed-dim": "#ff80aa",
+                    "primary-container": "#b3004e",
+                    "outline": "#5a5068",
+                    "surface-container-low": "#111118",
+                    "tertiary-fixed": "#fff0c0",
+                    "surface-tint": "#ff2d78",
+                    "surface-container-high": "#1e1e30",
+                    "on-secondary": "#001a1a",
+                    "on-primary-fixed-variant": "#8c0038",
+                    "secondary": "#00ffcc",
+                    "surface-container-lowest": "#0a0a12",
+                    "on-surface-variant": "#a098b0",
+                    "secondary-fixed": "#c0fff4",
+                    "inverse-primary": "#8c0038",
+                    "surface-variant": "#1e1e30",
+                    "surface-container": "#141422",
+                    "on-surface": "#e8e0f0",
+                    "on-tertiary": "#1a1000",
+                    "tertiary": "#ffe04a",
+                    "inverse-on-surface": "#0a0a12",
+                    "tertiary-container": "#665200",
+                    "on-error": "#1a0000",
+                    "background": "#0a0a12",
+                    "surface-bright": "#1a1a2e",
+                    "on-background": "#e8e0f0",
+                    "secondary-fixed-dim": "#00e6b8",
+                    "primary": "#ff2d78",
+                    "on-primary-container": "#ffe0ec",
+                    "on-error-container": "#ffa0a0",
+                    "primary-fixed": "#ffe0ec",
+                    "on-tertiary-fixed-variant": "#665200",
+                    "inverse-surface": "#e8e0f0",
+                    "surface-dim": "#0f0f1a",
+                    "error-container": "#3d0f0f",
+                    "on-secondary-fixed-variant": "#004d4d",
+                    "tertiary-fixed-dim": "#ffe04a",
+                    "surface-container-highest": "#28283e",
+                    "error": "#ff4444",
+                    "on-primary": "#1a0010",
+                    "outline-variant": "#302840",
+                    "on-tertiary-fixed": "#1a1000",
+                    "on-secondary-fixed": "#001a1a",
+                    "surface": "#0f0f1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Sora", "sans-serif"],
+                    "display": ["Sora", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Space Grotesk", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            overflow-x: hidden;
+        }
+        
+        .neon-text-primary { text-shadow: 0 0 8px theme('colors.primary'); }
+        .neon-text-secondary { text-shadow: 0 0 8px theme('colors.secondary'); }
+        .neon-text-tertiary { text-shadow: 0 0 8px theme('colors.tertiary'); }
+        
+        .neon-border-primary {
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+        
+        .neon-border-secondary {
+            border: 1px solid rgba(0, 255, 204, 0.5);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1);
+        }
+
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 255, 204, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 204, 0.05) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: theme('colors.background');
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -1px 0 theme('colors.primary');
+            animation: glitch-anim-1 2s infinite linear alternate-reverse;
+            clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -1px 0 theme('colors.secondary');
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+            clip-path: polygon(0 66%, 100% 66%, 100% 100%, 0 100%);
+        }
+
+        @keyframes glitch-anim-1 {
+            0% { clip-path: polygon(0 20%, 100% 20%, 100% 21%, 0 21%); }
+            20% { clip-path: polygon(0 33%, 100% 33%, 100% 33%, 0 33%); }
+            40% { clip-path: polygon(0 44%, 100% 44%, 100% 44%, 0 44%); }
+            60% { clip-path: polygon(0 50%, 100% 50%, 100% 20%, 0 20%); }
+            80% { clip-path: polygon(0 70%, 100% 70%, 100% 70%, 0 70%); }
+            100% { clip-path: polygon(0 80%, 100% 80%, 100% 80%, 0 80%); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip-path: polygon(0 25%, 100% 25%, 100% 30%, 0 30%); }
+            20% { clip-path: polygon(0 3%, 100% 3%, 100% 3%, 0 3%); }
+            40% { clip-path: polygon(0 5%, 100% 5%, 100% 20%, 0 20%); }
+            60% { clip-path: polygon(0 15%, 100% 15%, 100% 15%, 0 15%); }
+            80% { clip-path: polygon(0 90%, 100% 90%, 100% 90%, 0 90%); }
+            100% { clip-path: polygon(0 10%, 100% 10%, 100% 10%, 0 10%); }
+        }
+    </style>
+</head>
+<body class="antialiased font-body relative min-h-screen flex flex-col">
+<!-- Global Grid Texture -->
+<div class="fixed inset-0 cyber-grid pointer-events-none z-[-1]"></div>
+<!-- TopNavBar (Web) -->
+<nav class="hidden md:flex justify-between items-center px-8 h-20 w-full z-50 fixed top-0 w-full bg-surface-container/80 backdrop-blur-md border-b border-primary/30 shadow-[0_4px_20px_rgba(255,45,120,0.1)]">
+<div class="font-display font-black text-2xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">SCROLL_MUSEUM</div>
+<div class="flex gap-8">
+<a class="font-headline font-bold uppercase tracking-widest text-sm text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300" href="#">ARCHIVE</a>
+<a class="font-headline font-bold uppercase tracking-widest text-sm text-primary drop-shadow-[0_0_8px_currentColor] border-b-2 border-primary pb-1 active:scale-95 transition-transform" href="#">TIMELINE</a>
+<a class="font-headline font-bold uppercase tracking-widest text-sm text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300" href="#">CITADEL</a>
+<a class="font-headline font-bold uppercase tracking-widest text-sm text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300" href="#">DECRYPT</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/50 text-sm">search</span>
+<input class="bg-surface-container-low border-b border-primary/30 text-on-surface-variant text-sm pl-9 pr-4 py-1.5 focus:outline-none focus:border-primary focus:shadow-[0_1px_8px_rgba(255,45,120,0.4)] transition-all bg-transparent rounded-none placeholder-on-surface-variant/30 font-label" placeholder="Search Archives..." type="text"/>
+</div>
+<button class="bg-surface-container-low border border-primary/50 text-primary font-headline font-bold uppercase tracking-widest text-xs px-4 py-2 shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] hover:shadow-[0_0_16px_rgba(255,45,120,0.4)] hover:bg-primary/10 transition-all duration-300">ACCESS_PORTAL</button>
+</div>
+</nav>
+<!-- SideNavBar (Mobile) -->
+<nav class="md:hidden fixed left-0 top-0 h-full w-64 bg-surface-container-low/95 backdrop-blur-xl border-r border-secondary/20 shadow-[4px_0_24px_rgba(0,255,204,0.05)] flex flex-col py-6 z-50 transform -translate-x-full transition-transform duration-300" id="mobile-nav">
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container/30 border border-secondary/50 flex items-center justify-center neon-border-secondary">
+<span class="material-symbols-outlined text-secondary text-xl">memory</span>
+</div>
+<div>
+<h2 class="font-headline font-bold text-secondary text-lg leading-tight">CURATOR_OS</h2>
+<span class="font-label uppercase text-xs tracking-tighter text-on-surface-variant/60">V.2077.A4</span>
+</div>
+</div>
+<div class="flex flex-col flex-grow gap-1">
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 font-label uppercase text-xs tracking-tighter hover:bg-secondary/10 hover:text-secondary hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+                DASHBOARD
+            </a>
+<a class="bg-secondary-container/20 text-secondary border-l-4 border-secondary px-4 py-3 flex items-center gap-3 font-label uppercase text-xs tracking-tighter shadow-[inset_4px_0_12px_rgba(0,255,204,0.1)]" href="#">
+<span class="material-symbols-outlined text-lg neon-text-secondary">inventory_2</span>
+                RELIC_MANAGER
+            </a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 font-label uppercase text-xs tracking-tighter hover:bg-secondary/10 hover:text-secondary hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">analytics</span>
+                SIGNAL_LOGS
+            </a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 font-label uppercase text-xs tracking-tighter hover:bg-secondary/10 hover:text-secondary hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">admin_panel_settings</span>
+                USER_PERMITS
+            </a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 font-label uppercase text-xs tracking-tighter hover:bg-secondary/10 hover:text-secondary hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">terminal</span>
+                SYSTEM_CORE
+            </a>
+</div>
+<div class="px-4 mt-auto flex flex-col gap-4">
+<button class="w-full bg-surface-container-low border border-secondary/50 text-secondary font-headline font-bold uppercase text-xs py-2 shadow-[inset_0_0_12px_rgba(0,255,204,0.1)] hover:bg-secondary/10 transition-colors">PURGE_CACHE</button>
+<div class="flex flex-col gap-1 border-t border-secondary/10 pt-4">
+<a class="text-on-surface-variant/60 px-2 py-2 flex items-center gap-3 font-label uppercase text-xs tracking-tighter hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">settings</span>
+                    SETTINGS
+                </a>
+<a class="text-on-surface-variant/60 px-2 py-2 flex items-center gap-3 font-label uppercase text-xs tracking-tighter hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">power_settings_new</span>
+                    LOGOUT
+                </a>
+</div>
+</div>
+</nav>
+<!-- Mobile Menu Toggle (Floating) -->
+<button class="md:hidden fixed bottom-6 right-6 w-12 h-12 bg-surface-container-high rounded-full border border-primary/50 shadow-[0_0_16px_rgba(255,45,120,0.3)] z-50 flex items-center justify-center text-primary" onclick="document.getElementById('mobile-nav').classList.toggle('-translate-x-full')">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Main Canvas -->
+<main class="flex-grow pt-24 pb-12 px-6 md:px-12 lg:px-24 flex flex-col gap-12 max-w-7xl mx-auto w-full relative z-10">
+<!-- Hero Section -->
+<header class="relative w-full h-[409px] md:h-[512px] flex items-end pb-12 overflow-hidden border-b border-primary/20 neon-border-primary bg-surface-container-low">
+<div class="absolute inset-0 z-0 opacity-40">
+<img alt="Abstract rendering of digital neural networks in a cyberpunk aesthetic. The scene features glowing hot pink and cyan energetic lines connecting glowing nodes over a deep, dark blue-black background. High contrast lighting accentuates the high-tech, futuristic mood, simulating the flow of data in a retro-futuristic virtual space." class="w-full h-full object-cover mix-blend-screen" data-alt="Abstract rendering of digital neural networks in a cyberpunk aesthetic. The scene features glowing hot pink and cyan energetic lines connecting glowing nodes over a deep, dark blue-black background. High contrast lighting accentuates the high-tech, futuristic mood, simulating the flow of data in a retro-futuristic virtual space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUyoE8Xwf_G2J0IfYC0SKbg6Ey4BjXWzqBb_ZDD1A7szAgLceB6hXGCaIObRWDymCPUMhpVitOaa-tVVOksYyhspTCISYU_sEQM65BMyyfCntYuMpkIOgWW5pa2iqxrpLD3yoCr7faR_OQRnhV4qM-Z8BPRW8qDUoUZCd51G8Yroyl5X3Jocgpvq-X3KClz77O9-oeSvz7Jm9gVP7dhBk-94Y-praORcwst8SPU6eqWvwgamgH-5GZwpNq4fByh_9SnDvCT-fr5TDN"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent z-10"></div>
+<div class="relative z-20 flex flex-col gap-2 max-w-3xl">
+<span class="font-label text-secondary uppercase tracking-widest text-xs neon-text-secondary flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">history_edu</span>
+                    Exhibit 04 // Social Network Roots
+                </span>
+<h1 class="font-display font-black text-4xl md:text-6xl text-on-surface tracking-tight uppercase glitch" data-text="Excavating Digital Kinship">
+                    Excavating Digital Kinship
+                </h1>
+<p class="font-body text-on-surface-variant text-sm md:text-base leading-relaxed mt-4 max-w-2xl border-l-2 border-secondary/50 pl-4">
+                    Before the algorithmic homogenization of the modern web, early social topologies formed chaotic, organic structures. This exhibit reconstructs the foundational nodes of human connection in cyberspace: SixDegrees and Friendster.
+                </p>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6 w-full">
+<!-- Main Data Node (Large Card) -->
+<article class="col-span-1 md:col-span-8 bg-surface-container border border-outline-variant/30 neon-border-secondary p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-secondary">hub</span>
+</div>
+<div class="flex flex-col h-full z-10 relative">
+<h3 class="font-headline text-xl text-secondary font-bold uppercase flex items-center gap-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#00ffcc]"></span>
+                        The SixDegrees Topology (1997)
+                    </h3>
+<div class="flex-grow relative min-h-[300px] bg-surface-container-low/50 border border-secondary/10 rounded-sm mb-4 overflow-hidden flex items-center justify-center">
+<!-- Placeholder for interactive node graph -->
+<div class="text-center">
+<span class="material-symbols-outlined text-secondary/30 text-4xl mb-2 animate-pulse">schema</span>
+<p class="font-label text-xs text-on-surface-variant/50 uppercase tracking-widest">Initializing Node Graph Visualization...</p>
+</div>
+</div>
+<div class="font-body text-sm text-on-surface-variant space-y-3">
+<p>Based on the "six degrees of separation" concept, it mapped out explicit social links. Users sent messages and posted bulletin board items to people in their first, second, and third degrees.</p>
+<div class="flex gap-4 mt-2">
+<span class="bg-surface-variant px-2 py-1 text-[10px] font-label text-on-surface uppercase rounded-sm border border-outline-variant">Peak Users: ~3.5M</span>
+<span class="bg-surface-variant px-2 py-1 text-[10px] font-label text-on-surface uppercase rounded-sm border border-outline-variant">Status: Decommissioned</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Metadata Column (Small Cards) -->
+<div class="col-span-1 md:col-span-4 flex flex-col gap-6">
+<!-- Info Card -->
+<div class="bg-surface-container-high border border-primary/20 p-5 neon-border-primary relative">
+<h4 class="font-label text-primary uppercase text-xs tracking-widest mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">terminal</span>
+                        System Parameters
+                    </h4>
+<ul class="space-y-4 font-body text-sm text-on-surface-variant">
+<li class="flex justify-between border-b border-outline-variant/30 pb-2">
+<span class="text-on-surface/50 font-label">Protocol:</span>
+<span class="text-on-surface">Web 1.0 Transition</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/30 pb-2">
+<span class="text-on-surface/50 font-label">Data Structure:</span>
+<span class="text-secondary">Undirected Graphs</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/30 pb-2">
+<span class="text-on-surface/50 font-label">Primary Modality:</span>
+<span class="text-on-surface">Bulletin Boards</span>
+</li>
+</ul>
+</div>
+<!-- Warning/Context Card -->
+<div class="bg-surface-container border border-tertiary/30 p-5 shadow-[inset_0_0_12px_rgba(255,224,74,0.05)] relative flex-grow flex flex-col justify-center">
+<span class="material-symbols-outlined text-tertiary absolute top-4 right-4 opacity-20 text-4xl">warning</span>
+<h4 class="font-headline text-tertiary uppercase text-sm mb-2 neon-text-tertiary">Structural Failure Warning</h4>
+<p class="font-body text-xs text-on-surface-variant leading-relaxed">
+                        Early networks struggled with the "context collapse" phenomena. The infrastructure could not scale to support the exponential growth of relational databases required to maintain complex social graphs in real-time.
+                    </p>
+</div>
+</div>
+<!-- Friendster Block (Wide) -->
+<article class="col-span-1 md:col-span-12 bg-surface-container-low border border-outline-variant/20 p-6 lg:p-8 flex flex-col md:flex-row gap-8 items-center relative overflow-hidden">
+<div class="w-full md:w-1/2 flex flex-col gap-4 z-10">
+<h3 class="font-headline text-2xl text-primary font-bold uppercase flex items-center gap-2 neon-text-primary">
+<span class="material-symbols-outlined">group_work</span>
+                        Friendster Era (2002)
+                    </h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+                        Friendster introduced the "Circle of Friends" architecture, proving that displaying social connections publicly fostered trust and engagement. It laid the blueprint for the modern profile-centric social media experience, utilizing Java-based dynamic page generation.
+                    </p>
+<div class="flex flex-wrap gap-2 mt-2">
+<button class="bg-surface-container-high border border-primary/50 text-primary font-label uppercase text-[10px] px-3 py-1.5 hover:bg-primary/10 transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">download</span> View Source Code Segment
+                        </button>
+<button class="bg-surface-container-high border border-secondary/50 text-secondary font-label uppercase text-[10px] px-3 py-1.5 hover:bg-secondary/10 transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">open_in_new</span> Access Archive Simulation
+                        </button>
+</div>
+</div>
+<div class="w-full md:w-1/2 h-[200px] relative bg-surface border border-outline-variant/30 overflow-hidden flex items-center justify-center neon-border-primary">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9InJnYmEoMjU1LCA0NSwgMTIwLCAwLjIpIi8+PC9zdmc+')] opacity-50"></div>
+<!-- Decorative Mock Code -->
+<pre class="font-label text-[8px] text-on-surface-variant/40 overflow-hidden p-4 whitespace-pre-wrap leading-tight text-left w-full h-full">public class UserGraph {
+    private Map<long, set<long="">&gt; adjacencyList;
+    
+    public void addConnection(long userA, long userB) {
+        // Bi-directional tie initialization
+        adjacencyList.get(userA).add(userB);
+        adjacencyList.get(userB).add(userA);
+        updateCache(userA, userB); // Latency bottleneck point
+    }
+    // ... JVM Memory Limit Exceeded Error Code 137 ...
+                     </long,></pre>
+</div>
+</article>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 bg-surface-container-lowest border-t border-outline-variant/10 flex flex-col items-center gap-4 mt-auto relative z-10">
+<div class="flex gap-6">
+<a class="font-label text-[10px] tracking-widest uppercase opacity-50 text-on-surface-variant hover:text-primary transition-colors" href="#">PROTOCOLS</a>
+<a class="font-label text-[10px] tracking-widest uppercase opacity-50 text-on-surface-variant hover:text-primary transition-colors" href="#">ENCRYPTION_KEY</a>
+<a class="font-label text-[10px] tracking-widest uppercase opacity-50 text-on-surface-variant hover:text-primary transition-colors" href="#">SUPPORT</a>
+</div>
+<p class="font-label text-[10px] tracking-widest uppercase opacity-50 text-on-surface-variant">© 2077 NEON_TOKYO_ARCHIVE // ALL RIGHTS RESERVED</p>
+</footer>
+</body></html>

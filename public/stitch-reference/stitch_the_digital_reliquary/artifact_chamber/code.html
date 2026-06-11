@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Artifact Chamber</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Sora:wght@400;600;700&amp;family=Space+Grotesk:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#665200",
+                      "on-tertiary-fixed": "#1a1000",
+                      "on-background": "#e8e0f0",
+                      "primary-fixed": "#ffe0ec",
+                      "tertiary": "#ffe04a",
+                      "on-surface-variant": "#a098b0",
+                      "inverse-on-surface": "#0a0a12",
+                      "surface-variant": "#1e1e30",
+                      "outline-variant": "#302840",
+                      "surface": "#0f0f1a",
+                      "inverse-primary": "#8c0038",
+                      "secondary-fixed-dim": "#00e6b8",
+                      "tertiary-fixed-dim": "#ffe04a",
+                      "on-secondary-fixed-variant": "#004d4d",
+                      "error-container": "#3d0f0f",
+                      "inverse-surface": "#e8e0f0",
+                      "surface-dim": "#0f0f1a",
+                      "secondary-container": "#004d3d",
+                      "on-primary-fixed": "#3d0020",
+                      "tertiary-fixed": "#fff0c0",
+                      "on-surface": "#e8e0f0",
+                      "on-error-container": "#ffa0a0",
+                      "surface-container": "#141422",
+                      "primary-fixed-dim": "#ff80aa",
+                      "background": "#0a0a12",
+                      "on-primary-fixed-variant": "#8c0038",
+                      "on-error": "#1a0000",
+                      "secondary": "#00ffcc",
+                      "on-tertiary-fixed-variant": "#665200",
+                      "on-tertiary": "#1a1000",
+                      "surface-container-lowest": "#0a0a12",
+                      "surface-container-highest": "#28283e",
+                      "surface-bright": "#1a1a2e",
+                      "surface-tint": "#ff2d78",
+                      "error": "#ff4444",
+                      "surface-container-high": "#1e1e30",
+                      "primary": "#ff2d78",
+                      "on-secondary-fixed": "#001a1a",
+                      "primary-container": "#b3004e",
+                      "surface-container-low": "#111118",
+                      "secondary-fixed": "#c0fff4",
+                      "on-tertiary-container": "#fff0c0",
+                      "on-primary-container": "#ffe0ec",
+                      "outline": "#5a5068",
+                      "on-secondary-container": "#c0fff4",
+                      "on-primary": "#1a0010",
+                      "on-secondary": "#001a1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Sora"
+                      ],
+                      "display": [
+                              "Sora"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+      </script>
+<style>
+        .neon-glow-primary {
+            text-shadow: 0 0 8px currentColor;
+        }
+        .neon-border-glow {
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+        .neon-button-glow:hover {
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4);
+        }
+        .scan-line {
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 255, 204, 0.03) 51%,
+                transparent 51%
+            );
+            background-size: 100% 4px;
+        }
+        .magnetic-wrap {
+            display: inline-block;
+        }
+        .magnetic-wrap .btn {
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen overflow-hidden flex flex-col relative selection:bg-primary selection:text-on-primary">
+<!-- Background Texture -->
+<div class="absolute inset-0 scan-line pointer-events-none z-0"></div>
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-surface-variant/20 via-background to-background pointer-events-none z-0"></div>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-gradient-to-b from-background/80 to-transparent flex justify-between items-center px-8 py-6 w-full hidden md:flex">
+<div class="font-headline font-bold text-xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">Scroll Museum</div>
+<nav class="flex gap-8">
+<a class="font-label text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Gallery</a>
+<a class="font-label text-primary border-b border-primary/50 drop-shadow-[0_0_8px_rgba(255,45,120,0.5)] scale-95 transition-transform" href="#">Collections</a>
+<a class="font-label text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Guestbook</a>
+<a class="font-label text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">About</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-primary hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="volume_up">volume_up</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar (Mobile/Tablet) -->
+<nav class="fixed left-6 top-1/2 -translate-y-1/2 rounded-full py-6 bg-surface/40 backdrop-blur-md border border-primary/20 shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] shadow-[0_0_20px_rgba(10,10,18,0.5)] flex flex-col gap-4 px-2 z-50 md:hidden">
+<div class="mb-4 text-center">
+<h3 class="font-headline text-primary text-xs hidden">Floor Map</h3>
+</div>
+<a class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all group relative" href="#" title="Floor 1">
+<span class="material-symbols-outlined text-sm group-hover:text-secondary" data-icon="museum">museum</span>
+</a>
+<a class="flex items-center justify-center bg-primary text-on-primary rounded-full w-10 h-10 drop-shadow-[0_0_12px_rgba(255,45,120,0.6)] scale-110 transition-transform relative" href="#" title="Floor 2">
+<span class="material-symbols-outlined text-sm" data-icon="layers">layers</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all group relative" href="#" title="Floor 3">
+<span class="material-symbols-outlined text-sm group-hover:text-secondary" data-icon="auto_awesome">auto_awesome</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all group relative" href="#" title="Zenith">
+<span class="material-symbols-outlined text-sm group-hover:text-secondary" data-icon="explore">explore</span>
+</a>
+</nav>
+<!-- Main Canvas -->
+<main class="flex-grow flex items-center justify-center relative z-10 px-6 pt-24 md:pt-0">
+<!-- Artifact Container (3D Interaction Area) -->
+<div class="relative w-full max-w-4xl aspect-square md:aspect-video flex items-center justify-center perspective-[1000px]" id="artifact-container">
+<!-- Placeholder for actual 3D scene, using a stylized div to simulate liquid metal artifact -->
+<div class="relative w-64 h-64 md:w-96 md:h-96 rounded-full bg-gradient-to-br from-surface-variant to-background shadow-[0_0_50px_rgba(0,255,204,0.15)] flex items-center justify-center transition-transform duration-100 ease-out preserve-3d" id="artifact-mesh" style="transform-style: preserve-3d;">
+<div class="absolute inset-0 rounded-full border border-secondary/30 shadow-[inset_0_0_30px_rgba(0,255,204,0.2)] animate-[spin_10s_linear_infinite]" style="transform: translateZ(50px) rotateX(45deg);"></div>
+<div class="absolute inset-4 rounded-full border border-primary/20 shadow-[inset_0_0_20px_rgba(255,45,120,0.1)] animate-[spin_15s_linear_infinite_reverse]" style="transform: translateZ(-30px) rotateY(60deg);"></div>
+<!-- Central Core -->
+<div class="w-32 h-32 rounded-full bg-surface-container neon-border-glow flex items-center justify-center overflow-hidden">
+<div class="w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/20 to-transparent opacity-50 animate-pulse"></div>
+<span class="material-symbols-outlined text-4xl text-primary absolute drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]" data-icon="memory">memory</span>
+</div>
+</div>
+<!-- Plaque / Content Card -->
+<div class="absolute bottom-4 right-4 md:bottom-12 md:right-12 w-80 bg-surface-container/80 backdrop-blur-xl border border-outline-variant/30 rounded-lg p-6 shadow-2xl transform translate-z-10" style="transform: translateZ(100px);">
+<div class="flex items-center gap-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse shadow-[0_0_8px_rgba(255,224,74,0.8)]"></span>
+<span class="font-label text-xs uppercase tracking-widest text-tertiary">Artifact 04</span>
+</div>
+<h1 class="font-headline font-bold text-2xl text-on-surface mb-2">A Database That Dreamed</h1>
+<div class="bg-surface-variant/50 border-l-2 border-secondary p-3 mt-4 mb-6">
+<p class="font-body text-sm text-secondary italic font-medium leading-relaxed">
+                        "Curator Note: The queries were valid. The answers were not."
+                    </p>
+</div>
+<div class="magnetic-wrap" id="magnetic-cta">
+<button class="btn font-label text-sm uppercase tracking-wider bg-surface border border-primary text-primary px-6 py-3 rounded flex items-center gap-2 neon-button-glow transition-all duration-300 hover:bg-primary/10">
+<span>Learn More</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Structural Data Overlay -->
+<div class="absolute top-12 left-12 hidden lg:flex flex-col gap-2 font-label text-xs text-on-surface-variant opacity-50 pointer-events-none">
+<div class="flex justify-between w-48 border-b border-outline-variant/30 pb-1">
+<span>STATE</span>
+<span class="text-secondary">DORMANT</span>
+</div>
+<div class="flex justify-between w-48 border-b border-outline-variant/30 pb-1">
+<span>ENTROPY</span>
+<span>0.984</span>
+</div>
+<div class="flex justify-between w-48 border-b border-outline-variant/30 pb-1">
+<span>SECTOR</span>
+<span>NULL_VOID</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-surface-container-lowest border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-center px-12 max-w-7xl mx-auto z-50 relative mt-auto hidden md:flex">
+<div class="font-headline font-bold text-on-surface mb-4 md:mb-0">Scroll Museum</div>
+<div class="font-body text-sm text-on-surface-variant mb-4 md:mb-0">
+            © 2024 Scroll Museum. All rights reserved.
+        </div>
+<div class="flex gap-6">
+<a class="font-label text-xs text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Curator Mode</a>
+<a class="font-label text-xs text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Privacy</a>
+<a class="font-label text-xs text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Terms</a>
+</div>
+</footer>
+<script>
+        // 3D Mouse Movement Interaction
+        const container = document.getElementById('artifact-container');
+        const mesh = document.getElementById('artifact-mesh');
+
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            // Calculate rotation based on mouse position relative to center
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = ((y - centerY) / centerY) * -15; // Max 15deg rotation
+            const rotateY = ((x - centerX) / centerX) * 15;
+
+            mesh.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        container.addEventListener('mouseleave', () => {
+            mesh.style.transform = `rotateX(0deg) rotateY(0deg)`;
+            mesh.style.transition = 'transform 0.5s ease-out';
+        });
+        
+        container.addEventListener('mouseenter', () => {
+             mesh.style.transition = 'none'; // remove transition for snappy follow
+        });
+
+        // Magnetic Hover Effect for CTA
+        const magneticWrap = document.getElementById('magnetic-cta');
+        const btn = magneticWrap.querySelector('.btn');
+
+        magneticWrap.addEventListener('mousemove', (e) => {
+            const rect = magneticWrap.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            
+            // Move button slightly towards mouse
+            btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+        });
+
+        magneticWrap.addEventListener('mouseleave', () => {
+            btn.style.transform = 'translate(0px, 0px)';
+        });
+    </script>
+</body></html>

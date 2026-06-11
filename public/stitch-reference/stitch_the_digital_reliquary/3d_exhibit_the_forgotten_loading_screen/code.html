@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Exhibit View - Neon Tokyo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700;800&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0a0a12",
+                        "secondary-container": "#004d3d",
+                        "on-tertiary-container": "#fff0c0",
+                        "primary": "#ff2d78",
+                        "inverse-surface": "#e8e0f0",
+                        "secondary-fixed-dim": "#00e6b8",
+                        "on-secondary": "#001a1a",
+                        "on-primary-container": "#ffe0ec",
+                        "on-tertiary-fixed-variant": "#665200",
+                        "inverse-on-surface": "#0a0a12",
+                        "surface-container": "#141422",
+                        "on-primary": "#1a0010",
+                        "surface-container-low": "#111118",
+                        "on-tertiary": "#1a1000",
+                        "on-error": "#1a0000",
+                        "on-secondary-fixed-variant": "#004d4d",
+                        "surface-container-highest": "#28283e",
+                        "background": "#0a0a12",
+                        "tertiary-container": "#665200",
+                        "on-secondary-fixed": "#001a1a",
+                        "surface-bright": "#1a1a2e",
+                        "error": "#ff4444",
+                        "surface": "#0f0f1a",
+                        "outline-variant": "#302840",
+                        "secondary-fixed": "#c0fff4",
+                        "tertiary-fixed": "#fff0c0",
+                        "secondary": "#00ffcc",
+                        "on-surface-variant": "#a098b0",
+                        "on-background": "#e8e0f0",
+                        "surface-dim": "#0f0f1a",
+                        "surface-tint": "#ff2d78",
+                        "on-tertiary-fixed": "#1a1000",
+                        "inverse-primary": "#8c0038",
+                        "error-container": "#3d0f0f",
+                        "tertiary": "#ffe04a",
+                        "on-primary-fixed-variant": "#8c0038",
+                        "on-primary-fixed": "#3d0020",
+                        "on-secondary-container": "#c0fff4",
+                        "primary-fixed": "#ffe0ec",
+                        "on-error-container": "#ffa0a0",
+                        "primary-container": "#b3004e",
+                        "on-surface": "#e8e0f0",
+                        "primary-fixed-dim": "#ff80aa",
+                        "outline": "#5a5068",
+                        "tertiary-fixed-dim": "#ffe04a",
+                        "surface-variant": "#1e1e30",
+                        "surface-container-high": "#1e1e30"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Sora", "sans-serif"],
+                        "display": ["Sora", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Space Grotesk", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Neon Glow Utilities */
+        .glow-text-primary { text-shadow: 0 0 8px #ff2d78; }
+        .glow-text-secondary { text-shadow: 0 0 8px #00ffcc; }
+        .glow-text-tertiary { text-shadow: 0 0 8px #ffe04a; }
+        .glow-box-primary { box-shadow: inset 0 0 16px rgba(255, 45, 120, 0.2), 0 0 16px rgba(255, 45, 120, 0.2); }
+        .glow-box-secondary { box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.15), 0 0 12px rgba(0, 255, 204, 0.15); }
+        
+        /* Scanlines */
+        .scanlines {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        /* Ambient Dust Particles */
+        .dust-particle {
+            position: absolute;
+            background-color: rgba(0, 255, 204, 0.4);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+        }
+
+        /* 3D Spinner Simulation (CSS) */
+        .holo-spinner {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateHolo 10s linear infinite;
+        }
+        .holo-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px dashed #00ffcc;
+            box-shadow: inset 0 0 20px rgba(0,255,204,0.2), 0 0 20px rgba(0,255,204,0.2);
+        }
+        .holo-ring:nth-child(1) { animation: spinZ 4s linear infinite; }
+        .holo-ring:nth-child(2) { border-color: #ff2d78; box-shadow: inset 0 0 20px rgba(255,45,120,0.2), 0 0 20px rgba(255,45,120,0.2); transform: scale(0.8) rotateX(45deg); animation: spinY 6s linear infinite; }
+        .holo-ring:nth-child(3) { border-color: #ffe04a; box-shadow: inset 0 0 20px rgba(255,224,74,0.2), 0 0 20px rgba(255,224,74,0.2); transform: scale(0.6) rotateY(60deg); animation: spinX 8s linear infinite; }
+
+        @keyframes rotateHolo { 0% { transform: rotateX(20deg) rotateY(0deg); } 100% { transform: rotateX(20deg) rotateY(360deg); } }
+        @keyframes spinZ { to { transform: rotateZ(360deg); } }
+        @keyframes spinY { to { transform: scale(0.8) rotateX(45deg) rotateY(360deg); } }
+        @keyframes spinX { to { transform: scale(0.6) rotateY(60deg) rotateX(360deg); } }
+
+        /* Custom Scrollbar for container */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a12; }
+        ::-webkit-scrollbar-thumb { background: #302840; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff2d78; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body overflow-hidden h-screen selection:bg-primary/30 selection:text-primary-fixed">
+<!-- Ambient Background Effects -->
+<div class="fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-surface-container/40 via-background to-background"></div>
+<div class="fixed inset-0 z-0 scanlines opacity-50 mix-blend-overlay"></div>
+<div class="fixed inset-0 z-0 overflow-hidden" id="dust-container"></div>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-3 bg-surface/80 backdrop-blur-md border-b border-primary/20 shadow-[0_0_20px_rgba(255,45,120,0.1)]">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-bold tracking-tighter text-primary dark:text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)] font-headline">
+                Scroll Museum
+            </span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full flex flex-col pt-16 w-64 bg-surface-container dark:bg-surface-container border-r border-primary/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] z-40">
+<div class="px-6 py-6 mb-4">
+<h2 class="text-xl font-headline font-bold text-primary glow-text-primary">Curator Portal</h2>
+<p class="font-label uppercase tracking-widest text-xs text-on-surface-variant mt-1">Admin Access</p>
+</div>
+<div class="flex flex-col gap-1 w-full flex-grow font-label uppercase tracking-widest text-xs">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary/10 hover:text-secondary transition-colors duration-300 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span> Overview
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary border-r-4 border-primary shadow-[inset_0_0_12px_rgba(255,45,120,0.1)]" href="#">
+<span class="material-symbols-outlined">museum</span> Exhibits
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary/10 hover:text-secondary transition-colors duration-300 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">folder_special</span> Collections
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary/10 hover:text-secondary transition-colors duration-300 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">menu_book</span> Guestbook
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary/10 hover:text-secondary transition-colors duration-300 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+</div>
+<div class="p-6 border-t border-primary/20">
+<button class="w-full py-3 bg-surface-container-high border border-primary/50 text-primary font-label uppercase tracking-widest text-xs rounded hover:bg-primary/20 glow-box-primary transition-all duration-300 active:scale-95">
+                New Exhibit
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-[4.5rem] h-full relative z-10 flex flex-col md:flex-row p-6 gap-6">
+<!-- Interactive 3D Container (Center/Left) -->
+<section class="flex-grow bg-surface-container-low border border-primary/30 rounded-xl relative overflow-hidden flex flex-col glow-box-primary">
+<!-- Contextual UI Overlay Top -->
+<div class="absolute top-0 left-0 w-full p-4 flex justify-between items-start z-20 pointer-events-none">
+<div class="font-label uppercase tracking-widest text-xs text-secondary glow-text-secondary flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                    Live Feed // Rendering Matrix
+                </div>
+<div class="flex gap-2 pointer-events-auto">
+<button class="w-8 h-8 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface hover:text-primary hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</button>
+<button class="w-8 h-8 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface hover:text-primary hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-sm">zoom_out</span>
+</button>
+<button class="w-8 h-8 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface hover:text-primary hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-sm">360</span>
+</button>
+</div>
+</div>
+<!-- The 3D Canvas Area (Simulated) -->
+<div class="flex-grow flex items-center justify-center cursor-move perspective-1000 relative">
+<!-- Instruction overlay fades out on hover -->
+<div class="absolute inset-0 flex items-center justify-center z-10 opacity-50 hover:opacity-10 transition-opacity duration-500 pointer-events-none">
+<div class="flex flex-col items-center gap-2 text-on-surface-variant font-label text-xs uppercase tracking-widest">
+<span class="material-symbols-outlined text-3xl">mouse</span>
+                        Click &amp; Drag to Rotate
+                    </div>
+</div>
+<!-- Simulated Holographic Model -->
+<div class="holo-spinner">
+<div class="holo-ring"></div>
+<div class="holo-ring"></div>
+<div class="holo-ring"></div>
+</div>
+</div>
+<!-- Contextual UI Overlay Bottom -->
+<div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-surface-container-highest/80 to-transparent z-20">
+<div class="flex justify-between items-end font-label text-xs uppercase tracking-widest text-on-surface-variant">
+<div class="flex gap-4">
+<span>X: 14.5°</span>
+<span>Y: -8.2°</span>
+<span>Z: 0.0°</span>
+</div>
+<div class="text-tertiary glow-text-tertiary">
+                        Polycount: 12,408
+                    </div>
+</div>
+</div>
+</section>
+<!-- Technical Stats Panel (Right) -->
+<aside class="w-full md:w-96 flex flex-col gap-6 overflow-y-auto pb-6">
+<!-- Header Block -->
+<div class="bg-surface-container border-l-4 border-primary p-5 rounded-r">
+<h1 class="font-headline font-bold text-2xl text-on-surface mb-2 leading-tight">
+                    The Forgotten Loading Screen
+                </h1>
+<p class="text-sm text-on-surface-variant font-body leading-relaxed">
+                    A relic from the early skeuomorphic era. This artifact demonstrates early attempts at digital patience manipulation through simulated physical motion.
+                </p>
+</div>
+<!-- Bento Stats Grid -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-highest border border-secondary/20 p-4 rounded-lg flex flex-col gap-2 relative overflow-hidden group hover:border-secondary/50 transition-colors">
+<div class="absolute top-0 right-0 w-16 h-16 bg-secondary/5 rounded-bl-full pointer-events-none group-hover:bg-secondary/10 transition-colors"></div>
+<span class="material-symbols-outlined text-secondary text-lg">database</span>
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Recovery</span>
+<span class="font-headline font-semibold text-secondary glow-text-secondary truncate">Cache Layer 9</span>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-highest border border-tertiary/20 p-4 rounded-lg flex flex-col gap-2 relative overflow-hidden group hover:border-tertiary/50 transition-colors">
+<div class="absolute top-0 right-0 w-16 h-16 bg-tertiary/5 rounded-bl-full pointer-events-none group-hover:bg-tertiary/10 transition-colors"></div>
+<span class="material-symbols-outlined text-tertiary text-lg">warning</span>
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Condition</span>
+<span class="font-headline font-semibold text-tertiary glow-text-tertiary truncate">Fragmented</span>
+</div>
+<!-- Stat Card 3 (Full Width) -->
+<div class="col-span-2 bg-surface-container-highest border border-outline-variant p-4 rounded-lg flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Origin Epoch</span>
+<span class="font-headline font-semibold text-on-surface">Pre-Flat Design (c. 2011)</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-3xl">history</span>
+</div>
+</div>
+<!-- Action Area -->
+<div class="mt-auto flex flex-col gap-3 pt-6 border-t border-outline-variant">
+<button class="w-full py-4 bg-background border border-secondary text-secondary font-label uppercase tracking-widest text-sm rounded hover:bg-secondary/10 glow-box-secondary transition-all duration-300 flex items-center justify-center gap-2 active:scale-95">
+<span class="material-symbols-outlined text-sm">terminal</span>
+                    Run Diagnostics
+                </button>
+<button class="w-full py-4 bg-primary/10 border border-primary/50 text-primary font-label uppercase tracking-widest text-sm rounded hover:bg-primary/20 glow-box-primary transition-all duration-300 flex items-center justify-center gap-2 active:scale-95">
+<span class="material-symbols-outlined text-sm">memory</span>
+                    Attempt Deframgmentation
+                </button>
+</div>
+</aside>
+</main>
+<!-- Simple Script for Dust Particles -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('dust-container');
+            const particleCount = 40;
+
+            for (let i = 0; i < particleCount; i++) {
+                createParticle();
+            }
+
+            function createParticle() {
+                const particle = document.createElement('div');
+                particle.classList.add('dust-particle');
+                
+                // Randomize properties
+                const size = Math.random() * 3 + 1;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100 + 100; // Start below screen mostly
+                const duration = Math.random() * 15 + 10;
+                const delay = Math.random() * 10;
+                
+                // Sometimes pink, mostly cyan
+                if(Math.random() > 0.8) {
+                    particle.style.backgroundColor = 'rgba(255, 45, 120, 0.4)';
+                }
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}vw`;
+                particle.style.top = `${top}vh`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+
+                container.appendChild(particle);
+
+                // Recreate after animation ends to keep it infinite without huge DOM
+                setTimeout(() => {
+                    particle.remove();
+                    createParticle();
+                }, (duration + delay) * 1000);
+            }
+        });
+    </script>
+</body></html>

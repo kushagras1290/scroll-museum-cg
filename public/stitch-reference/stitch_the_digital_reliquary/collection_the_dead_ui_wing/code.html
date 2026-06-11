@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Dead UI Wing - Scroll Museum</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700;800&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration (Design System) -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#0a0a12",
+                    "secondary-container": "#004d3d",
+                    "on-tertiary-container": "#fff0c0",
+                    "primary": "#ff2d78",
+                    "inverse-surface": "#e8e0f0",
+                    "secondary-fixed-dim": "#00e6b8",
+                    "on-secondary": "#001a1a",
+                    "on-primary-container": "#ffe0ec",
+                    "on-tertiary-fixed-variant": "#665200",
+                    "inverse-on-surface": "#0a0a12",
+                    "surface-container": "#141422",
+                    "on-primary": "#1a0010",
+                    "surface-container-low": "#111118",
+                    "on-tertiary": "#1a1000",
+                    "on-error": "#1a0000",
+                    "on-secondary-fixed-variant": "#004d4d",
+                    "surface-container-highest": "#28283e",
+                    "background": "#0a0a12",
+                    "tertiary-container": "#665200",
+                    "on-secondary-fixed": "#001a1a",
+                    "surface-bright": "#1a1a2e",
+                    "error": "#ff4444",
+                    "surface": "#0f0f1a",
+                    "outline-variant": "#302840",
+                    "secondary-fixed": "#c0fff4",
+                    "tertiary-fixed": "#fff0c0",
+                    "secondary": "#00ffcc",
+                    "on-surface-variant": "#a098b0",
+                    "on-background": "#e8e0f0",
+                    "surface-dim": "#0f0f1a",
+                    "surface-tint": "#ff2d78",
+                    "on-tertiary-fixed": "#1a1000",
+                    "inverse-primary": "#8c0038",
+                    "error-container": "#3d0f0f",
+                    "tertiary": "#ffe04a",
+                    "on-primary-fixed-variant": "#8c0038",
+                    "on-primary-fixed": "#3d0020",
+                    "on-secondary-container": "#c0fff4",
+                    "primary-fixed": "#ffe0ec",
+                    "on-error-container": "#ffa0a0",
+                    "primary-container": "#b3004e",
+                    "on-surface": "#e8e0f0",
+                    "primary-fixed-dim": "#ff80aa",
+                    "outline": "#5a5068",
+                    "tertiary-fixed-dim": "#ffe04a",
+                    "surface-variant": "#1e1e30",
+                    "surface-container-high": "#1e1e30"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Sora", "sans-serif"],
+                    "display": ["Sora", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Space Grotesk", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Custom Utilities for Neon Tokyo Aesthetic */
+        .neon-text-primary {
+            text-shadow: 0 0 8px #ff2d78, 0 0 16px rgba(255,45,120,0.4);
+        }
+        .neon-text-secondary {
+            text-shadow: 0 0 8px #00ffcc, 0 0 16px rgba(0,255,204,0.4);
+        }
+        .neon-border-primary {
+            box-shadow: inset 0 0 12px rgba(255,45,120,0.1), 0 0 8px rgba(255,45,120,0.3);
+        }
+        .neon-border-secondary {
+            box-shadow: inset 0 0 12px rgba(0,255,204,0.1), 0 0 8px rgba(0,255,204,0.3);
+        }
+        
+        /* Grid Background Pattern */
+        .bg-cyber-grid {
+            background-image: linear-gradient(to right, rgba(90, 80, 104, 0.1) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(90, 80, 104, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Hide scrollbar for horizontal list but keep functionality */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body overflow-x-hidden antialiased selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-3 bg-surface/80 backdrop-blur-md border-b border-primary/20 shadow-[0_0_20px_rgba(255,45,120,0.1)]">
+<div class="flex items-center gap-4">
+<!-- Brand Logo from JSON -->
+<h1 class="text-2xl font-bold tracking-tighter text-primary dark:text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)] font-headline">Scroll Museum</h1>
+</div>
+<!-- Trailing Icon Actions -->
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'wght' 300;">notifications</span>
+</button>
+<button class="hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'wght' 300;">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- Cinematic Hero Banner -->
+<header class="relative w-full min-h-[870px] flex flex-col justify-end pb-24 px-6 md:px-16 lg:px-24 border-b border-outline-variant/30 overflow-hidden">
+<!-- Hero Background Image -->
+<div class="absolute inset-0 z-0">
+<img alt="Cinematic Dark Digital Archive" class="w-full h-full object-cover opacity-40 mix-blend-luminosity" data-alt="A cinematic, wide-angle view of a vast, dark digital archive hall resembling a cyberpunk museum. Huge monolithic screens display fragments of obsolete user interfaces. The scene is illuminated by dramatic, high-contrast neon lighting, primarily hot pink and stark cyan, reflecting off glossy black floor panels. The atmosphere is moody, atmospheric, and retro-futuristic, embodying a Neon Tokyo aesthetic with deep blue-black shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_99ylBe33u2njHnx-1eB3AB--MXNKQr3TV6F_EIXuwoKrCzNb29pQ3BMOZfPEPDKqjsM9IoA4K25JEfbdmOJL_vrXx17qJbAFHMlBZr-zUP8wqR6mdBecsCfRFu6hyZq1E749sUXxVESRSyOzJxg4gDahReLTeOK1jEtUrBDlcuC7Zz8TsfhqYFTyCXDq4Ga2Y6tOETkQuCj8lRHhYDuKst0vDN3bvQzgFuz1a7kOXbqZf3k8mQ0jUen1XJsH5AQfH3QZ9V2WS4hl"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+<div class="absolute inset-0 bg-cyber-grid opacity-30"></div>
+</div>
+<div class="relative z-10 max-w-5xl">
+<div class="flex items-center gap-3 mb-6">
+<span class="h-[2px] w-12 bg-secondary shadow-[0_0_8px_rgba(0,255,204,0.8)]"></span>
+<span class="font-label text-secondary tracking-[0.3em] uppercase text-xs md:text-sm neon-text-secondary">Exhibition 004</span>
+</div>
+<h2 class="font-headline text-5xl md:text-7xl lg:text-8xl font-bold leading-none tracking-tighter mb-6">
+<span class="text-on-surface">The </span>
+<span class="text-transparent bg-clip-text bg-gradient-to-br from-primary to-primary-fixed-dim drop-shadow-[0_0_12px_rgba(255,45,120,0.6)]">Dead UI</span>
+<span class="text-on-surface block mt-2">Wing.</span>
+</h2>
+<p class="font-body text-on-surface-variant text-lg md:text-xl max-w-2xl leading-relaxed">
+                A highly curated, retro-futuristic archive of forgotten interface paradigms. Wander through the skeletal remains of the digital structures that once defined human-computer interaction.
+            </p>
+<div class="mt-10 flex gap-4">
+<button class="bg-surface-container-highest border border-primary text-primary font-label uppercase tracking-widest text-sm px-8 py-4 hover:bg-primary/10 hover:shadow-[0_0_16px_rgba(255,45,120,0.4)] transition-all duration-300 rounded-DEFAULT flex items-center gap-2 group">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">explore</span>
+                    Enter Archive
+                </button>
+</div>
+</div>
+</header>
+<!-- Curator's Introduction (Bento/Asymmetric style) -->
+<section class="py-24 px-6 md:px-16 lg:px-24 relative">
+<!-- Decorative Glow -->
+<div class="absolute top-1/2 left-0 w-64 h-64 bg-primary/10 blur-[100px] rounded-full pointer-events-none -translate-y-1/2"></div>
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+<div class="md:col-span-4 flex flex-col items-start">
+<span class="material-symbols-outlined text-6xl text-tertiary mb-6 drop-shadow-[0_0_8px_rgba(255,224,74,0.5)]">format_quote</span>
+<h3 class="font-headline text-3xl font-bold text-on-surface mb-2">Curator's Note</h3>
+<p class="font-label text-secondary text-sm tracking-widest uppercase mb-8">Dr. Aris Thorne</p>
+</div>
+<div class="md:col-span-8 bg-surface-container border border-outline-variant/50 p-8 md:p-12 rounded-xl shadow-[inset_0_0_20px_rgba(255,45,120,0.03)] backdrop-blur-md relative overflow-hidden group hover:border-primary/30 transition-colors duration-500">
+<!-- Subtle internal accent -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 blur-[50px] group-hover:bg-secondary/10 transition-colors duration-500"></div>
+<p class="font-body text-xl md:text-2xl leading-relaxed text-on-surface-variant relative z-10">
+                    "We do not preserve these artifacts out of mere nostalgia. We preserve them because they represent the raw, unpolished ambition of early network architects. Before flat design sanitized the grid, there was texture. There was weight. <strong class="text-on-surface font-semibold neon-text-primary transition-all duration-300">The ghosts of our digital youth still pulse within these dead pixels.</strong>"
+                </p>
+<div class="mt-8 pt-6 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-label text-xs text-on-surface-variant/60 tracking-widest">RECORDED: 2042.11.04</span>
+<span class="material-symbols-outlined text-on-surface-variant/40">fingerprint</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Horizontal Scroll List: UI Artifacts -->
+<section class="py-24 relative border-t border-outline-variant/20 bg-surface-container-lowest overflow-hidden">
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary/5 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="px-6 md:px-16 lg:px-24 mb-12 flex justify-between items-end">
+<div>
+<h3 class="font-headline text-4xl font-bold text-on-surface tracking-tight mb-2">Preserved Artifacts</h3>
+<p class="font-label text-on-surface-variant uppercase tracking-widest text-sm">Sector 4 // Interaction Design</p>
+</div>
+<div class="hidden md:flex gap-2">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-300">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:border-secondary hover:text-secondary transition-colors duration-300">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Scroll Container -->
+<div class="flex gap-8 overflow-x-auto snap-x snap-mandatory px-6 md:px-16 lg:px-24 pb-12 pt-4 scrollbar-hide">
+<!-- Artifact Card 1 -->
+<div class="min-w-[320px] md:min-w-[420px] h-[550px] bg-surface-container rounded-xl border border-outline-variant/50 snap-center relative group flex flex-col overflow-hidden hover:neon-border-primary transition-all duration-500">
+<div class="h-[60%] w-full relative overflow-hidden bg-background">
+<img alt="Skeuomorphic Dial Artifact" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 mix-blend-screen" data-alt="A stylized, high-end product shot of a massive, heavily textured skeuomorphic volume dial, cracked and glowing with internal neon pink light. It sits on a dark, matte surface within an electric nightscape environment. The lighting is dramatic, casting deep blue-black shadows and highlighting the metallic ridges of the dial with stark cyan edge lights. The mood is nostalgic yet distinctly futuristic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWo-oSL8F2-JqleFYlCm-r_2DwdX-vmw_XtMEBDmxaI1isl1QLjKHR8mVBpLE0x5XaOH-Lyid6FF-2QD-yQDNWCFnK5IDshPpWHIjzIMrdPLtskhDgfJWD_Nms3vspKK4lKa8MeeeCEO-41x3oS81ndfxep_42ZtYe4aYN6Izxvh9IWqbo3WAdR93mbKqWRiqjn5CipD4zqq_NK_11gnv9euQhGOPqp19zQhETCvPUmNkbjUialyYcIDSHA6-CQO0oOjZNpbrSaar0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+<div class="absolute top-4 right-4 bg-background/80 backdrop-blur-sm border border-secondary/30 px-3 py-1 rounded-full">
+<span class="font-label text-[10px] text-secondary tracking-widest uppercase">ID: 089A</span>
+</div>
+</div>
+<div class="p-8 flex-1 flex flex-col justify-end relative z-10">
+<h4 class="font-headline text-2xl font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">The Skeuomorph Dial</h4>
+<p class="font-body text-sm text-on-surface-variant line-clamp-3 mb-6">
+                        Recovered from a 2011 media rendering suite. This artifact demonstrates the era's reliance on mimicking physical textures—brushed metal and simulated shadows—to convey interactivity before the flat design purge.
+                    </p>
+<div class="flex items-center gap-2 text-xs font-label text-primary uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">memory</span>
+<span>Analyze Structure</span>
+</div>
+</div>
+</div>
+<!-- Artifact Card 2 -->
+<div class="min-w-[320px] md:min-w-[420px] h-[550px] bg-surface-container rounded-xl border border-outline-variant/50 snap-center relative group flex flex-col overflow-hidden hover:neon-border-secondary transition-all duration-500">
+<div class="h-[60%] w-full relative overflow-hidden bg-background">
+<img alt="Marquee Tag Artifact" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 mix-blend-screen grayscale group-hover:grayscale-0" data-alt="A close-up, highly detailed shot of a glowing, retro-futuristic museum display case containing a holographic projection of an old 1990s web browser window featuring a &lt;marquee&gt; tag. The display is set against a pitch-black background with vibrant cyan and hot pink neon rim lighting. The aesthetic is purely cyberpunk and digital archaeology, with subtle scan-line textures and a sleek, dark metallic base." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhwKc-Z30DAVfuKgzWTajHWGm6uAAWkERKRq754Lx8ClUS50q-I5zHSZhtOh-TOEf2UH1Fz0DPVPitCBWgWxzwuykt0pOz38i8JUInqjrVQSHhwXpm-bsRm2F8BpE2IQGcSFYXWl-myezHBx9NjNVuwjuYDwRum-OzRbTn-_a5Z35CVXr-S-PgbVskUXTJR6YbqyJNJRqy-Wkl77votVg9bW0BfsD33hJ3zUDc5Yp8vo5HcT_DN0A1Z0AlHXTI8eenBxo2oVlmBKmL"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+<div class="absolute top-4 right-4 bg-background/80 backdrop-blur-sm border border-secondary/30 px-3 py-1 rounded-full">
+<span class="font-label text-[10px] text-secondary tracking-widest uppercase">ID: 012C</span>
+</div>
+</div>
+<div class="p-8 flex-1 flex flex-col justify-end relative z-10">
+<h4 class="font-headline text-2xl font-bold text-on-surface mb-2 group-hover:text-secondary transition-colors">The &lt;marquee&gt; Anomaly</h4>
+<p class="font-body text-sm text-on-surface-variant line-clamp-3 mb-6">
+                        A highly volatile structural tag that forced text into endless horizontal loops. Outlawed by the W3C Consortium in the early 21st century for inducing severe user vertigo and layout instability.
+                    </p>
+<div class="flex items-center gap-2 text-xs font-label text-secondary uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">code</span>
+<span>View Source</span>
+</div>
+</div>
+</div>
+<!-- Artifact Card 3 -->
+<div class="min-w-[320px] md:min-w-[420px] h-[550px] bg-surface-container rounded-xl border border-outline-variant/50 snap-center relative group flex flex-col overflow-hidden hover:border-tertiary/50 transition-all duration-500" style="box-shadow: hover ? 'inset 0 0 12px rgba(255,224,74,0.1), 0 0 8px rgba(255,224,74,0.3)' : 'none';">
+<div class="h-[60%] w-full relative overflow-hidden bg-background">
+<img alt="Hit Counter Artifact" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 mix-blend-lighten" data-alt="A glowing, semi-transparent 3D render of a vintage website hit counter, suspended in a dark void. The counter displays glowing green pixelated numbers surrounded by floating binary code and digital static. High-intensity neon cyan and hot pink spotlights hit the object from opposing angles, creating a classic outrun or cyberpunk color palette over a deep #0a0a12 background. The scene is highly polished and cinematic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHvOASF5F0oxyUZePTTo3r80WVUUGPr3LFK2ylJ_HwVxZhTgyr2pzvSJ-AokcXBQMpIQVXnEWmqaHwJadqlpwDg8C3IYKMPlsDwgdoHCxwDrRvpFO82ZRmEenNQ1VQEdSlUu9U6PP3QduJpxMyC2COtp15LahIpdHznx-Qwizf6w7qYEgzd8Uggfm6LjmaL4yDotwVGwLJ89BJAg_vBbk1PxbBkvuCwGdyVS7ywDEYnhemqcOYCsRoO6rZqB4dKJe6YnI8L9im0Ahj"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+<div class="absolute top-4 right-4 bg-background/80 backdrop-blur-sm border border-secondary/30 px-3 py-1 rounded-full">
+<span class="font-label text-[10px] text-secondary tracking-widest uppercase">ID: 994F</span>
+</div>
+</div>
+<div class="p-8 flex-1 flex flex-col justify-end relative z-10">
+<h4 class="font-headline text-2xl font-bold text-on-surface mb-2 group-hover:text-tertiary transition-colors">Geocities Hit Counter</h4>
+<p class="font-body text-sm text-on-surface-variant line-clamp-3 mb-6">
+                        Before invisible analytics, traffic was a badge of honor displayed publicly. This fossilized counter is stuck permanently at 133,337, a silent testament to a forgotten homepage's brief moment of glory.
+                    </p>
+<div class="flex items-center gap-2 text-xs font-label text-tertiary uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">bar_chart</span>
+<span>Access Metrics</span>
+</div>
+</div>
+</div>
+<!-- Placeholder for extra scroll spacing -->
+<div class="min-w-[6vw] md:min-w-[10vw]"></div>
+</div>
+</section>
+<!-- Digital Archaeologists (Contributors List) -->
+<section class="py-24 px-6 md:px-16 lg:px-24 bg-surface-container-low border-t border-outline-variant/30 relative">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+<div class="max-w-xl">
+<h3 class="font-headline text-3xl md:text-4xl font-bold text-on-surface mb-4">The Dig Team</h3>
+<p class="font-body text-on-surface-variant">The relentless digital archaeologists who scrubbed servers, decrypted forgotten drives, and assembled this collection from the ruins of the old web.</p>
+</div>
+<button class="text-secondary font-label text-sm uppercase tracking-widest hover:neon-text-secondary transition-all flex items-center gap-2">
+                    View Full Manifest
+                    <span class="material-symbols-outlined text-sm">arrow_outward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Profile 1 -->
+<div class="bg-surface-container p-6 rounded-lg border border-outline-variant/40 flex items-center gap-5 hover:bg-surface-container-highest transition-colors group">
+<div class="w-16 h-16 rounded-full border-2 border-primary/50 overflow-hidden relative">
+<div class="absolute inset-0 bg-primary/20 mix-blend-overlay z-10 group-hover:bg-transparent transition-colors"></div>
+<img alt="Archaeologist Portrait" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="A moody, cyberpunk-style portrait of a futuristic digital female archaeologist. She is silhouetted against a deep black background, illuminated primarily by a glowing hot pink holographic screen casting light on her face, with subtle cyan neon accents in the background. High contrast, cinematic lighting, Neon Tokyo aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0reW3ZgO7HhYRK7GU25BbmuL_0U1F1IKMQ40G3JsnWMisjJqU3HQ4JRjyEhjEBX-rKHyw3BwmCPCukVaPjshRrs9-hxBefRETvfhP_53-zOI47WfSB57IuQAyxs_MrJLStMKbmtyRfG7YFP5rSRSN8TkXrn85s-BDh4Fv4uskgDzQLu0aSNTciGOz8ccgLip9xIXfGe4diD_LWnW8uBGvfwIuDrsEY-lZbm93epCoJfMkrYHwwSyC4405pJCy52q_yB91zc8Hv27Z"/>
+</div>
+<div>
+<h5 class="font-headline font-semibold text-on-surface text-lg">Dr. Elena Rostova</h5>
+<p class="font-label text-xs text-primary tracking-widest uppercase mt-1">Lead Excavator</p>
+</div>
+</div>
+<!-- Profile 2 -->
+<div class="bg-surface-container p-6 rounded-lg border border-outline-variant/40 flex items-center gap-5 hover:bg-surface-container-highest transition-colors group">
+<div class="w-16 h-16 rounded-full border-2 border-secondary/50 overflow-hidden relative">
+<div class="absolute inset-0 bg-secondary/20 mix-blend-overlay z-10 group-hover:bg-transparent transition-colors"></div>
+<img alt="Archaeologist Portrait" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="A moody, cyberpunk-style portrait of a futuristic digital male archaeologist with rugged features. He is silhouetted against a deep blue-black background, illuminated primarily by a glowing cyan holographic display reflecting in his eyes, with subtle hot pink neon rim lighting on his shoulders. High contrast, cinematic lighting, Neon Tokyo aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwhzzKrNNOImJKXRmw_uTndUAPkjMz6UBrRWAiHx4laOzLHcQVibpNdhspRO-dNTeiTFS2LOho-ZYmGXOamw5MmNaOjGMsfydMFmlFCr8bKIlQ90Tvj1gKnepsEHBhnCvoBnGqfo_1XZBzeGW_vXtRaq1vFrZQdGP-VKd7fGV2IZsRCHGxFzed80UqLmMtSJr-KqN7wjLVOwJoVWbWHQ2SGqrXLV0ay8zEyhyu7FdgcCtSMSF3iY_ZAJ6CWbyw9IMBlWrDXNQ7dDBP"/>
+</div>
+<div>
+<h5 class="font-headline font-semibold text-on-surface text-lg">Jaxon "Null" Vance</h5>
+<p class="font-label text-xs text-secondary tracking-widest uppercase mt-1">CSS Cryptographer</p>
+</div>
+</div>
+<!-- Profile 3 -->
+<div class="bg-surface-container p-6 rounded-lg border border-outline-variant/40 flex items-center gap-5 hover:bg-surface-container-highest transition-colors group">
+<div class="w-16 h-16 rounded-full border-2 border-tertiary/50 overflow-hidden relative">
+<div class="absolute inset-0 bg-tertiary/20 mix-blend-overlay z-10 group-hover:bg-transparent transition-colors"></div>
+<img alt="Archaeologist Portrait" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="A moody, cyberpunk-style portrait of a futuristic digital archaeologist. They wear a sleek, dark tech-wear jacket against a deep black background. The scene is illuminated by striking yellow and hot pink neon light panels out of frame, casting dramatic geometric shadows across their face. High contrast, cinematic lighting, Neon Tokyo aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCES2JJSgQWDyQEVmTqRRvCdfUp4k0Xu8iqgr9dyF2xDKmoSOFLuIk3BSDLh3LwDxaDyHUQw7PQ2ItO_OCDepke30WoV1A0uLgqFyKFJ8reSUK1WL28utdm5VcRwcrTC6A9GOzGgpVgKOdFC7LOfrnN5b0gJl5gfGNahG2fyBldjcHIz4Z7_vP-u6H-ncDOZsBDz1jrwWhQ5vqX8Bwm-YZa3WWevzTm4x8Rp3eT-0NFvBYT18Hcdzc5vZRE9yODYfpSsCYp_ndbTyK-"/>
+</div>
+<div>
+<h5 class="font-headline font-semibold text-on-surface text-lg">Kira Lin</h5>
+<p class="font-label text-xs text-tertiary tracking-widest uppercase mt-1">Flash Decompiler</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</body></html>

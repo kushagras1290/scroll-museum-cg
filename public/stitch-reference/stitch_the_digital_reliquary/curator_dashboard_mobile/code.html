@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Curator Dashboard | SCROLL MUSEUM</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#00dbe9",
+                    "on-tertiary-container": "#7213ff",
+                    "surface-bright": "#39383e",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#b9cacb",
+                    "primary": "#dbfcff",
+                    "on-surface": "#e4e1e9",
+                    "on-tertiary-fixed": "#23005b",
+                    "error-container": "#93000a",
+                    "primary-container": "#00f0ff",
+                    "on-tertiary": "#3c0090",
+                    "tertiary-container": "#e1d2ff",
+                    "surface": "#131318",
+                    "on-secondary-fixed": "#3a0033",
+                    "secondary-fixed": "#ffd7f0",
+                    "on-secondary": "#5e0053",
+                    "surface-container-high": "#2a292f",
+                    "surface-container-lowest": "#0e0e13",
+                    "surface-container-highest": "#35343a",
+                    "surface-variant": "#35343a",
+                    "tertiary": "#faf3ff",
+                    "outline-variant": "#3b494b",
+                    "on-primary": "#00363a",
+                    "surface-container": "#1f1f25",
+                    "on-secondary-fixed-variant": "#840076",
+                    "on-primary-fixed-variant": "#004f54",
+                    "on-background": "#e4e1e9",
+                    "on-primary-container": "#006970",
+                    "surface-dim": "#131318",
+                    "surface-container-low": "#1b1b20",
+                    "on-secondary-container": "#520049",
+                    "secondary-container": "#ff24e4",
+                    "tertiary-fixed-dim": "#d1bcff",
+                    "on-primary-fixed": "#002022",
+                    "secondary": "#fface8",
+                    "tertiary-fixed": "#e9ddff",
+                    "background": "#131318",
+                    "outline": "#849495",
+                    "on-tertiary-fixed-variant": "#5700c9",
+                    "inverse-surface": "#e4e1e9",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#fface8",
+                    "primary-fixed-dim": "#00dbe9",
+                    "on-error": "#690005",
+                    "inverse-on-surface": "#303036",
+                    "primary-fixed": "#7df4ff",
+                    "inverse-primary": "#006970"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "margin-mobile": "20px",
+                    "gutter-mobile": "12px",
+                    "stack-sm": "8px",
+                    "touch-target-min": "48px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Sora"],
+                    "headline-lg": ["Sora"],
+                    "body-lg": ["Sora"],
+                    "display-lg": ["Sora"],
+                    "label-sm": ["Sora"],
+                    "body-md": ["Sora"],
+                    "headline-lg-mobile": ["Sora"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "display-lg": ["44px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #131318;
+            color: #e4e1e9;
+            font-family: 'Sora', sans-serif;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+        .glass-panel {
+            background: rgba(19, 19, 24, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 219, 233, 0.15);
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 10px rgba(0, 219, 233, 0.2);
+        }
+        .chart-bar {
+            transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .scrolling-text {
+            white-space: nowrap;
+            animation: scroll-left 20s linear infinite;
+        }
+        @keyframes scroll-left {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .pulse-glow {
+            animation: pulse-border 2s infinite alternate;
+        }
+        @keyframes pulse-border {
+            from { border-color: rgba(0, 219, 233, 0.2); }
+            to { border-color: rgba(0, 219, 233, 0.6); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/40 backdrop-blur-xl border-b border-primary/20 flex items-center justify-between px-margin-mobile h-touch-target-min">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile tracking-tighter text-primary drop-shadow-[0_0_8px_rgba(0,219,233,0.8)]">SCROLL MUSEUM</h1>
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary" data-icon="search">search</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-32 px-margin-mobile space-y-stack-lg">
+<!-- Status Ticker -->
+<div class="w-full bg-surface-container-lowest h-8 border border-primary/10 rounded flex items-center overflow-hidden">
+<div class="px-2 text-[10px] font-bold text-primary border-r border-primary/20 h-full flex items-center bg-primary/10">SYSTEM_LIVE</div>
+<div class="scrolling-text text-[10px] text-on-surface-variant/70 uppercase tracking-widest pl-4">
+                Visitor Flow: OPTIMAL // Signal Integrity: 99.8% // Archive Index: SYNCING... // Secure Link Established // Sector 7 Maintenance Required
+            </div>
+</div>
+<!-- Telemetry Overview (Bento Style) -->
+<div class="grid grid-cols-2 gap-gutter-mobile">
+<!-- Visitor Flow -->
+<div class="col-span-2 glass-panel p-stack-md rounded-xl flex flex-col gap-stack-sm border-l-4 border-l-primary">
+<div class="flex justify-between items-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Visitor Flow</span>
+<span class="text-primary text-[10px] flex items-center gap-1">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+                        LIVE
+                    </span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-display-lg font-display-lg text-primary">1,402</span>
+<span class="text-label-sm font-label-sm text-secondary">+12.4%</span>
+</div>
+<!-- Mini Area Chart Simulation -->
+<div class="h-16 w-full flex items-end gap-1 overflow-hidden mt-2">
+<div class="chart-bar w-full bg-primary/20 rounded-t" style="height: 40%"></div>
+<div class="chart-bar w-full bg-primary/30 rounded-t" style="height: 60%"></div>
+<div class="chart-bar w-full bg-primary/20 rounded-t" style="height: 30%"></div>
+<div class="chart-bar w-full bg-primary/40 rounded-t" style="height: 50%"></div>
+<div class="chart-bar w-full bg-primary/60 rounded-t" style="height: 80%"></div>
+<div class="chart-bar w-full bg-primary/50 rounded-t" style="height: 65%"></div>
+<div class="chart-bar w-full bg-primary/80 rounded-t" style="height: 90%"></div>
+<div class="chart-bar w-full bg-primary/90 rounded-t" style="height: 75%"></div>
+<div class="chart-bar w-full bg-primary rounded-t" style="height: 100%"></div>
+</div>
+</div>
+<!-- Signal Integrity -->
+<div class="glass-panel p-stack-md rounded-xl flex flex-col gap-stack-sm">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Integrity</span>
+<div class="relative w-20 h-20 mx-auto mt-2">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-highest" cx="40" cy="40" fill="transparent" r="36" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-primary drop-shadow-[0_0_4px_#00dbe9]" cx="40" cy="40" fill="transparent" r="36" stroke="currentColor" stroke-dasharray="226" stroke-dashoffset="12" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-label-sm font-bold text-primary">98%</span>
+</div>
+</div>
+<div class="text-[10px] text-center text-on-surface-variant/60 uppercase">Sector Nodes</div>
+</div>
+<!-- Uptime -->
+<div class="glass-panel p-stack-md rounded-xl flex flex-col gap-stack-sm">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Uptime</span>
+<div class="flex flex-col items-center justify-center h-full gap-1">
+<span class="text-headline-md font-headline-md text-secondary">364d</span>
+<span class="text-[10px] text-on-surface-variant/60 uppercase">Continuous</span>
+</div>
+</div>
+</div>
+<!-- System Visualization Segment -->
+<div class="space-y-stack-md">
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="fort">fort</span>
+                Citadel Visualizer
+            </h2>
+<div class="relative w-full aspect-square rounded-2xl overflow-hidden glass-panel border-primary/30">
+
+<div class="absolute bottom-4 left-4 right-4 p-stack-md glass-panel rounded-lg border-white/5 flex justify-between items-center">
+<div>
+<div class="text-label-sm font-bold text-primary">SECTOR_ALPHA_01</div>
+<div class="text-[10px] text-on-surface-variant uppercase">Active Mesh Rendering</div>
+</div>
+<span class="material-symbols-outlined text-primary-container animate-spin-slow" data-icon="settings">settings</span>
+</div>
+</div>
+</div>
+<!-- Recent Alerts Feed -->
+<div class="space-y-stack-md">
+<div class="flex justify-between items-end">
+<h2 class="font-headline-md text-headline-md text-primary">Recent Alerts</h2>
+<span class="text-label-sm font-label-sm text-on-surface-variant border-b border-on-surface-variant/30">VIEW_LOGS</span>
+</div>
+<div class="space-y-stack-sm">
+<!-- Alert Item 1 (Warning) -->
+<div class="p-stack-md rounded-xl bg-surface-container-high/40 border border-error/20 flex gap-stack-md">
+<div class="h-10 w-10 shrink-0 rounded bg-error/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="text-label-sm font-bold text-error uppercase">Security Breach</span>
+<span class="text-[10px] text-on-surface-variant">02:41 AM</span>
+</div>
+<p class="text-[12px] text-on-surface-variant leading-relaxed mt-1">Unauthorized decryption attempt detected in Citadel Vault 09. Protocol 7 engaged.</p>
+</div>
+</div>
+<!-- Alert Item 2 (Info) -->
+<div class="p-stack-md rounded-xl bg-surface-container-high/40 border border-primary/20 flex gap-stack-md">
+<div class="h-10 w-10 shrink-0 rounded bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="text-label-sm font-bold text-primary uppercase">Sync Complete</span>
+<span class="text-[10px] text-on-surface-variant">Yesterday</span>
+</div>
+<p class="text-[12px] text-on-surface-variant leading-relaxed mt-1">Global metadata protocol synchronized successfully with Citadel Archive Cluster.</p>
+</div>
+</div>
+<!-- Alert Item 3 (Maintenance) -->
+<div class="p-stack-md rounded-xl bg-surface-container-high/40 border border-secondary/20 flex gap-stack-md">
+<div class="h-10 w-10 shrink-0 rounded bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="build">build</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<span class="text-label-sm font-bold text-secondary uppercase">Maintenance</span>
+<span class="text-[10px] text-on-surface-variant">2d ago</span>
+</div>
+<p class="text-[12px] text-on-surface-variant leading-relaxed mt-1">Scheduled diagnostics on neural link relay 04 completed. Signal optimized.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg mb-16 border-t border-outline-variant/30 flex flex-col items-center gap-stack-md px-margin-mobile text-center bg-surface-container-lowest">
+<div class="text-secondary font-label-sm text-label-sm tracking-widest">© 2077 NEON-TOKYO ARCHIVE DIST.</div>
+<div class="flex flex-wrap justify-center gap-x-4 gap-y-2">
+<a class="text-on-surface-variant hover:text-secondary-fixed-dim font-label-sm text-[10px] uppercase" href="#">Metadata Protocol</a>
+<a class="text-on-surface-variant hover:text-secondary-fixed-dim font-label-sm text-[10px] uppercase" href="#">API</a>
+<a class="text-on-surface-variant hover:text-secondary-fixed-dim font-label-sm text-[10px] uppercase" href="#">Neural Link</a>
+<a class="text-on-surface-variant hover:text-secondary-fixed-dim font-label-sm text-[10px] uppercase" href="#">Support</a>
+</div>
+</footer>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/60 backdrop-blur-2xl border-t border-primary/30 shadow-[0_-4px_20px_rgba(0,219,233,0.15)] flex justify-around items-center h-16 pb-safe">
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined text-body-lg" data-icon="database">database</span>
+<span class="font-label-sm text-label-sm">Archive</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined text-body-lg" data-icon="timeline">timeline</span>
+<span class="font-label-sm text-label-sm">Timeline</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined text-body-lg" data-icon="fort">fort</span>
+<span class="font-label-sm text-label-sm">Citadel</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined text-body-lg" data-icon="enhanced_encryption">enhanced_encryption</span>
+<span class="font-label-sm text-label-sm">Decrypt</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary drop-shadow-[0_0_5px_#00dbe9] transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined text-body-lg" data-icon="admin_panel_settings" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+<span class="font-label-sm text-label-sm">Curator</span>
+</div>
+</nav>
+<!-- Side Menu Overlay (Simulation) -->
+<div class="h-full w-4/5 fixed right-0 z-[60] bg-surface-container-highest/90 backdrop-blur-3xl border-l border-primary/20 shadow-2xl translate-x-full transition-transform duration-300 ease-in-out flex flex-col p-stack-lg" id="side-menu">
+<div class="flex justify-between items-center mb-8">
+<span class="font-headline-md text-headline-md text-primary uppercase">SYSTEM MENU</span>
+<button class="text-primary material-symbols-outlined" onclick="toggleMenu()">close</button>
+</div>
+<div class="flex flex-col gap-4">
+<div class="p-4 flex items-center gap-4 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors">
+<span class="material-symbols-outlined">database</span> Archive
+            </div>
+<div class="p-4 flex items-center gap-4 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors">
+<span class="material-symbols-outlined">timeline</span> Timeline
+            </div>
+<div class="p-4 flex items-center gap-4 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors">
+<span class="material-symbols-outlined">fort</span> Citadel
+            </div>
+<div class="p-4 flex items-center gap-4 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors">
+<span class="material-symbols-outlined">enhanced_encryption</span> Decrypt
+            </div>
+<div class="p-4 flex items-center gap-4 bg-primary-container/20 text-primary border-r-4 border-primary rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span> Curator Access
+            </div>
+</div>
+<div class="mt-auto pt-8 border-t border-primary/10 text-[10px] text-on-surface-variant/40 text-center uppercase tracking-tighter">
+            Hardware ID: CX-772-LIMA-NINE
+        </div>
+</div>
+<script>
+        function toggleMenu() {
+            const menu = document.getElementById('side-menu');
+            menu.classList.toggle('translate-x-full');
+        }
+
+        // Add event listener to menu icon
+        document.querySelector('[data-icon="menu"]').addEventListener('click', toggleMenu);
+
+        // Randomly pulse chart bars for visual flair
+        setInterval(() => {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach(bar => {
+                if(Math.random() > 0.8) {
+                    const newHeight = Math.floor(Math.random() * 80) + 20;
+                    bar.style.height = `${newHeight}%`;
+                }
+            });
+        }, 3000);
+    </script>
+</body></html>

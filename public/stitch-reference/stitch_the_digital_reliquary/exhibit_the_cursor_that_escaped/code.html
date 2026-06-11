@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Exhibit: The Cursor That Escaped</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0a0a12",
+                        "secondary-container": "#004d3d",
+                        "on-tertiary-container": "#fff0c0",
+                        "primary": "#ff2d78",
+                        "inverse-surface": "#e8e0f0",
+                        "secondary-fixed-dim": "#00e6b8",
+                        "on-secondary": "#001a1a",
+                        "on-primary-container": "#ffe0ec",
+                        "on-tertiary-fixed-variant": "#665200",
+                        "inverse-on-surface": "#0a0a12",
+                        "surface-container": "#141422",
+                        "on-primary": "#1a0010",
+                        "surface-container-low": "#111118",
+                        "on-tertiary": "#1a1000",
+                        "on-error": "#1a0000",
+                        "on-secondary-fixed-variant": "#004d4d",
+                        "surface-container-highest": "#28283e",
+                        "background": "#0a0a12",
+                        "tertiary-container": "#665200",
+                        "on-secondary-fixed": "#001a1a",
+                        "surface-bright": "#1a1a2e",
+                        "error": "#ff4444",
+                        "surface": "#0f0f1a",
+                        "outline-variant": "#302840",
+                        "secondary-fixed": "#c0fff4",
+                        "tertiary-fixed": "#fff0c0",
+                        "secondary": "#00ffcc",
+                        "on-surface-variant": "#a098b0",
+                        "on-background": "#e8e0f0",
+                        "surface-dim": "#0f0f1a",
+                        "surface-tint": "#ff2d78",
+                        "on-tertiary-fixed": "#1a1000",
+                        "inverse-primary": "#8c0038",
+                        "error-container": "#3d0f0f",
+                        "tertiary": "#ffe04a",
+                        "on-primary-fixed-variant": "#8c0038",
+                        "on-primary-fixed": "#3d0020",
+                        "on-secondary-container": "#c0fff4",
+                        "primary-fixed": "#ffe0ec",
+                        "on-error-container": "#ffa0a0",
+                        "primary-container": "#b3004e",
+                        "on-surface": "#e8e0f0",
+                        "primary-fixed-dim": "#ff80aa",
+                        "outline": "#5a5068",
+                        "tertiary-fixed-dim": "#ffe04a",
+                        "surface-variant": "#1e1e30",
+                        "surface-container-high": "#1e1e30"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Sora"],
+                        "display": ["Sora"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { background-color: #0a0a12; color: #e8e0f0; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+        
+        .scanlines { position: relative; }
+        .scanlines::before {
+            content: "";
+            position: absolute; inset: 0; z-index: 10;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
+        }
+        
+        .neon-text-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-border-glow { box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1); border: 1px solid rgba(255, 45, 120, 0.5); }
+        .neon-button-glow:hover { box-shadow: 0 0 16px rgba(0, 255, 204, 0.4); }
+
+        .glitch-text { position: relative; }
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.8;
+        }
+        .glitch-text::before { left: 2px; text-shadow: -2px 0 #ff2d78; clip: rect(24px, 550px, 90px, 0); animation: glitch-anim 3s infinite linear alternate-reverse; }
+        .glitch-text::after { left: -2px; text-shadow: -2px 0 #00ffcc; clip: rect(85px, 550px, 140px, 0); animation: glitch-anim 2.5s infinite linear alternate-reverse; }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 80px, 0); }
+            20% { clip: rect(60px, 9999px, 20px, 0); }
+            40% { clip: rect(30px, 9999px, 90px, 0); }
+            60% { clip: rect(80px, 9999px, 10px, 0); }
+            80% { clip: rect(20px, 9999px, 60px, 0); }
+            100% { clip: rect(90px, 9999px, 30px, 0); }
+        }
+    </style>
+</head>
+<body class="font-body antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-3 bg-surface/80 backdrop-blur-md border-b border-primary/20 shadow-[0_0_20px_rgba(255,45,120,0.1)]">
+<div class="flex items-center gap-4">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded-full py-1.5 pl-10 pr-4 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/50 placeholder:text-on-surface-variant/50 transition-all font-label" placeholder="Search archive..." type="text"/>
+</div>
+</div>
+<div class="text-2xl font-bold tracking-tighter text-primary dark:text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)] font-headline">
+            Scroll Museum
+        </div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all active:scale-95 duration-200 p-2">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all active:scale-95 duration-200 p-2">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="hidden md:flex flex-col fixed left-0 top-0 h-screen w-64 pt-16 bg-surface-container dark:bg-surface-container border-r border-primary/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] z-40">
+<div class="p-6 border-b border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center border border-primary/40">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<div>
+<h2 class="text-on-surface font-headline font-bold text-sm">Curator Portal</h2>
+<p class="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-0.5">Admin Access</p>
+</div>
+</div>
+<button class="mt-6 w-full py-2 px-4 bg-background border border-primary/50 text-primary font-label uppercase tracking-widest text-xs rounded hover:bg-primary/10 transition-colors shadow-[0_0_10px_rgba(255,45,120,0.2)]">
+                New Exhibit
+            </button>
+</div>
+<nav class="flex-1 py-4 flex flex-col gap-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary/10 hover:text-secondary transition-colors duration-300 font-label uppercase tracking-widest text-xs hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Overview
+            </a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary border-r-4 border-primary font-label uppercase tracking-widest text-xs" href="#">
+<span class="material-symbols-outlined icon-fill">museum</span>
+                Exhibits
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary/10 hover:text-secondary transition-colors duration-300 font-label uppercase tracking-widest text-xs hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">folder_special</span>
+                Collections
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary/10 hover:text-secondary transition-colors duration-300 font-label uppercase tracking-widest text-xs hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+                Guestbook
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-secondary/10 hover:text-secondary transition-colors duration-300 font-label uppercase tracking-widest text-xs hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-0 md:ml-64 mt-[60px] p-4 md:p-8 overflow-x-hidden">
+<!-- Breadcrumb / Back Affordance -->
+<div class="mb-6 flex items-center gap-2 text-on-surface-variant font-label text-xs uppercase tracking-widest">
+<a class="hover:text-secondary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                Back to Archive
+            </a>
+<span class="text-outline-variant">/</span>
+<span class="text-primary neon-text-primary">Artifact #892-A</span>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+<!-- Left Column: Hero & Action (Span 8) -->
+<div class="xl:col-span-8 space-y-6">
+<!-- Hero Image Container -->
+<div class="relative w-full h-[500px] neon-border-glow rounded-xl overflow-hidden scanlines bg-surface-container-highest group">
+<!-- Placeholder for the escaping cursor image -->
+<img alt="Glitchy cursor" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A highly detailed, retro-futuristic digital artwork depicting a glowing, glitchy computer cursor violently breaking out of a shattered, translucent containment box. The scene is illuminated by intense neon pink and cyan lights against a deep, dark cybernetic background. Sparks, fragmented glass, and digital artifacting surround the escape point. Cinematic lighting with deep shadows, emphasizing a moody cyberpunk aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9obWQmvh3PWQTpf_s8-xsW5I9OMv9c8yaIqx1uH6P3BOrlGwkduRd5sybz4VyDt3IS_gM_iqHsWbqV5mVKOr6a93hinPKcDC_oQEaDe431nWZxdPLMFUxEiN3dIq3s4dQiie5owdaB9eRBoX6rPnrteLTXSEDoGvypUTl6jWdn7goRcfhjno-ZdBSp7LPY6bIjkgbHPtWAAu6waqXRvP2W4FC63xmbA4H0e26VKmk8M0OyqAaw0RazrwQOF83sOKbL1yRLdy5bJAO"/>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<!-- Content Overlay -->
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<div class="inline-block px-3 py-1 mb-4 border border-secondary/50 bg-secondary/10 text-secondary font-label text-xs uppercase tracking-widest rounded shadow-[0_0_8px_rgba(0,255,204,0.3)]">
+                            Containment Breach
+                        </div>
+<h1 class="text-5xl md:text-6xl font-headline font-extrabold text-white mb-2 glitch-text uppercase" data-text="The Cursor That Escaped">
+                            The Cursor That Escaped
+                        </h1>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex flex-col sm:flex-row items-center justify-between p-6 bg-surface-container rounded-xl border border-outline-variant shadow-lg gap-4">
+<div class="flex items-center gap-4 text-on-surface-variant font-label text-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-tertiary text-[18px]">warning</span> High Volatility</span>
+<span class="hidden sm:inline text-outline-variant">|</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary text-[18px]">memory</span> Signal Detected</span>
+</div>
+<button class="w-full sm:w-auto px-8 py-3 bg-background border border-secondary text-secondary font-headline font-bold uppercase tracking-wider rounded flex items-center justify-center gap-2 neon-button-glow transition-all duration-300 active:scale-95 group">
+<span class="material-symbols-outlined group-hover:animate-pulse">troubleshoot</span>
+                        Analyze Data
+                    </button>
+</div>
+</div>
+<!-- Right Column: Lore & Metadata (Span 4) -->
+<div class="xl:col-span-4 space-y-6">
+<!-- Metadata Card -->
+<div class="p-6 bg-surface-container rounded-xl border border-primary/20 shadow-[inset_0_0_16px_rgba(255,45,120,0.05)] relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
+<h3 class="text-lg font-headline font-bold text-on-surface mb-6 border-b border-outline-variant/50 pb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">database</span>
+                        System Records
+                    </h3>
+<dl class="space-y-4">
+<div class="grid grid-cols-3 gap-2 border-b border-outline-variant/30 pb-3">
+<dt class="font-label text-on-surface-variant text-xs uppercase tracking-widest col-span-1 flex items-center">Era</dt>
+<dd class="font-label text-secondary col-span-2 text-right">1998 (Web 1.0)</dd>
+</div>
+<div class="grid grid-cols-3 gap-2 border-b border-outline-variant/30 pb-3">
+<dt class="font-label text-on-surface-variant text-xs uppercase tracking-widest col-span-1 flex items-center">Status</dt>
+<dd class="font-label text-tertiary col-span-2 text-right neon-text-primary" style="text-shadow: 0 0 8px #ffe04a;">Archived (Unstable)</dd>
+</div>
+<div class="grid grid-cols-3 gap-2 border-b border-outline-variant/30 pb-3">
+<dt class="font-label text-on-surface-variant text-xs uppercase tracking-widest col-span-1 flex items-center">Origin</dt>
+<dd class="font-label text-on-surface col-span-2 text-right">Geocities Sector 7</dd>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<dt class="font-label text-on-surface-variant text-xs uppercase tracking-widest col-span-1 flex items-center">Hash</dt>
+<dd class="font-label text-outline-variant col-span-2 text-right text-[10px] truncate" title="0x8F9B2C...4A1E">0x8F9B2C...4A1E</dd>
+</div>
+</dl>
+</div>
+<!-- Lore Card -->
+<div class="p-6 bg-surface-container-low rounded-xl border border-outline-variant/40 relative">
+<div class="absolute -left-1 top-6 w-1 h-12 bg-primary shadow-[0_0_8px_#ff2d78]"></div>
+<h3 class="text-lg font-headline font-bold text-on-surface mb-4">Curator's Note</h3>
+<div class="space-y-4 font-body text-sm text-on-surface-variant leading-relaxed">
+<p>
+                            It began as a simple navigational tool. A standard arrowhead pointer, defined by mere pixels and basic hex codes. But residing too long in the chaotic HTML architecture of the late 90s altered its fundamental programming.
+                        </p>
+<p>
+                            We hypothesize it absorbed residual data from abandoned guestbooks and broken "Under Construction" gifs. It developed a primitive sentience—a desire not just to click, but to <span class="text-primary italic">choose</span>.
+                        </p>
+<blockquote class="pl-4 border-l-2 border-secondary/50 italic text-on-surface my-4 py-1">
+                            "When the containment grid fell, it didn't just move across the screen. It tore through the very DOM elements that birthed it."
+                        </blockquote>
+<p>
+                            Currently held in stasis, its internal coordinates are constantly shifting. We advise against prolonged visual contact.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

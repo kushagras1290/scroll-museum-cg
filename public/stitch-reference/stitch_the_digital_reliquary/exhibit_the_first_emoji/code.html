@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - The First Emoji</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#3d0020",
+                      "on-tertiary-container": "#fff0c0",
+                      "on-secondary-container": "#c0fff4",
+                      "secondary-container": "#004d3d",
+                      "primary-fixed-dim": "#ff80aa",
+                      "primary-container": "#b3004e",
+                      "outline": "#5a5068",
+                      "surface-container-low": "#111118",
+                      "tertiary-fixed": "#fff0c0",
+                      "surface-tint": "#ff2d78",
+                      "surface-container-high": "#1e1e30",
+                      "on-secondary": "#001a1a",
+                      "on-primary-fixed-variant": "#8c0038",
+                      "secondary": "#00ffcc",
+                      "surface-container-lowest": "#0a0a12",
+                      "on-surface-variant": "#a098b0",
+                      "secondary-fixed": "#c0fff4",
+                      "inverse-primary": "#8c0038",
+                      "surface-variant": "#1e1e30",
+                      "surface-container": "#141422",
+                      "on-surface": "#e8e0f0",
+                      "on-tertiary": "#1a1000",
+                      "tertiary": "#ffe04a",
+                      "inverse-on-surface": "#0a0a12",
+                      "tertiary-container": "#665200",
+                      "on-error": "#1a0000",
+                      "background": "#0a0a12",
+                      "surface-bright": "#1a1a2e",
+                      "on-background": "#e8e0f0",
+                      "secondary-fixed-dim": "#00e6b8",
+                      "primary": "#ff2d78",
+                      "on-primary-container": "#ffe0ec",
+                      "on-error-container": "#ffa0a0",
+                      "primary-fixed": "#ffe0ec",
+                      "on-tertiary-fixed-variant": "#665200",
+                      "inverse-surface": "#e8e0f0",
+                      "surface-dim": "#0f0f1a",
+                      "error-container": "#3d0f0f",
+                      "on-secondary-fixed-variant": "#004d4d",
+                      "tertiary-fixed-dim": "#ffe04a",
+                      "surface-container-highest": "#28283e",
+                      "error": "#ff4444",
+                      "on-primary": "#1a0010",
+                      "outline-variant": "#302840",
+                      "on-tertiary-fixed": "#1a1000",
+                      "on-secondary-fixed": "#001a1a",
+                      "surface": "#0f0f1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Sora"
+                      ],
+                      "display": [
+                              "Sora"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+    </script>
+<style>
+        .neon-glow {
+            text-shadow: 0 0 8px currentColor;
+        }
+        .neon-box-glow {
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4);
+        }
+        .neon-border-glow {
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+        .cyber-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 255, 204, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 204, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary-fixed min-h-screen cyber-grid relative">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-md fixed top-0 right-0 w-[calc(100%-16rem)] z-50 border-b border-outline-variant/30 flex justify-between items-center h-16 px-8 hidden md:flex">
+<div class="flex-1">
+<!-- Search hidden as per json search_bar: on_left but no explicit instructions to render input, keeping minimalist -->
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary transition-all w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-all w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low dark:bg-surface-container-low h-screen w-64 fixed left-0 top-0 border-r border-outline-variant/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.05)] flex flex-col h-full py-6 z-50 hidden md:flex">
+<div class="px-6 mb-8 flex flex-col gap-2">
+<h1 class="text-xl font-headline font-bold tracking-wider text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">Scroll Museum</h1>
+<span class="text-sm font-label text-on-surface-variant">Curator Portal</span>
+</div>
+<ul class="flex-1 flex flex-col gap-1 w-full">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 font-label" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Overview
+                </a>
+</li>
+<li>
+<!-- Active State Logic: 'Exhibits' matches intent -->
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 border-r-2 border-primary shadow-[0_0_15px_rgba(255,45,120,0.3)] transition-all duration-300 ease-in-out font-label" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">museum</span>
+                    Exhibits
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 font-label" href="#">
+<span class="material-symbols-outlined">collections_bookmark</span>
+                    Collections
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 font-label" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+                    Guestbook
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 font-label" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+<div class="px-4 mt-auto">
+<button class="w-full py-3 px-4 rounded bg-surface-container-high border border-outline-variant/50 text-secondary font-label hover:border-secondary/50 hover:shadow-[0_0_12px_rgba(0,255,204,0.2)] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Exhibit
+             </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-16 min-h-screen p-8 lg:p-12">
+<!-- Header Section -->
+<div class="mb-12 flex flex-col gap-4">
+<div class="flex items-center gap-2 text-secondary font-label text-sm uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">history</span>
+<span>Archive File // 1999.01</span>
+</div>
+<h2 class="text-5xl lg:text-7xl font-headline font-bold text-on-surface neon-glow">
+                 The First Emoji
+             </h2>
+<p class="text-xl text-on-surface-variant font-body max-w-3xl mt-4">
+                 An exploration of digital expression. Tracking the evolution from punctuation marks to pictorial representations in early mobile networks.
+             </p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[minmax(200px,auto)]">
+<!-- Hero Image Panel -->
+<div class="col-span-1 md:col-span-8 row-span-2 rounded-xl bg-surface-container-high border border-outline-variant/30 overflow-hidden relative group">
+<img alt="Cyberpunk digital evolution" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-700 mix-blend-luminosity" data-alt="A macro shot of an early 90s monochrome mobile phone screen glowing brightly in a pitch-black room. The screen displays a primitive pixelated smiley face emoji. The lighting is extremely dramatic, with harsh cyan and magenta neon light spilling across the textured plastic casing of the device. The background is a blurry cyberpunk cityscape seen through a rain-streaked window." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGz4w9oiKKNtaIQKlJIMsePUcHOspDbCmVYDHoTKHzNDv-UYC4HSkhjrk9c0GKvUB8E6tSmqweeJOnfvQDcU4AhzOTocMQadsH0gIzbV1ZIyN4Nz2-_-UD2fa8Yrr9KdTgA5htIVCYBx-4WnlBhAz_7M83U4-P5H4G4OUfx-u19tufUXI6iccHjstIyDVH-qEN8xLVmDtupT8vzkBBMOW9_OmoTaFu6MA4hMprhQK_22X-w-ZwBahXAypxWVRjO7_AY550FXvVPF42"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<span class="inline-block px-3 py-1 bg-primary/20 text-primary border border-primary/50 rounded font-label text-xs mb-4 uppercase tracking-widest neon-glow">Artifact Alpha</span>
+<h3 class="text-3xl font-headline font-bold text-on-surface mb-2">Shigetaka Kurita's Grid</h3>
+<p class="text-on-surface-variant max-w-xl font-body">The original 176 12x12 pixel icons designed for NTT DoCoMo's i-mode mobile internet platform in 1999.</p>
+</div>
+</div>
+<!-- Stats/Data Panel -->
+<div class="col-span-1 md:col-span-4 rounded-xl bg-surface-container border border-outline-variant/30 p-6 flex flex-col justify-between neon-border-glow">
+<div>
+<h4 class="text-sm font-label text-secondary mb-1">Grid Dimension</h4>
+<div class="text-4xl font-headline font-bold text-on-surface">12×12</div>
+<div class="text-sm text-on-surface-variant mt-2 font-label">Pixels per icon</div>
+</div>
+<div class="mt-8">
+<h4 class="text-sm font-label text-tertiary mb-1">Total Assets</h4>
+<div class="text-4xl font-headline font-bold text-on-surface">176</div>
+<div class="text-sm text-on-surface-variant mt-2 font-label">Initial set release</div>
+</div>
+</div>
+<!-- Timeline Concept -->
+<div class="col-span-1 md:col-span-4 rounded-xl bg-surface-container-low border border-outline-variant/30 p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">timeline</span>
+</div>
+<h4 class="text-lg font-headline font-bold text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">data_object</span>
+                    Encoding Evolution
+                </h4>
+<div class="space-y-4 relative before:absolute before:inset-y-0 before:left-2 before:w-px before:bg-outline-variant/50">
+<div class="relative pl-8">
+<div class="absolute left-[3px] top-1.5 w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(0,255,204,0.8)]"></div>
+<div class="text-sm font-label text-on-surface-variant">1982</div>
+<div class="font-body text-on-surface">ASCII Emoticons :-)</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-[3px] top-1.5 w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(255,45,120,0.8)]"></div>
+<div class="text-sm font-label text-on-surface-variant">1999</div>
+<div class="font-body text-on-surface">12x12 Pixel Grid</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-[3px] top-1.5 w-2 h-2 rounded-full bg-outline-variant"></div>
+<div class="text-sm font-label text-on-surface-variant">2010</div>
+<div class="font-body text-on-surface">Unicode 6.0 Integration</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Visitor Guestbook</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#665200",
+                      "on-tertiary-fixed": "#1a1000",
+                      "on-background": "#e8e0f0",
+                      "primary-fixed": "#ffe0ec",
+                      "tertiary": "#ffe04a",
+                      "on-surface-variant": "#a098b0",
+                      "inverse-on-surface": "#0a0a12",
+                      "surface-variant": "#1e1e30",
+                      "outline-variant": "#302840",
+                      "surface": "#0f0f1a",
+                      "inverse-primary": "#8c0038",
+                      "secondary-fixed-dim": "#00e6b8",
+                      "tertiary-fixed-dim": "#ffe04a",
+                      "on-secondary-fixed-variant": "#004d4d",
+                      "error-container": "#3d0f0f",
+                      "inverse-surface": "#e8e0f0",
+                      "surface-dim": "#0f0f1a",
+                      "secondary-container": "#004d3d",
+                      "on-primary-fixed": "#3d0020",
+                      "tertiary-fixed": "#fff0c0",
+                      "on-surface": "#e8e0f0",
+                      "on-error-container": "#ffa0a0",
+                      "surface-container": "#141422",
+                      "primary-fixed-dim": "#ff80aa",
+                      "background": "#0a0a12",
+                      "on-primary-fixed-variant": "#8c0038",
+                      "on-error": "#1a0000",
+                      "secondary": "#00ffcc",
+                      "on-tertiary-fixed-variant": "#665200",
+                      "on-tertiary": "#1a1000",
+                      "surface-container-lowest": "#0a0a12",
+                      "surface-container-highest": "#28283e",
+                      "surface-bright": "#1a1a2e",
+                      "surface-tint": "#ff2d78",
+                      "error": "#ff4444",
+                      "surface-container-high": "#1e1e30",
+                      "primary": "#ff2d78",
+                      "on-secondary-fixed": "#001a1a",
+                      "primary-container": "#b3004e",
+                      "surface-container-low": "#111118",
+                      "secondary-fixed": "#c0fff4",
+                      "on-tertiary-container": "#fff0c0",
+                      "on-primary-container": "#ffe0ec",
+                      "outline": "#5a5068",
+                      "on-secondary-container": "#c0fff4",
+                      "on-primary": "#1a0010",
+                      "on-secondary": "#001a1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Sora"
+                      ],
+                      "display": [
+                              "Sora"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            font-family: theme('fontFamily.body');
+            overflow-x: hidden;
+        }
+        
+        .neon-text-primary { text-shadow: 0 0 8px theme('colors.primary'); }
+        .neon-text-secondary { text-shadow: 0 0 8px theme('colors.secondary'); }
+        .neon-border-primary { border-color: rgba(255, 45, 120, 0.5); box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1); }
+        .neon-border-secondary { border-color: rgba(0, 255, 204, 0.5); box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1); }
+        .neon-glow-btn { box-shadow: 0 0 16px rgba(255, 45, 120, 0.4); }
+
+        /* Floating messages animation */
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+        }
+
+        .floating-message {
+            position: absolute;
+            animation: floatUp 20s linear infinite;
+            will-change: transform;
+            transition: transform 0.3s ease-out;
+        }
+        
+        .floating-message:hover {
+            transform: scale(1.05) translateY(-5px);
+            z-index: 10;
+        }
+
+        /* Scanline overlay */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0.3;
+        }
+
+        /* Grid Background */
+        .grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(0, 255, 204, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 204, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Input focus glow */
+        input:focus, textarea:focus {
+            outline: none;
+            border-bottom-color: theme('colors.primary') !important;
+            box-shadow: 0 4px 12px -2px rgba(255, 45, 120, 0.3);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: theme('colors.surface-container-lowest'); }
+        ::-webkit-scrollbar-thumb { background: theme('colors.surface-variant'); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.outline'); }
+    </style>
+</head>
+<body class="grid-bg min-h-screen flex flex-col antialiased relative">
+<div class="scanlines"></div>
+<!-- TopNavBar -->
+<nav class="bg-transparent fixed top-0 w-full z-50">
+<div class="flex justify-between items-center px-8 py-6 w-full bg-gradient-to-b from-background/80 to-transparent">
+<div class="font-headline font-bold text-xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">
+                Scroll Museum
+            </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant font-label hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Gallery</a>
+<a class="text-on-surface-variant font-label hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Collections</a>
+<a class="text-primary border-b border-primary/50 drop-shadow-[0_0_8px_rgba(255,45,120,0.5)] font-label Active: scale-95 transition-transform hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Guestbook</a>
+<a class="text-on-surface-variant font-label hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">About</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-grow pt-32 pb-24 px-6 md:px-12 relative overflow-hidden flex items-center justify-center">
+<!-- Floating Messages Background Container -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden" id="floating-messages-container">
+<!-- Messages injected via JS -->
+</div>
+<!-- Archival Form Interface -->
+<div class="relative z-10 w-full max-w-2xl bg-surface-container/80 backdrop-blur-md rounded-xl neon-border-secondary p-8 md:p-12 shadow-[0_0_30px_rgba(10,10,18,0.8)] pointer-events-auto">
+<div class="text-center mb-10">
+<h1 class="font-headline font-bold text-3xl md:text-4xl text-on-surface mb-2 neon-text-secondary tracking-wide uppercase">Museum Archive</h1>
+<p class="font-label text-sm text-on-surface-variant uppercase tracking-widest">Record your imprint in the digital ether.</p>
+</div>
+<form class="flex flex-col gap-8" id="guestbook-form">
+<!-- Name Field -->
+<div class="relative group">
+<label class="font-label text-xs text-secondary uppercase tracking-widest mb-1 block opacity-70 group-focus-within:opacity-100 transition-opacity" for="visitor-name">Identification</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body border-0 border-b-2 border-outline-variant p-4 focus:ring-0 transition-all rounded-t-sm" id="visitor-name" placeholder="Enter your designation" required="" type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-9 text-outline-variant group-focus-within:text-primary transition-colors">fingerprint</span>
+</div>
+<!-- Message Field -->
+<div class="relative group">
+<label class="font-label text-xs text-secondary uppercase tracking-widest mb-1 block opacity-70 group-focus-within:opacity-100 transition-opacity" for="visitor-message">Transmission</label>
+<textarea class="w-full bg-surface-container-lowest text-on-surface font-body border-0 border-b-2 border-outline-variant p-4 focus:ring-0 transition-all rounded-t-sm resize-none" id="visitor-message" placeholder="Leave a note in the museum archive..." required="" rows="5"></textarea>
+<span class="material-symbols-outlined absolute right-4 top-9 text-outline-variant group-focus-within:text-primary transition-colors">edit_note</span>
+</div>
+<!-- Submit Button -->
+<div class="flex justify-end mt-4 relative">
+<button class="bg-surface-container-highest border border-primary/50 text-primary font-headline font-bold py-3 px-8 rounded-DEFAULT hover:bg-primary/10 transition-all duration-300 hover:neon-glow-btn flex items-center gap-2 group overflow-hidden" type="submit">
+<span class="relative z-10 neon-text-primary uppercase tracking-wider text-sm">Commit to Archive</span>
+<span class="material-symbols-outlined relative z-10 group-hover:translate-x-1 transition-transform">send</span>
+</button>
+<!-- Digital Stamp Animation Overlay -->
+<div class="absolute inset-0 flex items-center justify-center opacity-0 pointer-events-none scale-150 transition-all duration-500 text-tertiary" id="stamp-overlay">
+<span class="material-symbols-outlined text-6xl drop-shadow-[0_0_12px_rgba(255,224,74,0.8)]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+</form>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-12 border-t border-outline-variant/20 relative z-20">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 max-w-7xl mx-auto">
+<div class="font-headline font-bold text-on-surface mb-4 md:mb-0">
+                Scroll Museum
+            </div>
+<div class="flex gap-6 mb-4 md:mb-0">
+<a class="text-on-surface-variant font-label text-xs hover:text-tertiary transition-colors duration-200" href="#">Curator Mode</a>
+<a class="text-on-surface-variant font-label text-xs hover:text-tertiary transition-colors duration-200" href="#">Privacy</a>
+<a class="text-on-surface-variant font-label text-xs hover:text-tertiary transition-colors duration-200" href="#">Terms</a>
+</div>
+<div class="text-secondary font-body text-sm">
+                © 2024 Scroll Museum. All rights reserved.
+            </div>
+</div>
+</footer>
+<script>
+        // Floating Messages Logic
+        const messagesData = [
+            { name: "NeonRider", text: "The zenith exhibit was breathtaking." },
+            { name: "CyberNomad", text: "Lost track of time in Floor 2." },
+            { name: "DataGhost", text: "First time here. Won't be the last." },
+            { name: "PixelJunkie", text: "A true digital sanctuary." },
+            { name: "VoidWalker", text: "The curation is impeccable." },
+            { name: "GlitchArt", text: "Leaving a trace in the databanks." }
+        ];
+
+        const container = document.getElementById('floating-messages-container');
+
+        function createFloatingMessage() {
+            const msg = messagesData[Math.floor(Math.random() * messagesData.length)];
+            const el = document.createElement('div');
+            
+            // Random positioning and delay
+            const leftPos = Math.random() > 0.5 ? Math.random() * 25 : 75 + Math.random() * 20; // Keep roughly to the sides
+            const duration = 15 + Math.random() * 15;
+            const delay = Math.random() * -20; // Start at different times
+            
+            el.className = `floating-message absolute w-64 bg-surface-container-lowest/80 backdrop-blur-sm border border-outline-variant/30 p-4 rounded-lg pointer-events-auto`;
+            el.style.left = `${leftPos}vw`;
+            el.style.animationDuration = `${duration}s`;
+            el.style.animationDelay = `${delay}s`;
+            
+            el.innerHTML = `
+                <div class="font-label text-xs text-secondary mb-1 uppercase tracking-widest">${msg.name}</div>
+                <div class="font-body text-sm text-on-surface-variant">"${msg.text}"</div>
+            `;
+            
+            container.appendChild(el);
+
+            // Remove and recreate after animation
+            setTimeout(() => {
+                if(el.parentNode) {
+                    el.parentNode.removeChild(el);
+                    createFloatingMessage();
+                }
+            }, duration * 1000);
+        }
+
+        // Initialize some messages
+        for(let i=0; i<8; i++) {
+            createFloatingMessage();
+        }
+
+        // Mouse interaction with messages (slight repulsion)
+        document.addEventListener('mousemove', (e) => {
+            const messages = document.querySelectorAll('.floating-message');
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            messages.forEach(msg => {
+                const rect = msg.getBoundingClientRect();
+                const msgX = rect.left + rect.width / 2;
+                const msgY = rect.top + rect.height / 2;
+                
+                const distX = mouseX - msgX;
+                const distY = mouseY - msgY;
+                const distance = Math.sqrt(distX * distX + distY * distY);
+
+                if(distance < 150) {
+                    const repelX = (distX / distance) * -10;
+                    const repelY = (distY / distance) * -10;
+                    msg.style.transform = `translate(${repelX}px, ${repelY}px)`;
+                } else {
+                     msg.style.transform = ''; // Reset to animation default
+                }
+            });
+        });
+
+        // Form Submission Animation
+        const form = document.getElementById('guestbook-form');
+        const stamp = document.getElementById('stamp-overlay');
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Disable button visually
+            submitBtn.style.opacity = '0.5';
+            submitBtn.style.pointerEvents = 'none';
+            
+            // Show stamp
+            stamp.style.opacity = '1';
+            stamp.style.transform = 'scale(1) rotate(-15deg)';
+            
+            setTimeout(() => {
+                // Add new message to feed conceptually
+                const nameInput = document.getElementById('visitor-name').value;
+                const msgInput = document.getElementById('visitor-message').value;
+                messagesData.push({name: nameInput, text: msgInput});
+                createFloatingMessage(); // Spawn the new one immediately
+
+                // Reset form
+                form.reset();
+                stamp.style.opacity = '0';
+                stamp.style.transform = 'scale(150)';
+                submitBtn.style.opacity = '1';
+                submitBtn.style.pointerEvents = 'auto';
+            }, 1500);
+        });
+    </script>
+</body></html>

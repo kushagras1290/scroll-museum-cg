@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Entrance</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Sora:wght@400;600;700;800&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#665200",
+                    "on-tertiary-fixed": "#1a1000",
+                    "on-background": "#e8e0f0",
+                    "primary-fixed": "#ffe0ec",
+                    "tertiary": "#ffe04a",
+                    "on-surface-variant": "#a098b0",
+                    "inverse-on-surface": "#0a0a12",
+                    "surface-variant": "#1e1e30",
+                    "outline-variant": "#302840",
+                    "surface": "#0f0f1a",
+                    "inverse-primary": "#8c0038",
+                    "secondary-fixed-dim": "#00e6b8",
+                    "tertiary-fixed-dim": "#ffe04a",
+                    "on-secondary-fixed-variant": "#004d4d",
+                    "error-container": "#3d0f0f",
+                    "inverse-surface": "#e8e0f0",
+                    "surface-dim": "#0f0f1a",
+                    "secondary-container": "#004d3d",
+                    "on-primary-fixed": "#3d0020",
+                    "tertiary-fixed": "#fff0c0",
+                    "on-surface": "#e8e0f0",
+                    "on-error-container": "#ffa0a0",
+                    "surface-container": "#141422",
+                    "primary-fixed-dim": "#ff80aa",
+                    "background": "#0a0a12",
+                    "on-primary-fixed-variant": "#8c0038",
+                    "on-error": "#1a0000",
+                    "secondary": "#00ffcc",
+                    "on-tertiary-fixed-variant": "#665200",
+                    "on-tertiary": "#1a1000",
+                    "surface-container-lowest": "#0a0a12",
+                    "surface-container-highest": "#28283e",
+                    "surface-bright": "#1a1a2e",
+                    "surface-tint": "#ff2d78",
+                    "error": "#ff4444",
+                    "surface-container-high": "#1e1e30",
+                    "primary": "#ff2d78",
+                    "on-secondary-fixed": "#001a1a",
+                    "primary-container": "#b3004e",
+                    "surface-container-low": "#111118",
+                    "secondary-fixed": "#c0fff4",
+                    "on-tertiary-container": "#fff0c0",
+                    "on-primary-container": "#ffe0ec",
+                    "outline": "#5a5068",
+                    "on-secondary-container": "#c0fff4",
+                    "on-primary": "#1a0010",
+                    "on-secondary": "#001a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Sora", "sans-serif"],
+                    "display": ["Sora", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Space Grotesk", "sans-serif"]
+            },
+            "animation": {
+                'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                'float': 'float 3s ease-in-out infinite',
+            },
+            "keyframes": {
+                float: {
+                    '0%, 100%': { transform: 'translateY(0)' },
+                    '50%': { transform: 'translateY(-10px)' },
+                }
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .neon-text-glow {
+            text-shadow: 0 0 12px currentColor;
+        }
+        .neon-border-glow {
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1), 0 0 12px rgba(255, 45, 120, 0.3);
+        }
+        body {
+            cursor: none; /* Hide default cursor for custom trail */
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #302840;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff2d78;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body overflow-hidden relative min-h-screen">
+<!-- Interactive Canvases -->
+<canvas class="fixed inset-0 pointer-events-none z-0" id="particleCanvas"></canvas>
+<canvas class="fixed inset-0 pointer-events-none z-50" id="cursorCanvas"></canvas>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-transparent bg-gradient-to-b from-background/80 to-transparent">
+<div class="flex justify-between items-center px-8 py-6 w-full max-w-7xl mx-auto">
+<!-- Brand -->
+<div class="font-headline font-bold text-xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">
+                Scroll Museum
+            </div>
+<!-- Navigation Links (All inactive for Landing) -->
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label text-sm text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Gallery</a>
+<a class="font-label text-sm text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Collections</a>
+<a class="font-label text-sm text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Guestbook</a>
+<a class="font-label text-sm text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">About</a>
+</div>
+<!-- Trailing Action -->
+<button class="text-primary hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">volume_up</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-6">
+<!-- Central Spotlight -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,rgba(0,255,204,0.05)_0%,transparent_60%)] animate-pulse-slow pointer-events-none rounded-full blur-3xl"></div>
+<!-- Typography Stack -->
+<div class="text-center max-w-4xl space-y-8 relative z-20">
+<h1 class="font-headline font-bold text-5xl md:text-7xl lg:text-8xl tracking-tight text-on-surface drop-shadow-[0_0_24px_rgba(232,224,240,0.2)]">
+                SCROLL <span class="text-primary drop-shadow-[0_0_16px_rgba(255,45,120,0.8)] block mt-2">MUSEUM</span>
+</h1>
+<p class="font-body text-lg md:text-xl text-on-surface-variant max-w-2xl mx-auto leading-relaxed border-l-2 border-secondary/30 pl-4 py-2">
+                A quiet archive of impossible artifacts, digital ghosts, and things that never existed.
+            </p>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-12 flex flex-col items-center gap-3 animate-float z-20">
+<span class="font-label text-xs tracking-[0.2em] text-secondary/80">SCROLL TO ENTER</span>
+<div class="w-px h-12 bg-gradient-to-b from-secondary to-transparent"></div>
+</div>
+</main>
+<script>
+        // Custom Cursor Trail
+        const cursorCanvas = document.getElementById('cursorCanvas');
+        const ctxCursor = cursorCanvas.getContext('2d');
+        let cursorTrails = [];
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+
+        function resizeCanvas() {
+            cursorCanvas.width = window.innerWidth;
+            cursorCanvas.height = window.innerHeight;
+            const particleCanvas = document.getElementById('particleCanvas');
+            particleCanvas.width = window.innerWidth;
+            particleCanvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursorTrails.push({ x: mouseX, y: mouseY, alpha: 1, size: 4 });
+        });
+
+        function animateCursor() {
+            ctxCursor.clearRect(0, 0, cursorCanvas.width, cursorCanvas.height);
+            
+            // Draw standard cursor dot
+            ctxCursor.beginPath();
+            ctxCursor.arc(mouseX, mouseY, 6, 0, Math.PI * 2);
+            ctxCursor.fillStyle = '#ff2d78';
+            ctxCursor.shadowBlur = 10;
+            ctxCursor.shadowColor = '#ff2d78';
+            ctxCursor.fill();
+
+            // Draw trails
+            for (let i = 0; i < cursorTrails.length; i++) {
+                const p = cursorTrails[i];
+                ctxCursor.beginPath();
+                ctxCursor.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctxCursor.fillStyle = `rgba(0, 255, 204, ${p.alpha})`;
+                ctxCursor.shadowBlur = 8;
+                ctxCursor.shadowColor = '#00ffcc';
+                ctxCursor.fill();
+                
+                p.alpha -= 0.05;
+                p.size *= 0.9;
+            }
+            
+            cursorTrails = cursorTrails.filter(p => p.alpha > 0);
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Floating Dust Particles
+        const particleCanvas = document.getElementById('particleCanvas');
+        const ctxParticles = particleCanvas.getContext('2d');
+        const particles = [];
+
+        for (let i = 0; i < 100; i++) {
+            particles.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                size: Math.random() * 2 + 0.5,
+                speedY: Math.random() * -0.5 - 0.1,
+                alpha: Math.random() * 0.5 + 0.1
+            });
+        }
+
+        function animateParticles() {
+            ctxParticles.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+            ctxParticles.fillStyle = '#e8e0f0';
+            
+            particles.forEach(p => {
+                ctxParticles.globalAlpha = p.alpha;
+                ctxParticles.beginPath();
+                ctxParticles.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctxParticles.fill();
+                
+                p.y += p.speedY;
+                if (p.y < 0) {
+                    p.y = particleCanvas.height;
+                    p.x = Math.random() * window.innerWidth;
+                }
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    </script>
+</body></html>

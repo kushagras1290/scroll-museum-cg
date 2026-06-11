@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>SCROLL MUSEUM | Visitor Guestbook</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#00dbe9",
+                    "on-tertiary-container": "#7213ff",
+                    "surface-bright": "#39383e",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#b9cacb",
+                    "primary": "#dbfcff",
+                    "on-surface": "#e4e1e9",
+                    "on-tertiary-fixed": "#23005b",
+                    "error-container": "#93000a",
+                    "primary-container": "#00f0ff",
+                    "on-tertiary": "#3c0090",
+                    "tertiary-container": "#e1d2ff",
+                    "surface": "#131318",
+                    "on-secondary-fixed": "#3a0033",
+                    "secondary-fixed": "#ffd7f0",
+                    "on-secondary": "#5e0053",
+                    "surface-container-high": "#2a292f",
+                    "surface-container-lowest": "#0e0e13",
+                    "surface-container-highest": "#35343a",
+                    "surface-variant": "#35343a",
+                    "tertiary": "#faf3ff",
+                    "outline-variant": "#3b494b",
+                    "on-primary": "#00363a",
+                    "surface-container": "#1f1f25",
+                    "on-secondary-fixed-variant": "#840076",
+                    "on-primary-fixed-variant": "#004f54",
+                    "on-background": "#e4e1e9",
+                    "on-primary-container": "#006970",
+                    "surface-dim": "#131318",
+                    "surface-container-low": "#1b1b20",
+                    "on-secondary-container": "#520049",
+                    "secondary-container": "#ff24e4",
+                    "tertiary-fixed-dim": "#d1bcff",
+                    "on-primary-fixed": "#002022",
+                    "secondary": "#fface8",
+                    "tertiary-fixed": "#e9ddff",
+                    "background": "#131318",
+                    "outline": "#849495",
+                    "on-tertiary-fixed-variant": "#5700c9",
+                    "inverse-surface": "#e4e1e9",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#fface8",
+                    "primary-fixed-dim": "#00dbe9",
+                    "on-error": "#690005",
+                    "inverse-on-surface": "#303036",
+                    "primary-fixed": "#7df4ff",
+                    "inverse-primary": "#006970"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "margin-mobile": "20px",
+                    "gutter-mobile": "12px",
+                    "stack-sm": "8px",
+                    "touch-target-min": "48px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Sora"],
+                    "headline-lg": ["Sora"],
+                    "body-lg": ["Sora"],
+                    "display-lg": ["Sora"],
+                    "label-sm": ["Sora"],
+                    "body-md": ["Sora"],
+                    "headline-lg-mobile": ["Sora"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "display-lg": ["44px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0F;
+            color: #e4e1e9;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        .neon-border {
+            position: relative;
+            background: rgba(19, 19, 24, 0.4);
+            border: 1px solid rgba(0, 219, 233, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .neon-border:focus-within {
+            border-color: #00dbe9;
+            box-shadow: 0 0 15px rgba(0, 219, 233, 0.3);
+        }
+
+        .glass-panel {
+            background: rgba(27, 27, 32, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glow-text-primary {
+            text-shadow: 0 0 10px rgba(0, 219, 233, 0.5);
+        }
+
+        .glow-btn {
+            background: #00dbe9;
+            color: #00363a;
+            box-shadow: 0 0 20px rgba(0, 219, 233, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .glow-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 0 10px rgba(0, 219, 233, 0.6);
+        }
+
+        .cyber-grid {
+            background-image: linear-gradient(rgba(0, 219, 233, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 219, 233, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .scanline::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 219, 233, 0.1), transparent);
+            animation: scanline 8s linear infinite;
+            pointer-events: none;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md flex flex-col min-h-screen">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-surface/40 backdrop-blur-xl border-b border-primary/20 flex items-center justify-between px-margin-mobile h-touch-target-min">
+<button class="text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile tracking-tighter text-primary drop-shadow-[0_0_8px_rgba(0,219,233,0.8)]">SCROLL MUSEUM</h1>
+<button class="text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow pt-24 pb-32 px-margin-mobile relative overflow-hidden">
+<!-- Background Atmosphere -->
+<div class="fixed inset-0 cyber-grid -z-10 opacity-30"></div>
+
+<!-- Intro Section -->
+<section class="mb-stack-lg">
+<div class="flex items-center gap-stack-sm mb-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-primary-container tracking-widest uppercase">Network Live</span>
+</div>
+<h2 class="font-headline-md text-headline-md-mobile text-primary mb-2">Visitor Guestbook</h2>
+<p class="text-on-surface-variant font-body-md opacity-80">Commemorate your sequence. Leave an archival log for the future inhabitants of the Citadel.</p>
+</section>
+<!-- Guestbook Form -->
+<section class="mb-12">
+<div class="glass-panel rounded-xl p-stack-md relative overflow-hidden scanline">
+<form class="space-y-stack-md" id="guestbook-form">
+<!-- Name Input -->
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-primary/70 ml-1">NAME / NEURAL ID</label>
+<div class="neon-border rounded-lg overflow-hidden">
+<input class="w-full bg-transparent border-none text-on-surface focus:ring-0 px-4 py-3 font-body-md placeholder:text-outline-variant/50" placeholder="e.g. ALPHA-772 / NO-NAME" type="text"/>
+</div>
+</div>
+<!-- Message Input -->
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-primary/70 ml-1">ARCHIVAL MESSAGE</label>
+<div class="neon-border rounded-lg overflow-hidden">
+<textarea class="w-full bg-transparent border-none text-on-surface focus:ring-0 px-4 py-3 font-body-md placeholder:text-outline-variant/50 resize-none" placeholder="Transmit your thoughts to the museum's core..." rows="4"></textarea>
+</div>
+</div>
+<!-- Submit Action -->
+<button class="w-full h-touch-target-min rounded-lg glow-btn font-label-sm text-label-sm uppercase tracking-widest flex items-center justify-center gap-2 mt-4" type="submit">
+<span class="material-symbols-outlined text-[20px]" data-icon="send">send</span>
+                        Transmit Log
+                    </button>
+</form>
+</div>
+</section>
+<!-- Recent Entries List -->
+<section>
+<div class="flex items-center justify-between mb-stack-md">
+<h3 class="font-headline-md text-headline-md-mobile text-primary">Decrypted Entries</h3>
+<span class="material-symbols-outlined text-primary/40" data-icon="history">history</span>
+</div>
+<div class="space-y-stack-md">
+<!-- Log Entry 1 -->
+<div class="glass-panel p-stack-md rounded-xl border-l-2 border-primary">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-label-sm text-primary uppercase">User: KAI_S0RA</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant opacity-60">2.4m ago</span>
+</div>
+<p class="text-on-surface font-body-md mb-3 leading-relaxed">The architecture of the Timeline wing is breathtaking. It feels like walking through the very memory of the world. Witnessing the transition from analog to neuro-link was profound.</p>
+<div class="flex items-center gap-2 text-primary/40">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="text-[10px] uppercase font-bold tracking-tighter">Identity Authenticated</span>
+</div>
+</div>
+<!-- Log Entry 2 -->
+<div class="glass-panel p-stack-md rounded-xl border-l-2 border-secondary">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-label-sm text-secondary uppercase">User: GHOST_SHELL</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant opacity-60">1h ago</span>
+</div>
+<p class="text-on-surface font-body-md mb-3 leading-relaxed">Found fragments of the early Citadel blueprints in the Archive. This museum is a sanctuary for those of us who still value data integrity over aesthetic drift.</p>
+<div class="flex items-center gap-2 text-secondary/40">
+<span class="material-symbols-outlined text-[16px]" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="text-[10px] uppercase font-bold tracking-tighter">Proxy Connection</span>
+</div>
+</div>
+<!-- Log Entry 3 -->
+<div class="glass-panel p-stack-md rounded-xl border-l-2 border-primary/40">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-sm text-label-sm text-primary uppercase opacity-60">User: ANONYMOUS</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant opacity-60">5h ago</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-3 leading-relaxed">Is anyone else seeing the ghost-code in the Decrypt section? It’s almost as if the museum is trying to tell us something about the next cycle...</p>
+<div class="flex items-center gap-2 text-primary/20">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="text-[10px] uppercase font-bold tracking-tighter text-error/60">Unverified Origin</span>
+</div>
+</div>
+<!-- View More -->
+<button class="w-full py-stack-md text-primary/60 font-label-sm text-label-sm uppercase tracking-widest border border-primary/20 rounded-lg hover:bg-primary/5 transition-colors active:scale-95">
+                    Sync Remaining Logs
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full py-stack-lg mb-16 bg-surface-container-lowest border-t border-outline-variant/30 flex flex-col items-center gap-stack-md px-margin-mobile text-center">
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">© 2077 NEON-TOKYO ARCHIVE DIST.</p>
+<div class="flex flex-wrap justify-center gap-stack-md">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="#">Metadata Protocol</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="#">API</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="#">Neural Link</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="#">Support</a>
+</div>
+</footer>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/60 backdrop-blur-2xl border-t border-primary/30 rounded-t-xl shadow-[0_-4px_20px_rgba(0,219,233,0.15)] flex justify-around items-center h-16 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 font-label-sm text-label-sm hover:opacity-100 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+<span>Archive</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 font-label-sm text-label-sm hover:opacity-100 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="timeline">timeline</span>
+<span>Timeline</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 font-label-sm text-label-sm hover:opacity-100 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="fort">fort</span>
+<span>Citadel</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary drop-shadow-[0_0_5px_#00dbe9] font-label-sm text-label-sm active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="enhanced_encryption">enhanced_encryption</span>
+<span>Decrypt</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 font-label-sm text-label-sm hover:opacity-100 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span>Curator</span>
+</a>
+</nav>
+<script>
+        document.getElementById('guestbook-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="sync">sync</span> TRANSMITTING...';
+            btn.classList.add('opacity-80');
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span> UPLOAD COMPLETE';
+                btn.classList.remove('glow-btn');
+                btn.classList.add('bg-primary-container', 'text-on-primary-container');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+                    btn.classList.add('glow-btn');
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-80');
+                    e.target.reset();
+                }, 3000);
+            }, 1500);
+        });
+
+        // Interactive hover sound simulation
+        const links = document.querySelectorAll('nav a, button');
+        links.forEach(link => {
+            link.addEventListener('touchstart', () => {
+                // Subtle tactile feedback would go here
+            });
+        });
+    </script>
+</body></html>

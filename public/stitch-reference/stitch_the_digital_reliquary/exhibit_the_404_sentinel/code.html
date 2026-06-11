@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - The 404 Sentinel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#3d0020",
+                      "on-tertiary-container": "#fff0c0",
+                      "on-secondary-container": "#c0fff4",
+                      "secondary-container": "#004d3d",
+                      "primary-fixed-dim": "#ff80aa",
+                      "primary-container": "#b3004e",
+                      "outline": "#5a5068",
+                      "surface-container-low": "#111118",
+                      "tertiary-fixed": "#fff0c0",
+                      "surface-tint": "#ff2d78",
+                      "surface-container-high": "#1e1e30",
+                      "on-secondary": "#001a1a",
+                      "on-primary-fixed-variant": "#8c0038",
+                      "secondary": "#00ffcc",
+                      "surface-container-lowest": "#0a0a12",
+                      "on-surface-variant": "#a098b0",
+                      "secondary-fixed": "#c0fff4",
+                      "inverse-primary": "#8c0038",
+                      "surface-variant": "#1e1e30",
+                      "surface-container": "#141422",
+                      "on-surface": "#e8e0f0",
+                      "on-tertiary": "#1a1000",
+                      "tertiary": "#ffe04a",
+                      "inverse-on-surface": "#0a0a12",
+                      "tertiary-container": "#665200",
+                      "on-error": "#1a0000",
+                      "background": "#0a0a12",
+                      "surface-bright": "#1a1a2e",
+                      "on-background": "#e8e0f0",
+                      "secondary-fixed-dim": "#00e6b8",
+                      "primary": "#ff2d78",
+                      "on-primary-container": "#ffe0ec",
+                      "on-error-container": "#ffa0a0",
+                      "primary-fixed": "#ffe0ec",
+                      "on-tertiary-fixed-variant": "#665200",
+                      "inverse-surface": "#e8e0f0",
+                      "surface-dim": "#0f0f1a",
+                      "error-container": "#3d0f0f",
+                      "on-secondary-fixed-variant": "#004d4d",
+                      "tertiary-fixed-dim": "#ffe04a",
+                      "surface-container-highest": "#28283e",
+                      "error": "#ff4444",
+                      "on-primary": "#1a0010",
+                      "outline-variant": "#302840",
+                      "on-tertiary-fixed": "#1a1000",
+                      "on-secondary-fixed": "#001a1a",
+                      "surface": "#0f0f1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Sora"
+                      ],
+                      "display": [
+                              "Sora"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+      </script>
+<style>
+        .neon-text-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-text-secondary { text-shadow: 0 0 8px currentColor; }
+        .neon-text-tertiary { text-shadow: 0 0 8px currentColor; }
+        
+        .neon-border-glow {
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+        
+        .neon-button-glow:hover {
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4);
+            text-shadow: 0 0 8px currentColor;
+        }
+
+        .scanline-bg {
+            background: linear-gradient(rgba(10, 10, 18, 0) 50%, rgba(30, 30, 48, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 6px 100%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen scanline-bg relative overflow-x-hidden">
+<!-- Ambient Glow Background -->
+<div class="fixed inset-0 pointer-events-none z-0">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/5 rounded-full blur-[100px]"></div>
+</div>
+<!-- TopAppBar -->
+<nav class="bg-surface/80 backdrop-blur-md fixed top-0 right-0 w-[calc(100%-16rem)] z-50 border-b border-outline-variant/30 flex justify-between items-center h-16 px-8 hidden md:flex">
+<div class="flex-1 flex items-center">
+<div class="hidden text-xl font-headline font-bold tracking-wider text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">Scroll Museum</div>
+<div class="relative w-full max-w-md focus-within:ring-1 focus-within:ring-secondary/50 rounded-DEFAULT transition-all">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-high border-none text-on-surface rounded-DEFAULT py-2 pl-10 pr-4 focus:ring-0 placeholder:text-on-surface-variant font-body" placeholder="Search exhibits..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="bg-surface-container-low border-r border-outline-variant/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.05)] h-screen w-64 fixed left-0 top-0 flex flex-col h-full py-6 z-50 hidden md:flex">
+<div class="px-6 mb-8">
+<div class="text-xl font-headline font-bold tracking-wider text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)] mb-2">Scroll Museum</div>
+<div class="text-sm font-label text-on-surface-variant">Curator Portal</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 border-r-2 border-primary shadow-[0_0_15px_rgba(255,45,120,0.3)] transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">museum</span>
+<span class="font-label font-bold">Exhibits</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">collections_bookmark</span>
+<span class="font-label">Collections</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label">Guestbook</span>
+</a>
+</nav>
+<div class="mt-auto px-4 space-y-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label">Settings</span>
+</a>
+<button class="w-full py-3 bg-surface-container-high text-primary font-headline font-bold rounded-DEFAULT neon-border-glow neon-button-glow transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                New Exhibit
+            </button>
+<div class="flex items-center gap-3 mt-4 pt-4 border-t border-outline-variant/30">
+<img alt="Admin Avatar" class="w-10 h-10 rounded-full border border-primary/30" data-alt="A futuristic avatar portrait in a cyberpunk style, glowing neon accents, dark background, highly detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaH73D-ukUICtDfIV0JCk0L60ug3-tp6_iFfQc-fwYZL0kCalJ3FztgYg7_Z_HhKxcHmfIUY_mvsjSnGsEuTgoOwLtIS5HtmMKYwgkf4TVeAzX_nxiq5qUWme72FOiL5A6V9-M2JTgybwpZEzWwFEg78UZ4rlYPbmrr4zpwMg2bqZA1PdROfEDU-gEy2DGFMEC0SaQjORwh5sz5f0urb_DOBY4H_rcM-c5v-oZlAgscI-pZDh8FK-79qsyRzJS6Z0jF7liecFcU8i2"/>
+<div class="text-sm font-label text-on-surface">Admin</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-16 min-h-screen relative z-10 px-4 md:px-12 py-12">
+<!-- Hero Section -->
+<header class="relative w-full h-[614px] min-h-[400px] mb-16 rounded-xl overflow-hidden neon-border-glow group">
+<div class="absolute inset-0 bg-surface-container-lowest">
+<img alt="The 404 Sentinel Hero" class="w-full h-full object-cover opacity-60 mix-blend-luminosity group-hover:opacity-80 transition-opacity duration-700" data-alt="A massive, imposing digital golem constructed from fragmented code, glowing neon pink and cyan circuitry against an abyssal dark background. The scene is lit with moody cyberpunk rim lighting, dramatic shadows, and atmospheric digital dust particles, embodying the concept of a guardian of forgotten data in a high-tech dystopian museum." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYzZv07OP0i8YVdrqAOSyjYFt2JLe6LDUfljnyfcyD9A313EiR5sADJiC0wMKMX0fwmsEn9iUCL5fvE-xPZl8ReaZEvAyLxjqD-ZYcRySOAa6hfep1qajJEjXi2453YJCh4AmCBVdpvAL97prLFCXYY88iYxtZMY4gJNMp43gSEz5vKHYBnvAJH7z2Cud_ABQByRdzx9w55nSQeyJ-vcTQslYVdCOl_hogi3iFhwBP1pSKsFtYHGmJu5RkBr1rl2RGgWWMKJVET24c"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8 md:p-12 w-full">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high/80 backdrop-blur border border-tertiary/30 rounded-full mb-4">
+<div class="w-2 h-2 rounded-full bg-tertiary neon-text-tertiary animate-pulse"></div>
+<span class="text-tertiary font-label text-xs uppercase tracking-widest neon-text-tertiary">Status: Active Patrol</span>
+</div>
+<h1 class="font-headline text-5xl md:text-7xl font-extrabold text-on-background mb-4 drop-shadow-[0_0_12px_rgba(255,255,255,0.2)]">The <span class="text-primary neon-text-primary">404</span> Sentinel</h1>
+<p class="font-body text-on-surface-variant text-lg md:text-xl max-w-2xl leading-relaxed">
+                    A conceptual guardian roaming the silent corridors of the digital archives, standing watch over broken links and decaying hypermedia.
+                </p>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 max-w-7xl mx-auto">
+<!-- Story Module -->
+<article class="col-span-1 md:col-span-8 bg-surface-container rounded-xl p-8 border border-outline-variant/30 relative overflow-hidden group hover:border-secondary/30 transition-colors duration-500">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-bl-full blur-[40px] pointer-events-none"></div>
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary neon-text-secondary">auto_stories</span>
+<h2 class="font-headline text-2xl font-bold text-on-surface">The Legend of the Broken Link</h2>
+</div>
+<div class="prose prose-invert prose-p:font-body prose-p:text-on-surface-variant prose-p:leading-relaxed max-w-none space-y-4">
+<p>In the vast expanse of the early web, connections were fragile. As servers fell silent and domains expired, paths once traveled by thousands became dead ends. The 404 Sentinel was conceptualized not as an error handler, but as a digital psychopomp—guiding lost queries back to the archive.</p>
+<p>Constructed from the metadata of a billion missing pages, its form shifts depending on the protocol that summons it. When a user strikes a severed node, the Sentinel does not punish; it simply stands as a monument to what was once there, offering a quiet 'Not Found' wrapped in neon mourning.</p>
+</div>
+</article>
+<!-- Technical Specs Module -->
+<aside class="col-span-1 md:col-span-4 bg-surface-container rounded-xl p-6 border border-outline-variant/30 flex flex-col justify-between hover:border-primary/30 transition-colors duration-500">
+<div>
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/30">
+<span class="material-symbols-outlined text-primary neon-text-primary">memory</span>
+<h3 class="font-label text-lg font-bold text-on-surface tracking-wide">Decay Metrics</h3>
+</div>
+<div class="space-y-6">
+<div class="group">
+<div class="flex justify-between text-sm font-label mb-1">
+<span class="text-on-surface-variant">Link Rot Rate</span>
+<span class="text-secondary neon-text-secondary">42%</span>
+</div>
+<div class="h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[42%] shadow-[0_0_8px_rgba(0,255,204,0.6)]"></div>
+</div>
+</div>
+<div class="group">
+<div class="flex justify-between text-sm font-label mb-1">
+<span class="text-on-surface-variant">Archived Nodes</span>
+<span class="text-primary neon-text-primary">8.4B</span>
+</div>
+<div class="h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[75%] shadow-[0_0_8px_rgba(255,45,120,0.6)]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-4 border-t border-outline-variant/30 flex justify-between items-center text-xs font-label text-on-surface-variant">
+<span>Protocol: HTTP/1.1</span>
+<span>Status: Observer</span>
+</div>
+</aside>
+</div>
+</main>
+</body></html>

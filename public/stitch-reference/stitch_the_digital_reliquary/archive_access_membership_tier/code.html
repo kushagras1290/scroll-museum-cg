@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Membership Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#ffe0ec",
+                        "on-tertiary-container": "#fff0c0",
+                        "on-background": "#e8e0f0",
+                        "on-secondary-container": "#c0fff4",
+                        "surface": "#0f0f1a",
+                        "on-error": "#1a0000",
+                        "on-primary-fixed": "#3d0020",
+                        "primary-fixed-dim": "#ff80aa",
+                        "on-primary-fixed-variant": "#8c0038",
+                        "on-error-container": "#ffa0a0",
+                        "on-tertiary-fixed-variant": "#665200",
+                        "secondary-fixed-dim": "#00e6b8",
+                        "error": "#ff4444",
+                        "surface-container-high": "#1e1e30",
+                        "tertiary-fixed": "#fff0c0",
+                        "inverse-surface": "#e8e0f0",
+                        "tertiary-container": "#665200",
+                        "primary-container": "#b3004e",
+                        "on-surface-variant": "#a098b0",
+                        "on-primary-container": "#ffe0ec",
+                        "outline": "#5a5068",
+                        "inverse-on-surface": "#0a0a12",
+                        "error-container": "#3d0f0f",
+                        "surface-tint": "#ff2d78",
+                        "surface-bright": "#1a1a2e",
+                        "outline-variant": "#302840",
+                        "surface-container": "#141422",
+                        "primary": "#ff2d78",
+                        "surface-variant": "#1e1e30",
+                        "tertiary": "#ffe04a",
+                        "secondary-container": "#004d3d",
+                        "on-secondary": "#001a1a",
+                        "surface-container-low": "#111118",
+                        "secondary-fixed": "#c0fff4",
+                        "surface-dim": "#0f0f1a",
+                        "on-tertiary-fixed": "#1a1000",
+                        "on-tertiary": "#1a1000",
+                        "tertiary-fixed-dim": "#ffe04a",
+                        "on-secondary-fixed-variant": "#004d4d",
+                        "surface-container-highest": "#28283e",
+                        "on-primary": "#1a0010",
+                        "on-surface": "#e8e0f0",
+                        "on-secondary-fixed": "#001a1a",
+                        "surface-container-lowest": "#0a0a12",
+                        "background": "#0a0a12",
+                        "secondary": "#00ffcc",
+                        "inverse-primary": "#8c0038"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Sora", "sans-serif"],
+                        "display": ["Sora", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Space Grotesk", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            font-family: theme('fontFamily.body');
+            background-image: 
+                linear-gradient(to bottom, rgba(10, 10, 18, 0.9), theme('colors.background')),
+                radial-gradient(circle at 50% 0%, rgba(255, 45, 120, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 255, 204, 0.1) 0%, transparent 40%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .neon-text-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-text-secondary { text-shadow: 0 0 8px currentColor; }
+        
+        .glow-card {
+            background: theme('colors.surface-container');
+            border: 1px solid rgba(255, 45, 120, 0.3);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .glow-card:hover {
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.2), inset 0 0 12px rgba(255, 45, 120, 0.05);
+            border-color: rgba(255, 45, 120, 0.6);
+            transform: translateY(-4px);
+        }
+
+        .glow-card-secondary {
+            background: theme('colors.surface-container');
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .glow-card-secondary:hover {
+            box-shadow: 0 0 16px rgba(0, 255, 204, 0.2), inset 0 0 12px rgba(0, 255, 204, 0.05);
+            border-color: rgba(0, 255, 204, 0.6);
+            transform: translateY(-4px);
+        }
+
+        .glow-button {
+            background: theme('colors.surface-container-highest');
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glow-button:hover {
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4), inset 0 0 12px rgba(255, 45, 120, 0.2);
+            text-shadow: 0 0 8px theme('colors.primary');
+        }
+
+        /* Scanline effect */
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.1) 51%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary/30 selection:text-primary">
+<div class="scanlines"></div>
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 w-full z-50 bg-gradient-to-b from-background/80 to-transparent">
+<div class="flex justify-between items-center px-8 py-6 w-full">
+<div class="font-headline font-bold text-xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">
+                Scroll Museum
+            </div>
+<nav class="hidden md:flex gap-8">
+<a class="text-on-surface-variant font-label hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Gallery</a>
+<a class="text-on-surface-variant font-label hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Collections</a>
+<a class="text-on-surface-variant font-label hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Guestbook</a>
+<a class="text-primary border-b border-primary/50 drop-shadow-[0_0_8px_rgba(255,45,120,0.5)] font-label hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300 scale-95 transition-transform" href="#">About</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="volume_up">volume_up</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto flex flex-col items-center">
+<!-- Hero Section -->
+<section class="text-center mb-20 max-w-3xl">
+<h1 class="font-headline text-5xl md:text-7xl font-bold mb-6 text-on-surface tracking-tight">
+                Enter the <span class="text-primary neon-text-primary">Archive</span>
+</h1>
+<p class="font-body text-lg text-on-surface-variant mb-10 leading-relaxed">
+                Gain unprecedented access to the digital artifacts of tomorrow. Secure your legacy within the Neon Tokyo databanks.
+            </p>
+<button class="glow-button font-label text-primary px-8 py-4 rounded-full uppercase tracking-widest text-sm inline-flex items-center gap-3">
+<span>Join the Archive</span>
+<span class="material-symbols-outlined text-lg" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</section>
+<!-- Membership Tiers (Bento-ish Grid) -->
+<section class="w-full grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+<!-- Tier 1: Acolyte -->
+<div class="glow-card-secondary p-8 rounded-xl flex flex-col h-full">
+<div class="mb-8">
+<div class="text-secondary neon-text-secondary font-label text-xs uppercase tracking-[0.2em] mb-2">Tier 01</div>
+<h2 class="font-headline text-3xl font-bold text-on-surface mb-2">Acolyte</h2>
+<div class="font-label text-on-surface-variant text-sm">Access to public terminal nodes.</div>
+</div>
+<div class="text-4xl font-headline font-bold text-on-surface mb-8">
+                    Free
+                </div>
+<ul class="font-label text-sm text-on-surface-variant space-y-4 mb-10 flex-grow">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-lg mt-0.5" data-icon="terminal">terminal</span>
+<span>Standard exhibition access</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-lg mt-0.5" data-icon="forum">forum</span>
+<span>Read-only guestbook logs</span>
+</li>
+<li class="flex items-start gap-3 opacity-50">
+<span class="material-symbols-outlined text-lg mt-0.5" data-icon="block">block</span>
+<span>No private viewing rooms</span>
+</li>
+</ul>
+<button class="w-full py-3 rounded-lg border border-secondary/30 text-secondary font-label text-sm uppercase tracking-wider hover:bg-secondary/10 transition-colors">
+                    Initialize
+                </button>
+</div>
+<!-- Tier 2: Archivist (Highlighted) -->
+<div class="glow-card p-8 rounded-xl flex flex-col h-full transform md:-translate-y-4 shadow-[0_0_30px_rgba(255,45,120,0.1)]">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-surface text-tertiary border border-tertiary/50 px-4 py-1 rounded-full font-label text-xs uppercase tracking-widest flex items-center gap-2 z-20">
+<span class="material-symbols-outlined text-[14px]" data-icon="star">star</span>
+                    Recommended
+                </div>
+<div class="mb-8 relative z-10">
+<div class="text-primary neon-text-primary font-label text-xs uppercase tracking-[0.2em] mb-2">Tier 02</div>
+<h2 class="font-headline text-3xl font-bold text-on-surface mb-2">Archivist</h2>
+<div class="font-label text-on-surface-variant text-sm">Deep databank retrieval rights.</div>
+</div>
+<div class="text-4xl font-headline font-bold text-on-surface mb-2 relative z-10">
+                    $24<span class="text-lg text-on-surface-variant font-label font-normal">/mo</span>
+</div>
+<div class="font-label text-xs text-primary/70 mb-6">Billed annually</div>
+<ul class="font-label text-sm text-on-surface-variant space-y-4 mb-10 flex-grow relative z-10">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg mt-0.5" data-icon="database">database</span>
+<span>Full exhibition archive access</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg mt-0.5" data-icon="edit_square">edit_square</span>
+<span>Write access to global guestbook</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg mt-0.5" data-icon="vrpano">vrpano</span>
+<span>Private VR viewing rooms</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg mt-0.5" data-icon="download">download</span>
+<span>High-res asset downloads</span>
+</li>
+</ul>
+<button class="w-full py-3 rounded-lg bg-primary text-on-primary font-label font-bold text-sm uppercase tracking-wider hover:bg-primary/90 hover:shadow-[0_0_15px_rgba(255,45,120,0.5)] transition-all relative z-10">
+                    Upgrade Access
+                </button>
+</div>
+<!-- Tier 3: Curator -->
+<div class="glow-card-secondary p-8 rounded-xl flex flex-col h-full border-outline/30">
+<div class="mb-8">
+<div class="text-on-surface-variant font-label text-xs uppercase tracking-[0.2em] mb-2">Tier 03</div>
+<h2 class="font-headline text-3xl font-bold text-on-surface mb-2">Curator</h2>
+<div class="font-label text-on-surface-variant text-sm">System-level curation privileges.</div>
+</div>
+<div class="text-4xl font-headline font-bold text-on-surface mb-8">
+                    $99<span class="text-lg text-on-surface-variant font-label font-normal">/mo</span>
+</div>
+<ul class="font-label text-sm text-on-surface-variant space-y-4 mb-10 flex-grow">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-lg mt-0.5" data-icon="all_inclusive">all_inclusive</span>
+<span>All Archivist privileges</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-lg mt-0.5" data-icon="add_photo_alternate">add_photo_alternate</span>
+<span>Submit personal artifacts</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-lg mt-0.5" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span>Voting rights on upcoming exhibits</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg mt-0.5" data-icon="workspace_premium">workspace_premium</span>
+<span class="text-tertiary">Exclusive physical merch drop</span>
+</li>
+</ul>
+<button class="w-full py-3 rounded-lg border border-outline/50 text-on-surface-variant font-label text-sm uppercase tracking-wider hover:border-on-surface-variant hover:text-on-surface transition-colors">
+                    Request Invite
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container-lowest w-full py-12 border-t border-outline-variant/20 mt-auto relative z-50">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 max-w-7xl mx-auto">
+<div class="font-headline font-bold text-on-surface mb-4 md:mb-0">
+                Scroll Museum
+            </div>
+<div class="flex gap-6 mb-4 md:mb-0">
+<a class="font-label text-xs text-on-surface-variant hover:text-tertiary transition-colors duration-200 uppercase tracking-wider" href="#">Curator Mode</a>
+<a class="font-label text-xs text-on-surface-variant hover:text-tertiary transition-colors duration-200 uppercase tracking-wider" href="#">Privacy</a>
+<a class="font-label text-xs text-on-surface-variant hover:text-tertiary transition-colors duration-200 uppercase tracking-wider" href="#">Terms</a>
+</div>
+<div class="font-body text-sm text-secondary">
+                © 2024 Scroll Museum. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

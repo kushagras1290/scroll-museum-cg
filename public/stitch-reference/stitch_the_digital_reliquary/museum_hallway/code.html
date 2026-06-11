@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Hallway</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700;800&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#665200",
+                    "on-tertiary-fixed": "#1a1000",
+                    "on-background": "#e8e0f0",
+                    "primary-fixed": "#ffe0ec",
+                    "tertiary": "#ffe04a",
+                    "on-surface-variant": "#a098b0",
+                    "inverse-on-surface": "#0a0a12",
+                    "surface-variant": "#1e1e30",
+                    "outline-variant": "#302840",
+                    "surface": "#0f0f1a",
+                    "inverse-primary": "#8c0038",
+                    "secondary-fixed-dim": "#00e6b8",
+                    "tertiary-fixed-dim": "#ffe04a",
+                    "on-secondary-fixed-variant": "#004d4d",
+                    "error-container": "#3d0f0f",
+                    "inverse-surface": "#e8e0f0",
+                    "surface-dim": "#0f0f1a",
+                    "secondary-container": "#004d3d",
+                    "on-primary-fixed": "#3d0020",
+                    "tertiary-fixed": "#fff0c0",
+                    "on-surface": "#e8e0f0",
+                    "on-error-container": "#ffa0a0",
+                    "surface-container": "#141422",
+                    "primary-fixed-dim": "#ff80aa",
+                    "background": "#0a0a12",
+                    "on-primary-fixed-variant": "#8c0038",
+                    "on-error": "#1a0000",
+                    "secondary": "#00ffcc",
+                    "on-tertiary-fixed-variant": "#665200",
+                    "on-tertiary": "#1a1000",
+                    "surface-container-lowest": "#0a0a12",
+                    "surface-container-highest": "#28283e",
+                    "surface-bright": "#1a1a2e",
+                    "surface-tint": "#ff2d78",
+                    "error": "#ff4444",
+                    "surface-container-high": "#1e1e30",
+                    "primary": "#ff2d78",
+                    "on-secondary-fixed": "#001a1a",
+                    "primary-container": "#b3004e",
+                    "surface-container-low": "#111118",
+                    "secondary-fixed": "#c0fff4",
+                    "on-tertiary-container": "#fff0c0",
+                    "on-primary-container": "#ffe0ec",
+                    "outline": "#5a5068",
+                    "on-secondary-container": "#c0fff4",
+                    "on-primary": "#1a0010",
+                    "on-secondary": "#001a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {},
+            "fontFamily": {
+                    "headline": [
+                            "Sora"
+                    ],
+                    "display": [
+                            "Sora"
+                    ],
+                    "body": [
+                            "Inter"
+                    ],
+                    "label": [
+                            "Space Grotesk"
+                    ]
+            },
+            "fontSize": {}
+    },
+        },
+      }
+    </script>
+<style>
+        /* Custom Neon & Parallax Styles */
+        body {
+            background-color: #0a0a12; /* Fallback */
+            color: #e8e0f0;
+            overflow: hidden; /* Prevent vertical scroll on body, handle inside container */
+        }
+
+        .neon-text-primary {
+            text-shadow: 0 0 8px #ff2d78;
+        }
+        .neon-text-secondary {
+            text-shadow: 0 0 8px #00ffcc;
+        }
+        
+        .glow-box {
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4);
+            border: 1px solid rgba(255, 45, 120, 0.5);
+        }
+        .glow-box-inset {
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+
+        /* Horizontal Scroll specific */
+        .horizontal-scroll-container {
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; /* Firefox */
+        }
+        .horizontal-scroll-container::-webkit-scrollbar {
+            display: none; /* Safari and Chrome */
+        }
+
+        /* Glitch Effect */
+        .glitch-wrapper {
+            position: relative;
+        }
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 #ff2d78;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim 3s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -2px 0 #00ffcc;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 44px, 0); }
+            5% { clip: rect(70px, 9999px, 12px, 0); }
+            10% { clip: rect(33px, 9999px, 88px, 0); }
+            15% { clip: rect(90px, 9999px, 12px, 0); }
+            20% { clip: rect(2px, 9999px, 50px, 0); }
+            25% { clip: rect(44px, 9999px, 90px, 0); }
+            30% { clip: rect(80px, 9999px, 14px, 0); }
+            35% { clip: rect(12px, 9999px, 55px, 0); }
+            40% { clip: rect(66px, 9999px, 99px, 0); }
+            45% { clip: rect(33px, 9999px, 22px, 0); }
+            50% { clip: rect(10px, 9999px, 77px, 0); }
+            55% { clip: rect(99px, 9999px, 11px, 0); }
+            60% { clip: rect(22px, 9999px, 88px, 0); }
+            65% { clip: rect(55px, 9999px, 44px, 0); }
+            70% { clip: rect(88px, 9999px, 22px, 0); }
+            75% { clip: rect(11px, 9999px, 99px, 0); }
+            80% { clip: rect(77px, 9999px, 55px, 0); }
+            85% { clip: rect(44px, 9999px, 33px, 0); }
+            90% { clip: rect(99px, 9999px, 11px, 0); }
+            95% { clip: rect(22px, 9999px, 66px, 0); }
+            100% { clip: rect(55px, 9999px, 88px, 0); }
+        }
+
+        /* Parallax Background Layers */
+        .bg-lines {
+            background-image: linear-gradient(0deg, transparent 24%, rgba(255, 45, 120, 0.05) 25%, rgba(255, 45, 120, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 255, 204, 0.05) 75%, rgba(0, 255, 204, 0.05) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(255, 45, 120, 0.05) 25%, rgba(255, 45, 120, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 255, 204, 0.05) 75%, rgba(0, 255, 204, 0.05) 76%, transparent 77%, transparent);
+            background-size: 100px 100px;
+        }
+
+        .artifact-card {
+            transition: all 0.5s ease-out;
+        }
+        .is-centered .artifact-card {
+            transform: scale(1.05);
+            filter: blur(0px) brightness(1.2);
+            z-index: 20;
+        }
+        .is-side .artifact-card {
+            transform: scale(0.85);
+            filter: blur(8px) brightness(0.6);
+            opacity: 0.7;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased relative w-screen h-screen overflow-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-gradient-to-b from-background/80 to-transparent flex justify-between items-center px-8 py-6">
+<div class="font-headline font-bold text-xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">
+            Scroll Museum
+        </div>
+<ul class="hidden md:flex items-center gap-8 font-label text-sm">
+<li class="cursor-pointer text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300">
+                Gallery
+            </li>
+<!-- Active State: Collections -->
+<li class="cursor-pointer text-primary border-b border-primary/50 drop-shadow-[0_0_8px_rgba(255,45,120,0.5)] scale-95 transition-transform pb-1">
+                Collections
+            </li>
+<li class="cursor-pointer text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300">
+                Guestbook
+            </li>
+<li class="cursor-pointer text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300">
+                About
+            </li>
+</ul>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary transition-colors duration-300 flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-variant/50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">volume_up</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar (Floor Map) -->
+<aside class="fixed left-6 top-1/2 -translate-y-1/2 rounded-full py-6 bg-surface/40 backdrop-blur-md border border-primary/20 shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] shadow-[0_0_20px_rgba(10,10,18,0.5)] z-40 hidden md:flex flex-col items-center">
+<div class="mb-6 px-4 text-center hidden group-hover:block transition-all">
+<h3 class="font-headline text-primary text-sm font-bold">Floor Map</h3>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Museum Journey</p>
+</div>
+<div class="flex flex-col gap-4 px-2 font-label text-xs uppercase tracking-widest">
+<!-- Active: Floor 1 -->
+<button class="flex items-center justify-center bg-primary text-on-primary rounded-full w-10 h-10 drop-shadow-[0_0_12px_rgba(255,45,120,0.6)] scale-110 transition-transform relative group">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">museum</span>
+<span class="absolute left-14 opacity-0 group-hover:opacity-100 whitespace-nowrap bg-surface-container px-3 py-1 rounded border border-outline-variant/30 transition-opacity">Floor 1</span>
+</button>
+<button class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all relative group">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 0;">layers</span>
+<span class="absolute left-14 opacity-0 group-hover:opacity-100 whitespace-nowrap bg-surface-container px-3 py-1 rounded border border-outline-variant/30 transition-opacity">Floor 2</span>
+</button>
+<button class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all relative group">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 0;">auto_awesome</span>
+<span class="absolute left-14 opacity-0 group-hover:opacity-100 whitespace-nowrap bg-surface-container px-3 py-1 rounded border border-outline-variant/30 transition-opacity">Floor 3</span>
+</button>
+<button class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all relative group">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 0;">explore</span>
+<span class="absolute left-14 opacity-0 group-hover:opacity-100 whitespace-nowrap bg-surface-container px-3 py-1 rounded border border-outline-variant/30 transition-opacity">Zenith</span>
+</button>
+</div>
+</aside>
+<!-- Main Parallax Background Layers -->
+<div class="fixed top-0 left-0 w-[400vw] h-full bg-lines opacity-20 z-0 pointer-events-none transition-transform duration-100 ease-linear" id="parallax-bg-1"></div>
+<div class="fixed top-0 left-0 w-[300vw] h-full z-0 pointer-events-none transition-transform duration-100 ease-linear flex items-center gap-[20vw] px-[10vw]" id="parallax-bg-2">
+<!-- Faint background geometric shapes for depth -->
+<div class="w-64 h-64 border border-outline-variant/10 rounded-full opacity-10"></div>
+<div class="w-96 h-32 border border-primary/5 rotate-45 opacity-20"></div>
+<div class="w-48 h-48 border border-secondary/5 rounded-full opacity-10"></div>
+<div class="w-[30vw] h-[614px] border border-outline-variant/5 skew-x-12 opacity-30"></div>
+</div>
+<!-- Main Horizontal Scroll Content -->
+<main class="horizontal-scroll-container w-screen h-screen overflow-x-auto overflow-y-hidden flex relative z-10" id="h-scroll">
+<!-- Padding block at start -->
+<div class="w-[20vw] h-full shrink-0"></div>
+<!-- Artifact 1 (Passing, Blurred) -->
+<section class="scroll-item w-[60vw] md:w-[40vw] h-full shrink-0 flex items-center justify-center snap-center is-side px-8">
+<div class="artifact-card bg-surface-container border border-outline-variant/30 rounded-xl p-4 flex flex-col items-center w-full max-w-sm">
+<div class="w-full aspect-[3/4] bg-surface-bright rounded-lg overflow-hidden relative mb-4">
+<img alt="Abstract artifact" class="object-cover w-full h-full opacity-60" data-alt="A blurry, out-of-focus digital artifact resembling a fragmented geometric sculpture within a dark cyberpunk gallery. The piece is subtly lit with faint cyan and magenta neon accents against a deep, near-black background. The overall aesthetic is hazy and fast-moving, emphasizing a sense of high-speed transition through a high-tech retro-futuristic corridor. Soft glows emanate from the abstract shapes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIZjDP5Z1fo5XukDpbkNWDYWYJn9-J6G47CG2knQMmLASu3rrnwzeZHrnGEUDdscEyrO9MmICvbmGyLRJJFLg2C1Z1roBiErp5gdDEiE83cY3jIxZEpTl82fCF7Y6l_EFseNBb7ZUmqRhsgzdov7yVEXNrqQ9fVC0xwo6xyQpTSxCeyvspMaQQA96guAZY98-ygjg-3w3tk_Q7qn-G3iVzsxiTeafx8PUZ7oDkUGmF_7m73Igw7rx2Cw5KjQaq0PhHdtKPX8_lcpHo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-80"></div>
+</div>
+<h3 class="font-label text-sm text-on-surface-variant uppercase tracking-widest text-center">Data Fragment #104</h3>
+</div>
+</section>
+<!-- Artifact 2 (Passing, Blurred) -->
+<section class="scroll-item w-[60vw] md:w-[40vw] h-full shrink-0 flex items-center justify-center snap-center is-side px-8">
+<div class="artifact-card bg-surface-container border border-outline-variant/30 rounded-xl p-4 flex flex-col items-center w-full max-w-sm">
+<div class="w-full aspect-square bg-surface-bright rounded-lg overflow-hidden relative mb-4">
+<img alt="Tech artifact" class="object-cover w-full h-full opacity-60 mix-blend-luminosity" data-alt="An indistinct, softly glowing orb of technological origin suspended in a dark void. The artifact is shrouded in a heavy digital blur, suggesting rapid motion. Subtle hints of hot pink neon trace its edges against a textured, almost grid-like background. The scene feels moody, transient, and immersed in a futuristic Neon Tokyo atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsZPfD2PDy-sNaIYb_5xFU4tdm4O56hhGy5EfehPXlzPq1vbOCexJxb3o9BXL-cwDkCz7fOaY7kjHhFMigYUkmdgGD7Ku89RDgXou30SgpxZwS4tfGkM49udZqrT9lPF2_73zx4YRMHu9wD0TYnT2lCiWEmgb9m1nLxrtTOEwDGTkeKcgTy5o-WkytWuSqr8UA30O3KLm9-5qmXl4ZfQKJHhKvKzfmqSEntV_FsdGJUN3VayOf2pC0h_5WO2baeDsmhrhAVUXIwdzQ"/>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-surface-container opacity-90"></div>
+</div>
+<h3 class="font-label text-sm text-on-surface-variant uppercase tracking-widest text-center">Corrupted Module</h3>
+</div>
+</section>
+<!-- Central Focus: The Cursor That Escaped -->
+<section class="scroll-item w-[80vw] md:w-[60vw] h-full shrink-0 flex items-center justify-center snap-center relative is-centered px-4">
+<!-- Lighting effects for focal point -->
+<div class="absolute w-full h-full top-0 left-0 pointer-events-none flex items-center justify-center z-0">
+<div class="w-[614px] h-[614px] bg-primary/10 rounded-full blur-[100px]"></div>
+<div class="absolute w-[409px] h-[409px] bg-secondary/10 rounded-full blur-[80px] translate-x-20"></div>
+</div>
+<div class="artifact-card relative z-10 w-full max-w-3xl flex flex-col md:flex-row items-center gap-12 group">
+<!-- Frame / Image -->
+<div class="w-full md:w-1/2 aspect-square relative glow-box bg-surface-container-highest rounded border border-primary/40 overflow-hidden shrink-0">
+<div class="absolute inset-0 glow-box-inset z-20 pointer-events-none"></div>
+<img alt="The Cursor That Escaped" class="object-cover w-full h-full opacity-80 mix-blend-screen transition-transform duration-700 group-hover:scale-105" data-alt="A highly detailed, luminous digital cursor suspended like a physical artifact inside a glowing glass display case. The scene is set in an ultra-modern, dark museum corridor steeped in a cyberpunk, Neon Tokyo aesthetic. High-contrast lighting highlights the sharp geometry of the cursor, which radiates an intense hot pink and cyan neon aura. The surrounding environment is submerged in deep shadow, making the cursor visually pop as a high-energy focal point." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCus8EbaUhIT6pNlqxse_FDysi9Kx_nO6GZYhOx2bbBHqzXhNi7G6bUBwMa60E8Z-_cJMig8DhDpkDlD16oFV5mUQOPuCGQXuGtQFy2N5Bp2E9L42ziWmv-ep-2p1Hd9Xb2CWW1UuiKs_Pr2Z9Wecv3sQudKHLJ2DpXwMyRAHLr-kElv_vDL-HLWms8NCjf-GWM9J9808ceH3q8xzJSP31m2RJUuPfSvBmCAZfAxtPfsSrFjZ2sjazEdI4PPwQsnIisGvQAoXMIRVnt"/>
+<!-- Scanline overlay -->
+<div class="absolute inset-0 bg-[linear-gradient(rgba(10,10,18,0)_50%,rgba(10,10,18,0.25)_50%)] bg-[length:100%_4px] z-10 pointer-events-none opacity-50"></div>
+</div>
+<!-- Content & Glitch Text -->
+<div class="w-full md:w-1/2 flex flex-col items-start space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary font-label text-xs uppercase tracking-widest mb-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                        Prime Exhibit
+                    </div>
+<div class="glitch-wrapper">
+<h2 class="font-headline font-extrabold text-4xl md:text-5xl lg:text-6xl text-on-surface tracking-tight glitch-text" data-text="The Cursor">
+                            The Cursor
+                        </h2>
+<h2 class="font-headline font-extrabold text-4xl md:text-5xl lg:text-6xl text-on-surface tracking-tight mt-2 glitch-text" data-text="That Escaped">
+                            That Escaped
+                        </h2>
+</div>
+<p class="font-body text-on-surface-variant text-sm md:text-base leading-relaxed border-l-2 border-secondary/50 pl-4 mt-6">
+                        Discovered in the outer sectors of the legacy grid. This artifact is believed to be the first navigational tool to achieve localized autonomy. Its trails emit residual energy signatures.
+                    </p>
+<button class="mt-8 px-6 py-3 bg-surface-container text-secondary font-label text-sm uppercase tracking-widest border border-secondary/30 hover:border-secondary hover:bg-secondary/10 hover:shadow-[0_0_16px_rgba(0,255,204,0.3)] transition-all duration-300 rounded flex items-center gap-3">
+<span class="material-symbols-outlined text-lg">policy</span>
+                        Inspect Metadata
+                    </button>
+</div>
+</div>
+</section>
+<!-- Artifact 3 (Passing, Blurred) -->
+<section class="scroll-item w-[60vw] md:w-[40vw] h-full shrink-0 flex items-center justify-center snap-center is-side px-8">
+<div class="artifact-card bg-surface-container border border-outline-variant/30 rounded-xl p-4 flex flex-col items-center w-full max-w-sm mt-32">
+<div class="w-full aspect-video bg-surface-bright rounded-lg overflow-hidden relative mb-4">
+<img alt="Circuitry artifact" class="object-cover w-full h-full opacity-50" data-alt="A blurred, fast-moving glimpse of vintage microchip architecture mounted on a stark black panel. The scene is illuminated by fleeting flashes of warm yellow neon, giving it a transient, high-tech vibe. Deep shadows dominate the composition, heavily leaning into the dark, retro-futuristic museum setting. The focus is soft, emphasizing speed and peripheral vision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj0PjWobKbBuPoeJL1h9PWx_vS1nes2naqKWolJzLEh8AYHIyeo0SUxDer24z3Yt7FWRnNkykDm3wRlTCXX3Zm7LpmDINm8XuTSKiPO4uKpHmZqJ-w3ZA3P7nXi7ayJ-G1-4qo6cTjo3pXCyLsKwFkM8RCG9g-ZcOEl7GMA2kozHkthbXRHL6rPlGcx200-eyorkXFC1eYvuy9nmRZi_MWXaskhpkfsuI7YW_pwR-a_Q2ecKgqR2ysWNJQVt_yQzB8ZSiqGYthiYJx"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-80"></div>
+</div>
+<h3 class="font-label text-sm text-on-surface-variant uppercase tracking-widest text-center">Silicone Fossil</h3>
+</div>
+</section>
+<!-- Footer Section embedded at the end of the scroll -->
+<section class="w-screen h-full shrink-0 snap-start flex flex-col justify-end border-l border-outline-variant/20 relative">
+<div class="absolute inset-0 bg-gradient-to-r from-background to-surface-container-lowest z-0 pointer-events-none"></div>
+<div class="relative z-10 w-full bg-surface-container-lowest border-t border-outline-variant/20 py-12 flex flex-col md:flex-row justify-between items-center px-12 pb-24">
+<div class="font-headline font-bold text-on-surface mb-6 md:mb-0">
+                    Scroll Museum
+                </div>
+<div class="font-body text-sm text-on-surface-variant mb-6 md:mb-0">
+                    © 2024 Scroll Museum. All rights reserved.
+                </div>
+<ul class="flex gap-6 font-label text-xs">
+<li class="text-on-surface-variant hover:text-tertiary transition-colors duration-200 cursor-pointer">
+                        Curator Mode
+                    </li>
+<li class="text-on-surface-variant hover:text-tertiary transition-colors duration-200 cursor-pointer">
+                        Privacy
+                    </li>
+<li class="text-on-surface-variant hover:text-tertiary transition-colors duration-200 cursor-pointer">
+                        Terms
+                    </li>
+</ul>
+</div>
+</section>
+<!-- Padding block at end -->
+<div class="w-[10vw] h-full shrink-0"></div>
+</main>
+<script>
+        // Smooth horizontal scrolling with mouse wheel mapping
+        const scrollContainer = document.getElementById('h-scroll');
+        const scrollItems = document.querySelectorAll('.scroll-item');
+        
+        // Map vertical wheel to horizontal scroll
+        scrollContainer.addEventListener('wheel', (evt) => {
+            if (evt.deltaY !== 0) {
+                evt.preventDefault();
+                scrollContainer.scrollLeft += evt.deltaY;
+            }
+        });
+
+        // Parallax and simple intersection observer for dynamic focus (centered vs side)
+        const bg1 = document.getElementById('parallax-bg-1');
+        const bg2 = document.getElementById('parallax-bg-2');
+
+        scrollContainer.addEventListener('scroll', () => {
+            const scrollPos = scrollContainer.scrollLeft;
+            
+            // Move backgrounds slower than content
+            bg1.style.transform = `translateX(-${scrollPos * 0.2}px)`;
+            bg2.style.transform = `translateX(-${scrollPos * 0.4}px)`;
+
+            // Calculate center point of viewport
+            const containerCenter = scrollPos + (window.innerWidth / 2);
+
+            scrollItems.forEach(item => {
+                const itemCenter = item.offsetLeft + (item.offsetWidth / 2);
+                const distance = Math.abs(containerCenter - itemCenter);
+                
+                // If item is close to center, mark it centered, otherwise side
+                if (distance < window.innerWidth * 0.3) {
+                    item.classList.add('is-centered');
+                    item.classList.remove('is-side');
+                } else {
+                    item.classList.add('is-side');
+                    item.classList.remove('is-centered');
+                }
+            });
+        });
+
+        // Trigger initial calculation
+        scrollContainer.dispatchEvent(new Event('scroll'));
+    </script>
+</body></html>

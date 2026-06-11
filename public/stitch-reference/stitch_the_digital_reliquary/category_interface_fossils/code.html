@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Interface Fossils</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700;800&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#1a1a2e",
+                        "on-secondary-container": "#c0fff4",
+                        "tertiary-fixed": "#fff0c0",
+                        "error": "#ff4444",
+                        "on-primary": "#1a0010",
+                        "on-secondary-fixed-variant": "#004d4d",
+                        "surface-container-highest": "#28283e",
+                        "on-tertiary": "#1a1000",
+                        "secondary-fixed-dim": "#00e6b8",
+                        "secondary-fixed": "#c0fff4",
+                        "on-surface-variant": "#a098b0",
+                        "on-secondary-fixed": "#001a1a",
+                        "primary-container": "#b3004e",
+                        "primary": "#ff2d78",
+                        "inverse-primary": "#8c0038",
+                        "error-container": "#3d0f0f",
+                        "surface-container": "#141422",
+                        "surface": "#0f0f1a",
+                        "on-primary-fixed": "#3d0020",
+                        "tertiary-fixed-dim": "#ffe04a",
+                        "outline-variant": "#302840",
+                        "on-tertiary-fixed": "#1a1000",
+                        "primary-fixed-dim": "#ff80aa",
+                        "on-tertiary-container": "#fff0c0",
+                        "surface-variant": "#1e1e30",
+                        "background": "#0a0a12",
+                        "surface-dim": "#0f0f1a",
+                        "surface-container-high": "#1e1e30",
+                        "secondary-container": "#004d3d",
+                        "on-secondary": "#001a1a",
+                        "on-background": "#e8e0f0",
+                        "surface-tint": "#ff2d78",
+                        "inverse-surface": "#e8e0f0",
+                        "on-surface": "#e8e0f0",
+                        "on-error-container": "#ffa0a0",
+                        "surface-container-low": "#111118",
+                        "on-primary-fixed-variant": "#8c0038",
+                        "outline": "#5a5068",
+                        "on-tertiary-fixed-variant": "#665200",
+                        "inverse-on-surface": "#0a0a12",
+                        "on-primary-container": "#ffe0ec",
+                        "on-error": "#1a0000",
+                        "tertiary-container": "#665200",
+                        "tertiary": "#ffe04a",
+                        "primary-fixed": "#ffe0ec",
+                        "surface-container-lowest": "#0a0a12",
+                        "secondary": "#00ffcc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Sora"],
+                        "display": ["Sora"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .neon-text-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-border-glow { 
+            border: 1px solid rgba(255, 45, 120, 0.5); 
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1); 
+        }
+        .neon-border-glow-hover:hover { 
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4), inset 0 0 12px rgba(255, 45, 120, 0.1); 
+        }
+        .scanline {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col relative overflow-x-hidden selection:bg-primary selection:text-on-primary">
+<!-- Ambient Grid Background -->
+<div class="fixed inset-0 z-[-1] opacity-20" style="background-image: linear-gradient(rgba(0, 255, 204, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 204, 0.1) 1px, transparent 1px); background-size: 40px 40px;"></div>
+<div class="fixed inset-0 z-[-1] scanline mix-blend-overlay"></div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-transparent bg-gradient-to-b from-background/80 to-transparent flex justify-between items-center px-8 py-6 w-full">
+<div class="font-headline font-bold text-xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">
+            Scroll Museum
+        </div>
+<div class="hidden md:flex items-center gap-8 font-label">
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Gallery</a>
+<a class="text-primary border-b border-primary/50 drop-shadow-[0_0_8px_rgba(255,45,120,0.5)] scale-95 transition-transform hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Collections</a>
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Guestbook</a>
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">About</a>
+</div>
+<button aria-label="volume_up" class="text-primary hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow pt-32 pb-24 px-6 md:px-12 lg:px-24 max-w-screen-2xl mx-auto w-full">
+<!-- Header Section -->
+<header class="mb-16 md:mb-24 relative">
+<div class="absolute -top-10 -left-10 w-32 h-32 bg-primary/20 rounded-full blur-3xl mix-blend-screen pointer-events-none"></div>
+<div class="absolute top-10 right-20 w-48 h-48 bg-secondary/10 rounded-full blur-3xl mix-blend-screen pointer-events-none"></div>
+<h1 class="font-headline font-extrabold text-5xl md:text-7xl lg:text-8xl tracking-tight text-on-surface mb-6 relative z-10">
+                Interface <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary drop-shadow-[0_0_12px_rgba(255,45,120,0.6)]">Fossils</span>
+</h1>
+<p class="font-body text-on-surface-variant text-lg md:text-xl max-w-2xl leading-relaxed relative z-10">
+                A digital excavation of abandoned interactions. These remnants tell the story of a web that once was—skeuomorphic echoes and forgotten paradigms preserved in the amber of our servers.
+            </p>
+</header>
+<!-- Bento Grid Gallery -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 auto-rows-[400px]">
+<!-- Card 1 -->
+<article class="group relative flex flex-col bg-surface-container rounded-xl overflow-hidden neon-border-glow neon-border-glow-hover transition-all duration-300 h-full">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500 mix-blend-luminosity group-hover:mix-blend-normal" data-alt="A macro shot of a glowing, retro CRT monitor screen displaying a glitched, abstract geometric loading bar. The scene is bathed in moody, dark cyberpunk lighting with intense neon pink and cyan hues reflecting off the curved glass. The aesthetic is heavily retro-futuristic, emphasizing digital decay and technological nostalgia in a dark room." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGv8mxWHTqQfOa8mAU8D7L2ShlTJkRx2pXmhWrTewmTMVge4dxDjLeSRBIMAUMRKL7ZOVEhXe4p1T8wfdmkVnEpmoy1y_f-zZMzyqh3tRTQruCilLgF40RQF26-jHEa9trQYxLwCbvg7IVathv4ZSIVfvgAEodE3h-cGXUtLxjKBVppoFo9aWS3dbeN8yb4PaGhw2y2jqId50Q1njOUtpkBBQmyzFws6lTK8ksSZFCElOBqln5pu_4H5oFHIIWjJl28kysx3OqSsu0"/>
+<div class="relative z-20 flex flex-col h-full p-6 justify-end">
+<div class="flex items-center gap-2 mb-3">
+<span class="font-label text-xs tracking-widest text-secondary px-2 py-1 bg-secondary/10 rounded border border-secondary/30">STATUS: DEPRECATED</span>
+<span class="font-label text-xs tracking-widest text-on-surface-variant">2009</span>
+</div>
+<h2 class="font-headline font-bold text-2xl text-on-surface mb-2 group-hover:text-primary group-hover:drop-shadow-[0_0_8px_rgba(255,45,120,0.8)] transition-all">The Forgotten Loading Screen</h2>
+<p class="font-body text-sm text-on-surface-variant line-clamp-2">An intricate, skeuomorphic hourglass animation that once demanded user patience, now a relic of slower bandwidths.</p>
+</div>
+</article>
+<!-- Card 2 (Spans 2 columns on lg) -->
+<article class="group relative flex flex-col bg-surface-container rounded-xl overflow-hidden neon-border-glow neon-border-glow-hover transition-all duration-300 lg:col-span-2 h-full">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/50 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-opacity duration-500 mix-blend-luminosity group-hover:mix-blend-normal" data-alt="An abstract visualization of a scattered, fragmented computer cursor trail rendered in glowing neon cyan and pink. The background is a deep, textured void of dark blues and blacks, resembling a retro digital space. The glowing lines weave dynamically through the darkness, capturing a sense of kinetic energy and abandoned cybernetic interaction in a moody, futuristic setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvsA5pGOVmFj30dDCSSJo--og26RSv-YNSaY-4zYUKSsgPV9uzVU-V531Nw75rNs6YFUwaKMnI2Zdqzh06FFRkgOCpKVz_O4XZbqSzRGmz060a4oK_PRROKRMCuSyvcAKb7PQKA3cC22GJOuvddMQ2LWJ_WQHnfJZ2OTCQN57zxV6DlgVFaYsFS1SBLZouSTV8yjJDRQ1vvK4a2xa3-8KfcoeGiE5URKVi77eaYDw1-ywPgEgKpP0XEcq26nkM0cUw0KlqTI0hs4rb"/>
+<div class="relative z-20 flex flex-col h-full p-8 justify-end w-full lg:w-2/3">
+<div class="flex items-center gap-2 mb-4">
+<span class="font-label text-xs tracking-widest text-tertiary px-2 py-1 bg-tertiary/10 rounded border border-tertiary/30">STATUS: ARCHIVED</span>
+<span class="font-label text-xs tracking-widest text-on-surface-variant">1998</span>
+</div>
+<h2 class="font-headline font-bold text-3xl md:text-4xl text-on-surface mb-4 group-hover:text-secondary group-hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.8)] transition-all">The Cursor That Escaped</h2>
+<p class="font-body text-base text-on-surface-variant max-w-lg">A study in early web experimentation, this custom cursor script broke free from standard bounds, leaving phosphorescent trails across early geocities landscapes.</p>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="group relative flex flex-col bg-surface-container rounded-xl overflow-hidden neon-border-glow neon-border-glow-hover transition-all duration-300 h-full">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500 mix-blend-luminosity group-hover:mix-blend-normal" data-alt="A close-up view of an intricate, glowing green and cyan microchip board, evoking a retro-hacker aesthetic. The circuit paths are illuminated against a deep, dark metallic background. The lighting is harsh and directional, creating deep shadows that emphasize the complexity of the hardware. The overall mood is tense, technological, and distinctly cyberpunk." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDY7B_KFJBigxkb8A0hcCki5c3GmhsroMvE9jDD-9-0Q5-FHToJFwTz25t84wyQOGVtgBeqhR7wqIfdZL_UN_lnVCm5U_FNb89u6Bop3-_d7aiBJ5s9Z585gSBtc0rhzS68ZL5rCxbgib5nAjt3HH3rpW3aNjav5FipFGJ3Dmb7el8xdvxUeFStnCrauaGW9F0knGSxXRU-EIRJH63x7BDq9TrpOlbsRcYnNB93WVHWBOAbbUz3OO_DnAt730ii-sZvejKtjATt3q8s"/>
+<div class="relative z-20 flex flex-col h-full p-6 justify-end">
+<div class="flex items-center gap-2 mb-3">
+<span class="font-label text-xs tracking-widest text-primary px-2 py-1 bg-primary/10 rounded border border-primary/30">STATUS: EXTINCT</span>
+<span class="font-label text-xs tracking-widest text-on-surface-variant">2003</span>
+</div>
+<h2 class="font-headline font-bold text-2xl text-on-surface mb-2 group-hover:text-primary group-hover:drop-shadow-[0_0_8px_rgba(255,45,120,0.8)] transition-all">The Beveled Button</h2>
+<p class="font-body text-sm text-on-surface-variant line-clamp-2">Heavy drop shadows and faux-3D gradients defined the tactile web before the flat design flattening.</p>
+</div>
+</article>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-surface-container-lowest border-t border-outline-variant/20">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 max-w-7xl mx-auto gap-6">
+<div class="font-headline font-bold text-on-surface text-lg">
+                Scroll Museum
+            </div>
+<div class="flex items-center gap-6 font-label text-xs">
+<a class="text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Curator Mode</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Privacy</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Terms</a>
+</div>
+<div class="font-body text-sm text-secondary opacity-60">
+                © 2024 Scroll Museum. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

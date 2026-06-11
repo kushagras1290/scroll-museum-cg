@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The First Prompt Ever Written - Scroll Museum</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&amp;family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#665200",
+                    "on-tertiary-fixed": "#1a1000",
+                    "on-background": "#e8e0f0",
+                    "primary-fixed": "#ffe0ec",
+                    "tertiary": "#ffe04a",
+                    "on-surface-variant": "#a098b0",
+                    "inverse-on-surface": "#0a0a12",
+                    "surface-variant": "#1e1e30",
+                    "outline-variant": "#302840",
+                    "surface": "#0f0f1a",
+                    "inverse-primary": "#8c0038",
+                    "secondary-fixed-dim": "#00e6b8",
+                    "tertiary-fixed-dim": "#ffe04a",
+                    "on-secondary-fixed-variant": "#004d4d",
+                    "error-container": "#3d0f0f",
+                    "inverse-surface": "#e8e0f0",
+                    "surface-dim": "#0f0f1a",
+                    "secondary-container": "#004d3d",
+                    "on-primary-fixed": "#3d0020",
+                    "tertiary-fixed": "#fff0c0",
+                    "on-surface": "#e8e0f0",
+                    "on-error-container": "#ffa0a0",
+                    "surface-container": "#141422",
+                    "primary-fixed-dim": "#ff80aa",
+                    "background": "#0a0a12",
+                    "on-primary-fixed-variant": "#8c0038",
+                    "on-error": "#1a0000",
+                    "secondary": "#00ffcc",
+                    "on-tertiary-fixed-variant": "#665200",
+                    "on-tertiary": "#1a1000",
+                    "surface-container-lowest": "#0a0a12",
+                    "surface-container-highest": "#28283e",
+                    "surface-bright": "#1a1a2e",
+                    "surface-tint": "#ff2d78",
+                    "error": "#ff4444",
+                    "surface-container-high": "#1e1e30",
+                    "primary": "#ff2d78",
+                    "on-secondary-fixed": "#001a1a",
+                    "primary-container": "#b3004e",
+                    "surface-container-low": "#111118",
+                    "secondary-fixed": "#c0fff4",
+                    "on-tertiary-container": "#fff0c0",
+                    "on-primary-container": "#ffe0ec",
+                    "outline": "#5a5068",
+                    "on-secondary-container": "#c0fff4",
+                    "on-primary": "#1a0010",
+                    "on-secondary": "#001a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Sora"],
+                    "display": ["Sora"],
+                    "body": ["Inter"],
+                    "label": ["Space Grotesk"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(to right, rgba(0, 255, 204, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 204, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .neon-text-primary { text-shadow: 0 0 8px theme('colors.primary'); }
+        .neon-text-secondary { text-shadow: 0 0 8px theme('colors.secondary'); }
+        .neon-border-primary { 
+            border: 1px solid rgba(255, 45, 120, 0.5); 
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1); 
+        }
+        
+        .artifact-hover {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotateX(5deg) rotateY(-5deg); }
+            50% { transform: translateY(-20px) rotateX(10deg) rotateY(5deg); }
+            100% { transform: translateY(0px) rotateX(5deg) rotateY(-5deg); }
+        }
+
+        .light-beam {
+            background: linear-gradient(180deg, rgba(0,255,204,0) 0%, rgba(0,255,204,0.05) 50%, rgba(0,255,204,0) 100%);
+            filter: blur(40px);
+            pointer-events: none;
+            transition: top 0.1s ease-out;
+        }
+
+        .glow-overlay {
+            background: radial-gradient(circle at center, rgba(255, 45, 120, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative font-body antialiased">
+<!-- Ambient Light Beam -->
+<div class="fixed left-1/4 w-96 h-screen light-beam -z-10 mix-blend-screen" id="lightBeam"></div>
+<!-- Background Glow -->
+<div class="fixed inset-0 glow-overlay -z-20"></div>
+<!-- Navigation Shell (SideNavBar) -->
+<nav class="hidden md:flex flex-col gap-4 px-2 bg-surface/40 backdrop-blur-md fixed left-6 top-1/2 -translate-y-1/2 rounded-full py-6 border border-primary/20 shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] shadow-[0_0_20px_rgba(10,10,18,0.5)] z-50">
+<div class="text-center mb-4">
+<h2 class="font-headline text-primary text-xs font-bold leading-tight">Floor Map</h2>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest mt-1 scale-75 origin-top">Museum Journey</p>
+</div>
+<button class="flex items-center justify-center bg-primary text-on-primary rounded-full w-10 h-10 drop-shadow-[0_0_12px_rgba(255,45,120,0.6)] scale-110 group relative" title="Floor 1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">museum</span>
+<span class="absolute left-14 opacity-0 group-hover:opacity-100 transition-opacity bg-surface-container px-2 py-1 rounded font-label text-xs whitespace-nowrap border border-primary/30 neon-text-primary text-primary">Floor 1</span>
+</button>
+<button class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all group relative" title="Floor 2">
+<span class="material-symbols-outlined">layers</span>
+<span class="absolute left-14 opacity-0 group-hover:opacity-100 transition-opacity bg-surface-container px-2 py-1 rounded font-label text-xs whitespace-nowrap text-on-surface">Floor 2</span>
+</button>
+<button class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all group relative" title="Floor 3">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="absolute left-14 opacity-0 group-hover:opacity-100 transition-opacity bg-surface-container px-2 py-1 rounded font-label text-xs whitespace-nowrap text-on-surface">Floor 3</span>
+</button>
+<button class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all group relative" title="Zenith">
+<span class="material-symbols-outlined">explore</span>
+<span class="absolute left-14 opacity-0 group-hover:opacity-100 transition-opacity bg-surface-container px-2 py-1 rounded font-label text-xs whitespace-nowrap text-on-surface">Zenith</span>
+</button>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-0 md:ml-32 min-h-screen flex flex-col md:flex-row items-center justify-center p-8 lg:p-16 gap-12 lg:gap-24">
+<!-- Artifact Canvas (Left/Center) -->
+<div class="flex-1 w-full h-[614px] md:h-[819px] relative perspective-1000 flex items-center justify-center" id="artifactContainer">
+<!-- Glow under artifact -->
+<div class="absolute w-64 h-64 bg-primary/20 rounded-full blur-[80px] -z-10 mix-blend-screen"></div>
+<!-- Ethereal Terminal Block Artifact -->
+<div class="artifact-hover relative w-full max-w-md aspect-square transform-gpu preserve-3d" id="artifact">
+<div class="absolute inset-0 bg-surface-container/80 backdrop-blur-sm border border-secondary/30 rounded-xl shadow-[0_0_30px_rgba(0,255,204,0.15)] flex items-center justify-center overflow-hidden">
+<!-- Inner Holographic Effect -->
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 via-transparent to-primary/5 mix-blend-overlay"></div>
+<!-- Scanline texture -->
+<div class="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.2)_50%)] bg-[length:100%_4px] pointer-events-none opacity-50"></div>
+<div class="p-8 text-center relative z-10 font-label space-y-4">
+<span class="material-symbols-outlined text-5xl text-secondary neon-text-secondary opacity-80 mb-2 block">terminal</span>
+<div class="text-xs text-secondary/60 tracking-widest uppercase mb-4">[ SYSTEM READY ]</div>
+<p class="text-lg md:text-xl text-on-surface font-headline leading-relaxed tracking-wide">
+                            "Hello, World."
+                        </p>
+<div class="w-full h-px bg-gradient-to-r from-transparent via-secondary/50 to-transparent mt-6 mb-2"></div>
+<div class="text-[10px] text-on-surface-variant font-mono opacity-50">0x0000000000000001</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Exhibit Plaque (Right) -->
+<div class="w-full md:w-96 flex-shrink-0 relative z-10">
+<div class="bg-surface-container rounded-xl neon-border-primary p-8 relative overflow-hidden group">
+<!-- Plaque corner accents -->
+<div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary/50 rounded-tl-lg m-2"></div>
+<div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary/50 rounded-tr-lg m-2"></div>
+<div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary/50 rounded-bl-lg m-2"></div>
+<div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary/50 rounded-br-lg m-2"></div>
+<div class="space-y-6 relative z-10">
+<header>
+<h1 class="font-headline font-bold text-3xl text-on-surface mb-2 tracking-tight group-hover:neon-text-primary transition-all duration-300">
+                            The First Prompt
+                        </h1>
+<p class="font-label text-xs text-primary uppercase tracking-widest neon-text-primary">Genesis Fragment</p>
+</header>
+<div class="w-full h-px bg-outline-variant/50"></div>
+<div class="space-y-4 font-body text-sm text-on-surface-variant leading-relaxed">
+<p>
+                            A sentence carved into the beginning of machine conversation. This fragment represents the initial spark of structured thought directed towards an artificial consciousness.
+                        </p>
+</div>
+<div class="bg-surface/50 rounded-lg p-4 border border-outline-variant/30 font-label text-xs space-y-3">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant opacity-70">Recovery:</span>
+<span class="text-secondary neon-text-secondary">Cache Layer 9</span>
+</div>
+<div class="w-full h-px bg-outline-variant/20"></div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant opacity-70">Condition:</span>
+<span class="text-tertiary">Fragmented</span>
+</div>
+<div class="w-full h-px bg-outline-variant/20"></div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant opacity-70">Date:</span>
+<span class="text-on-surface">[REDACTED]</span>
+</div>
+</div>
+<button class="w-full py-3 bg-surface-container-highest border border-primary/30 rounded-lg text-primary font-label text-sm uppercase tracking-wider hover:bg-primary/10 hover:shadow-[0_0_16px_rgba(255,45,120,0.4)] hover:border-primary transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">troubleshoot</span>
+                        Analyze Data
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Artifact Parallax & Hover Effect
+        const container = document.getElementById('artifactContainer');
+        const artifact = document.getElementById('artifact');
+
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = ((y - centerY) / centerY) * -15; // Max 15deg rotation
+            const rotateY = ((x - centerX) / centerX) * 15;
+
+            artifact.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+            artifact.style.transition = 'transform 0.1s ease-out';
+        });
+
+        container.addEventListener('mouseleave', () => {
+            artifact.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+            artifact.style.transition = 'transform 1s cubic-bezier(0.25, 1, 0.5, 1)';
+        });
+
+        // Light Beam Scroll Effect
+        const lightBeam = document.getElementById('lightBeam');
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            lightBeam.style.transform = `translateY(${scrollY * 0.5}px)`;
+        });
+    </script>
+</body></html>

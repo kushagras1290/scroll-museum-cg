@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Curator Mode Terminal</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700;800&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config - Neon Tokyo Theme -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0a0a12",
+                        "secondary-container": "#004d3d",
+                        "on-tertiary-container": "#fff0c0",
+                        "primary": "#ff2d78",
+                        "inverse-surface": "#e8e0f0",
+                        "secondary-fixed-dim": "#00e6b8",
+                        "on-secondary": "#001a1a",
+                        "on-primary-container": "#ffe0ec",
+                        "on-tertiary-fixed-variant": "#665200",
+                        "inverse-on-surface": "#0a0a12",
+                        "surface-container": "#141422",
+                        "on-primary": "#1a0010",
+                        "surface-container-low": "#111118",
+                        "on-tertiary": "#1a1000",
+                        "on-error": "#1a0000",
+                        "on-secondary-fixed-variant": "#004d4d",
+                        "surface-container-highest": "#28283e",
+                        "background": "#0a0a12",
+                        "tertiary-container": "#665200",
+                        "on-secondary-fixed": "#001a1a",
+                        "surface-bright": "#1a1a2e",
+                        "error": "#ff4444",
+                        "surface": "#0f0f1a",
+                        "outline-variant": "#302840",
+                        "secondary-fixed": "#c0fff4",
+                        "tertiary-fixed": "#fff0c0",
+                        "secondary": "#00ffcc",
+                        "on-surface-variant": "#a098b0",
+                        "on-background": "#e8e0f0",
+                        "surface-dim": "#0f0f1a",
+                        "surface-tint": "#ff2d78",
+                        "on-tertiary-fixed": "#1a1000",
+                        "inverse-primary": "#8c0038",
+                        "error-container": "#3d0f0f",
+                        "tertiary": "#ffe04a",
+                        "on-primary-fixed-variant": "#8c0038",
+                        "on-primary-fixed": "#3d0020",
+                        "on-secondary-container": "#c0fff4",
+                        "primary-fixed": "#ffe0ec",
+                        "on-error-container": "#ffa0a0",
+                        "primary-container": "#b3004e",
+                        "on-surface": "#e8e0f0",
+                        "primary-fixed-dim": "#ff80aa",
+                        "outline": "#5a5068",
+                        "tertiary-fixed-dim": "#ffe04a",
+                        "surface-variant": "#1e1e30",
+                        "surface-container-high": "#1e1e30"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Sora"],
+                        "display": ["Sora"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom styles for terminal aesthetic */
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        
+        /* CRT Flicker effect */
+        @keyframes flicker {
+            0% { opacity: 0.95; }
+            5% { opacity: 0.85; }
+            10% { opacity: 0.95; }
+            15% { opacity: 1; }
+            100% { opacity: 1; }
+        }
+        .crt-effect {
+            animation: flicker 0.15s infinite alternate;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #302840;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff2d78;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen overflow-hidden">
+<!-- 
+        NOTE: The SideNavBar from the shared components JSON is intentionally suppressed here.
+        As per the "Shell Visibility & Relevance (THE FILTER)" rules:
+        "Task-Focused: Any sub-page featuring a 'Close' or 'Back' action that implies a temporary departure from the main navigation flow."
+        A command palette overlay is a temporary, task-focused interruption. Rendering the global navigation 
+        shell alongside it violates the intent to prioritize the focused canvas.
+    -->
+<!-- Overlay Background -->
+<div class="fixed inset-0 z-50 flex items-start justify-center pt-[102px] md:pt-[153px] px-4 bg-background/80 backdrop-blur-md transition-opacity duration-300" id="command-overlay">
+<!-- Terminal Container -->
+<div class="w-full max-w-3xl bg-surface-container-lowest border border-primary/40 rounded shadow-[0_0_40px_rgba(255,45,120,0.15)] flex flex-col h-[716px] max-h-[700px] relative overflow-hidden crt-effect ring-1 ring-white/5 transition-transform duration-300 scale-100" id="terminal-window">
+<!-- CRT Scanline overlay -->
+<div class="absolute inset-0 scanlines z-50 opacity-40 mix-blend-overlay"></div>
+<!-- Terminal Header -->
+<div class="flex items-center justify-between px-4 py-3 bg-surface-container border-b border-primary/20 relative z-40 select-none">
+<div class="flex space-x-2 items-center">
+<button class="w-3 h-3 rounded-full bg-error hover:bg-error/80 shadow-[0_0_8px_rgba(255,68,68,0.6)] transition-colors" onclick="closeTerminal()" title="Close"></button>
+<div class="w-3 h-3 rounded-full bg-tertiary shadow-[0_0_8px_rgba(255,224,74,0.6)]"></div>
+<div class="w-3 h-3 rounded-full bg-secondary shadow-[0_0_8px_rgba(0,255,204,0.6)]"></div>
+</div>
+<div class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-primary">terminal</span>
+                    Curator_Mode_Sys.v9
+                </div>
+<div class="w-12"></div> <!-- Spacer for centering -->
+</div>
+<!-- Terminal Output Area -->
+<div class="flex-1 p-6 overflow-y-auto font-label text-sm md:text-base text-secondary flex flex-col gap-2 relative z-30 break-words" id="terminal-output">
+<div class="text-primary font-bold drop-shadow-[0_0_8px_currentColor] mb-2">SCROLL MUSEUM ARCHIVE NETWORK [SECURE TERMINAL]</div>
+<div class="opacity-80">Connection established. Encrypted link active.</div>
+<div class="opacity-80 mb-4">Type <span class="text-tertiary drop-shadow-[0_0_5px_currentColor]">'help'</span> to view available system commands.</div>
+</div>
+<!-- Terminal Input Area -->
+<div class="p-4 px-6 border-t border-primary/20 bg-surface-container-low flex items-center gap-3 relative z-40">
+<span class="text-primary font-bold drop-shadow-[0_0_8px_currentColor] select-none shrink-0">root@curator:~#</span>
+<div class="relative flex-1 flex items-center">
+<input aria-label="Command Input" autocomplete="off" autofocus="" class="w-full bg-transparent border-none outline-none text-secondary font-label shadow-none focus:ring-0 p-0 caret-transparent" id="cmd-input" spellcheck="false" type="text"/>
+<!-- Custom Blinking Cursor -->
+<div class="absolute w-2 h-5 bg-secondary animate-pulse pointer-events-none" id="cursor" style="left: 0px;"></div>
+</div>
+</div>
+<!-- Edge glow effect -->
+<div class="absolute inset-0 border border-primary/20 rounded pointer-events-none shadow-[inset_0_0_20px_rgba(255,45,120,0.05)] z-40"></div>
+</div>
+</div>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const input = document.getElementById('cmd-input');
+            const output = document.getElementById('terminal-output');
+            const cursor = document.getElementById('cursor');
+            const overlay = document.getElementById('command-overlay');
+            const terminalWindow = document.getElementById('terminal-window');
+
+            // Ensure input always has focus when clicking in terminal
+            document.getElementById('terminal-window').addEventListener('click', () => {
+                input.focus();
+            });
+
+            // Update custom cursor position based on input text width
+            function updateCursor() {
+                // Create a hidden span to measure text width
+                const span = document.createElement('span');
+                span.style.visibility = 'hidden';
+                span.style.position = 'absolute';
+                span.style.whiteSpace = 'pre';
+                span.className = input.className; // Match font styles
+                span.textContent = input.value.substring(0, input.selectionStart) || ' ';
+                document.body.appendChild(span);
+                
+                const width = span.offsetWidth;
+                document.body.removeChild(span);
+                
+                // Adjust for empty string where space is measured
+                cursor.style.left = input.value === '' ? '0px' : `${width}px`;
+            }
+
+            input.addEventListener('input', updateCursor);
+            input.addEventListener('keyup', updateCursor);
+            input.addEventListener('click', updateCursor);
+
+            // Command processing logic
+            const commands = {
+                'help': `
+<div class="text-on-surface mt-2 mb-4">
+    <div class="text-primary border-b border-primary/30 inline-block mb-2">AVAILABLE COMMANDS:</div>
+    <table class="w-full max-w-lg">
+        <tr><td class="text-tertiary py-1 pr-4 whitespace-nowrap">help</td><td class="opacity-70">Display this system manifest</td></tr>
+        <tr><td class="text-tertiary py-1 pr-4 whitespace-nowrap">open gallery</td><td class="opacity-70">Bypass front-end, access raw visual assets</td></tr>
+        <tr><td class="text-tertiary py-1 pr-4 whitespace-nowrap">summon curator</td><td class="opacity-70">Initiate direct neural link override</td></tr>
+        <tr><td class="text-tertiary py-1 pr-4 whitespace-nowrap">enable night archive</td><td class="opacity-70">Toggle deep-storage low-light mode</td></tr>
+        <tr><td class="text-tertiary py-1 pr-4 whitespace-nowrap">clear</td><td class="opacity-70">Purge terminal buffer</td></tr>
+    </table>
+</div>`,
+                'open gallery': `
+<div class="mt-2 mb-4">
+    <span class="text-secondary opacity-70">[SYSTEM]</span> Bypassing security protocols...<br>
+    <span class="text-secondary opacity-70">[SYSTEM]</span> Accessing deep visual archives.<br>
+    <span class="text-secondary drop-shadow-[0_0_5px_currentColor] font-bold mt-1 block">>> GALLERY MODULE LOADED SUCCESSFULLY.</span>
+</div>`,
+                'summon curator': `
+<div class="mt-2 mb-4 border-l-2 border-primary pl-3 py-1 bg-primary/5">
+    <span class="text-primary font-bold animate-pulse drop-shadow-[0_0_8px_currentColor]">CRITICAL WARNING: Direct neural link established.</span><br>
+    <span class="text-on-surface opacity-90">The Curator is now listening to this session. Proceed with caution.</span>
+</div>`,
+                'enable night archive': `
+<div class="mt-2 mb-4 text-secondary">
+    Initializing Night Archive mode...<br>
+    > Powering down primary gallery lighting.<br>
+    > Activating neon sub-routines.<br>
+    > Routing backup power to cold storage.<br>
+    <span class="text-tertiary drop-shadow-[0_0_5px_currentColor]">[NIGHT ARCHIVE ACTIVE]</span>
+</div>`,
+                'clear': 'CLEAR_SIGNAL'
+            };
+
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    const val = this.value.trim().toLowerCase();
+                    if (val) {
+                        // Echo command
+                        const cmdLine = document.createElement('div');
+                        cmdLine.className = 'mt-2';
+                        cmdLine.innerHTML = `<span class="text-primary font-bold opacity-80">root@curator:~#</span> <span class="text-on-surface">${this.value}</span>`;
+                        output.appendChild(cmdLine);
+
+                        // Process
+                        if (val === 'clear') {
+                            output.innerHTML = '';
+                        } else {
+                            const response = commands[val];
+                            const resContainer = document.createElement('div');
+                            
+                            if (response) {
+                                resContainer.innerHTML = response;
+                            } else {
+                                resContainer.innerHTML = `<div class="mt-1 mb-4 text-error opacity-90">Command not recognized: '<span class="text-on-surface">${val}</span>'. Type 'help' for manifest.</div>`;
+                            }
+                            output.appendChild(resContainer);
+                        }
+
+                        // Auto-scroll to bottom
+                        output.scrollTop = output.scrollHeight;
+                        
+                        // Reset input
+                        this.value = '';
+                        updateCursor();
+                    }
+                }
+            });
+
+            // Make sure cursor is initialized correctly
+            updateCursor();
+            
+            // Global function to close terminal (for the red button)
+            window.closeTerminal = function() {
+                overlay.classList.add('opacity-0');
+                terminalWindow.classList.remove('scale-100');
+                terminalWindow.classList.add('scale-95');
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 300);
+            };
+        });
+    </script>
+</body></html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>New Exhibit | Scroll Museum</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#e8e0f0",
+                    "on-surface-variant": "#a098b0",
+                    "on-background": "#e8e0f0",
+                    "on-tertiary": "#1a1000",
+                    "background": "#0a0a12",
+                    "inverse-surface": "#e8e0f0",
+                    "tertiary-fixed": "#fff0c0",
+                    "surface-tint": "#ff2d78",
+                    "surface-container-low": "#111118",
+                    "surface": "#0f0f1a",
+                    "inverse-primary": "#8c0038",
+                    "surface-dim": "#0f0f1a",
+                    "tertiary-fixed-dim": "#ffe04a",
+                    "tertiary": "#ffe04a",
+                    "on-primary-container": "#ffe0ec",
+                    "primary-fixed-dim": "#ff80aa",
+                    "surface-variant": "#1e1e30",
+                    "secondary-fixed-dim": "#00e6b8",
+                    "surface-container-lowest": "#0a0a12",
+                    "outline-variant": "#302840",
+                    "on-tertiary-fixed-variant": "#665200",
+                    "on-secondary-container": "#c0fff4",
+                    "on-tertiary-fixed": "#1a1000",
+                    "on-secondary-fixed-variant": "#004d4d",
+                    "secondary-container": "#004d3d",
+                    "on-error": "#1a0000",
+                    "secondary": "#00ffcc",
+                    "surface-container": "#141422",
+                    "on-error-container": "#ffa0a0",
+                    "primary-container": "#b3004e",
+                    "on-primary-fixed": "#3d0020",
+                    "surface-container-high": "#1e1e30",
+                    "on-tertiary-container": "#fff0c0",
+                    "tertiary-container": "#665200",
+                    "secondary-fixed": "#c0fff4",
+                    "on-secondary-fixed": "#001a1a",
+                    "primary-fixed": "#ffe0ec",
+                    "error-container": "#3d0f0f",
+                    "error": "#ff4444",
+                    "primary": "#ff2d78",
+                    "on-secondary": "#001a1a",
+                    "on-primary-fixed-variant": "#8c0038",
+                    "surface-container-highest": "#28283e",
+                    "on-primary": "#1a0010",
+                    "surface-bright": "#1a1a2e",
+                    "outline": "#5a5068",
+                    "inverse-on-surface": "#0a0a12"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Sora"],
+                    "display": ["Sora"],
+                    "body": ["Inter"],
+                    "label": ["Space Grotesk"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Neon Glow Effects */
+        .neon-text-primary {
+            text-shadow: 0 0 8px currentColor;
+        }
+        
+        .neon-border-focus:focus {
+            border-color: rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1), 0 0 12px rgba(255, 45, 120, 0.2);
+            outline: none;
+        }
+
+        .neon-border-focus-secondary:focus {
+            border-color: rgba(0, 255, 204, 0.5);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1), 0 0 12px rgba(0, 255, 204, 0.2);
+            outline: none;
+        }
+
+        .btn-glow {
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-glow:hover {
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4), inset 0 0 12px rgba(255, 45, 120, 0.2);
+            text-shadow: 0 0 8px currentColor;
+        }
+
+        .btn-glow-secondary {
+            border: 1px solid rgba(0, 255, 204, 0.5);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-glow-secondary:hover {
+            box-shadow: 0 0 16px rgba(0, 255, 204, 0.4), inset 0 0 12px rgba(0, 255, 204, 0.2);
+            text-shadow: 0 0 8px currentColor;
+        }
+
+        .card-glow {
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            background: linear-gradient(180deg, rgba(20, 20, 34, 0.8) 0%, rgba(10, 10, 18, 0.9) 100%);
+        }
+
+        /* Scanline Overlay */
+        .scanlines {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #302840;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff2d78;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen overflow-hidden selection:bg-primary/30 selection:text-primary">
+<!-- Global Scanline Texture -->
+<div class="fixed inset-0 scanlines z-50 mix-blend-overlay"></div>
+<!-- Background Ambient Glow -->
+<div class="fixed inset-0 z-0 pointer-events-none">
+<div class="absolute top-[-10%] right-[-5%] w-[40vw] h-[40vw] rounded-full bg-primary/5 blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-[30vw] h-[30vw] rounded-full bg-secondary/5 blur-[100px]"></div>
+</div>
+<!-- Main Layout -->
+<div class="flex h-screen relative z-10">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.05)] flex flex-col py-6 z-40">
+<!-- Brand -->
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-3xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">token</span>
+<div>
+<h1 class="text-xl font-headline font-bold tracking-wider text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)] uppercase">Scroll Museum</h1>
+<p class="text-xs font-label text-secondary opacity-80 uppercase tracking-widest mt-1">Curator Portal</p>
+</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 group mx-2 rounded" href="#">
+<span class="material-symbols-outlined group-hover:text-secondary">dashboard</span>
+<span class="font-label text-sm uppercase tracking-wide">Overview</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 border-r-2 border-primary shadow-[0_0_15px_rgba(255,45,120,0.3)] mx-2 rounded neon-text-primary" href="#">
+<span class="material-symbols-outlined">museum</span>
+<span class="font-label text-sm uppercase tracking-wide font-bold">Exhibits</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 group mx-2 rounded" href="#">
+<span class="material-symbols-outlined group-hover:text-secondary">collections_bookmark</span>
+<span class="font-label text-sm uppercase tracking-wide">Collections</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 group mx-2 rounded" href="#">
+<span class="material-symbols-outlined group-hover:text-secondary">menu_book</span>
+<span class="font-label text-sm uppercase tracking-wide">Guestbook</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 group mx-2 rounded" href="#">
+<span class="material-symbols-outlined group-hover:text-secondary">settings</span>
+<span class="font-label text-sm uppercase tracking-wide">Settings</span>
+</a>
+</div>
+<!-- CTA & User -->
+<div class="px-6 mt-auto flex flex-col gap-6">
+<button class="w-full py-3 bg-surface-variant text-primary font-label font-bold uppercase tracking-wider text-sm rounded btn-glow flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                    New Exhibit
+                </button>
+<div class="flex items-center gap-3 border-t border-outline-variant/30 pt-6">
+<div class="w-10 h-10 rounded-full bg-surface-highest border border-outline-variant overflow-hidden flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-2xl">account_circle</span>
+</div>
+<div>
+<p class="text-sm font-label text-on-surface">Admin</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col relative h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-30 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 flex justify-between items-center h-16 px-8 transition-all duration-300 ease-in-out">
+<div class="flex items-center gap-2 text-on-surface-variant text-sm font-label uppercase tracking-wider">
+<span>Exhibits</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary neon-text-primary">Initialization</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<input class="bg-surface-container border-b border-outline-variant/50 text-on-surface font-label text-sm px-4 py-1.5 focus:outline-none focus:border-secondary transition-all w-48 focus:w-64 neon-border-focus-secondary bg-transparent placeholder-on-surface-variant/50" placeholder="Search Artifacts..." type="text"/>
+<span class="material-symbols-outlined absolute right-2 top-1.5 text-on-surface-variant group-focus-within:text-secondary text-sm">search</span>
+</div>
+<button class="text-on-surface-variant hover:text-secondary transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+</div>
+</header>
+<!-- Cinematic Split Form Area -->
+<div class="flex-1 mt-16 flex flex-row overflow-hidden">
+<!-- Left: Form Inputs (The Terminal) -->
+<div class="w-1/2 h-full overflow-y-auto p-12 custom-scrollbar relative z-10 border-r border-outline-variant/20 bg-surface-dim/90 backdrop-blur-sm">
+<div class="max-w-xl mx-auto space-y-10 pb-24">
+<!-- Header -->
+<div class="space-y-2">
+<div class="inline-flex items-center gap-2 px-2 py-1 bg-primary/10 border border-primary/30 rounded text-xs font-label text-primary uppercase tracking-widest mb-4">
+<span class="material-symbols-outlined text-[14px]">memory</span>
+                                System Sequence Initiated
+                            </div>
+<h2 class="text-4xl font-headline font-bold text-on-surface">Instantiate <span class="text-primary neon-text-primary">Artifact</span></h2>
+<p class="text-on-surface-variant font-body text-sm leading-relaxed">Enter archival data parameters. Neural networking will assist in contextual generation for incomplete fields.</p>
+</div>
+<form class="space-y-8">
+<!-- Basic Info -->
+<div class="space-y-6">
+<div class="group">
+<label class="block text-xs font-label text-secondary uppercase tracking-widest mb-2 group-focus-within:text-primary transition-colors">Artifact Designation</label>
+<input class="w-full bg-surface-container border-b-2 border-outline-variant px-4 py-3 text-on-surface font-headline focus:outline-none neon-border-focus transition-all text-lg bg-transparent placeholder-on-surface-variant/30" placeholder="e.g., The Neon Katana" type="text"/>
+</div>
+<div class="group">
+<label class="block text-xs font-label text-secondary uppercase tracking-widest mb-2 group-focus-within:text-primary transition-colors">System Slug</label>
+<div class="flex items-center">
+<span class="text-on-surface-variant font-label text-sm py-3 px-2 bg-surface-container-high border-b-2 border-outline-variant">/exhibit/</span>
+<input class="w-full bg-surface-container border-b-2 border-outline-variant px-4 py-3 text-on-surface font-label text-sm focus:outline-none neon-border-focus transition-all bg-transparent placeholder-on-surface-variant/30" placeholder="neon-katana" type="text"/>
+</div>
+</div>
+</div>
+<!-- Descriptions -->
+<div class="space-y-6 pt-4 border-t border-outline-variant/20">
+<div class="group">
+<label class="block text-xs font-label text-secondary uppercase tracking-widest mb-2 group-focus-within:text-primary transition-colors">Poetic Fragment (Short)</label>
+<textarea class="w-full bg-surface-container border-b-2 border-outline-variant px-4 py-3 text-on-surface font-body text-sm focus:outline-none neon-border-focus transition-all bg-transparent placeholder-on-surface-variant/30 resize-none" placeholder="A blade forged in the glow of a dying star..." rows="2"></textarea>
+</div>
+<div class="group">
+<label class="flex justify-between items-end mb-2">
+<span class="text-xs font-label text-secondary uppercase tracking-widest group-focus-within:text-primary transition-colors">Archival Record (Long)</span>
+<button class="text-[10px] font-label text-primary uppercase tracking-widest hover:text-secondary flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[12px]">auto_awesome</span> Generate
+                                        </button>
+</label>
+<textarea class="w-full bg-surface-container border border-outline-variant/50 rounded-lg px-4 py-3 text-on-surface font-body text-sm focus:outline-none neon-border-focus transition-all bg-surface/50 placeholder-on-surface-variant/30 resize-none custom-scrollbar" placeholder="Detailed historical and technical analysis..." rows="5"></textarea>
+</div>
+</div>
+<!-- Curator / AI Trigger -->
+<div class="space-y-4 pt-4 border-t border-outline-variant/20">
+<div class="group">
+<label class="block text-xs font-label text-tertiary uppercase tracking-widest mb-2 group-focus-within:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">psychology</span> Curator Core Directives
+                                    </label>
+<p class="text-xs text-on-surface-variant mb-3 font-body">Input raw notes here. The AI core will synthesize this into the public exhibit narrative.</p>
+<div class="relative">
+<textarea class="w-full bg-surface-container border border-tertiary/30 rounded-lg pl-10 pr-4 py-3 text-on-surface font-label text-sm focus:outline-none focus:border-tertiary focus:shadow-[inset_0_0_12px_rgba(255,224,74,0.1),0_0_12px_rgba(255,224,74,0.2)] transition-all bg-surface-variant/30 placeholder-on-surface-variant/40 resize-none" placeholder="Found in sector 4. High energy readings. Needs context about the corporate wars." rows="3"></textarea>
+<span class="material-symbols-outlined absolute left-3 top-3 text-tertiary/50">code_blocks</span>
+</div>
+</div>
+</div>
+</form>
+</div>
+</div>
+<!-- Right: Media Visualization (The Canvas) -->
+<div class="w-1/2 h-full bg-surface-container-lowest relative flex flex-col p-12 items-center justify-center">
+<!-- Atmospheric Background for Right Pane -->
+<div class="absolute inset-0 z-0 opacity-20" style="background-image: radial-gradient(circle at center, #00ffcc 0%, transparent 60%);"></div>
+<div class="absolute inset-0 z-0 mix-blend-overlay" style="background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 204, 0.05) 2px, rgba(0, 255, 204, 0.05) 4px);"></div>
+<!-- Holographic Uploader UI -->
+<div class="relative z-10 w-full max-w-md aspect-square card-glow rounded-xl flex flex-col items-center justify-center p-8 text-center group cursor-pointer transition-all duration-500 hover:shadow-[0_0_30px_rgba(0,255,204,0.15)] overflow-hidden">
+<!-- Scanning line effect on hover -->
+<div class="absolute top-0 left-0 w-full h-[2px] bg-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-300 animate-[scan_2s_ease-in-out_infinite]"></div>
+<div class="w-24 h-24 rounded-full border border-secondary/30 flex items-center justify-center mb-6 group-hover:border-secondary group-hover:shadow-[0_0_20px_rgba(0,255,204,0.3)] transition-all relative">
+<div class="absolute inset-0 rounded-full border border-secondary/10 animate-ping"></div>
+<span class="material-symbols-outlined text-4xl text-secondary group-hover:scale-110 transition-transform">view_in_ar</span>
+</div>
+<h3 class="text-xl font-headline font-bold text-on-surface mb-2">Initialize Hologram</h3>
+<p class="text-sm font-body text-on-surface-variant mb-6 px-4">Upload 3D model (.gltf, .obj) or high-res spatial imagery.</p>
+<div class="flex gap-4 w-full">
+<button class="flex-1 py-2 px-4 bg-surface-variant border border-outline-variant rounded font-label text-xs uppercase tracking-wider text-on-surface hover:text-secondary transition-colors">Browse Local</button>
+<button class="flex-1 py-2 px-4 bg-surface-variant border border-outline-variant rounded font-label text-xs uppercase tracking-wider text-on-surface hover:text-secondary transition-colors">Sync Database</button>
+</div>
+</div>
+<!-- Status Indicator -->
+<div class="absolute bottom-12 right-12 flex items-center gap-3">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-secondary"></span>
+</span>
+<span class="font-label text-xs uppercase tracking-widest text-secondary">Awaiting Visual Data</span>
+</div>
+</div>
+<!-- Global Actions Sticky Bar -->
+<div class="absolute bottom-0 left-0 w-1/2 bg-surface-container-low/90 backdrop-blur-md border-t border-outline-variant/30 p-6 flex justify-between items-center z-20">
+<button class="px-6 py-2 font-label text-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors">Cancel</button>
+<button class="px-8 py-3 bg-surface text-primary font-headline font-bold uppercase tracking-wider text-sm rounded btn-glow flex items-center gap-2 group">
+                        Manifest Exhibit
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+<style>
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+    </style>
+</body></html>

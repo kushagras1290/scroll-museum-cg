@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - My Journey</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration (Provided) -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#001a1a",
+                      "surface-variant": "#1e1e30",
+                      "tertiary-fixed-dim": "#ffe04a",
+                      "surface-container-low": "#111118",
+                      "surface-container-lowest": "#0a0a12",
+                      "surface-bright": "#1a1a2e",
+                      "secondary-container": "#004d3d",
+                      "on-tertiary": "#1a1000",
+                      "on-error": "#1a0000",
+                      "on-primary-fixed-variant": "#8c0038",
+                      "tertiary-fixed": "#fff0c0",
+                      "tertiary-container": "#665200",
+                      "on-background": "#e8e0f0",
+                      "tertiary": "#ffe04a",
+                      "error-container": "#3d0f0f",
+                      "surface-container": "#141422",
+                      "on-primary": "#1a0010",
+                      "on-secondary-container": "#c0fff4",
+                      "inverse-on-surface": "#0a0a12",
+                      "error": "#ff4444",
+                      "on-tertiary-fixed": "#1a1000",
+                      "on-secondary": "#001a1a",
+                      "primary": "#ff2d78",
+                      "outline": "#5a5068",
+                      "inverse-primary": "#8c0038",
+                      "primary-fixed-dim": "#ff80aa",
+                      "surface-container-high": "#1e1e30",
+                      "surface": "#0f0f1a",
+                      "inverse-surface": "#e8e0f0",
+                      "primary-container": "#b3004e",
+                      "background": "#0a0a12",
+                      "secondary-fixed-dim": "#00e6b8",
+                      "surface-container-highest": "#28283e",
+                      "outline-variant": "#302840",
+                      "on-primary-container": "#ffe0ec",
+                      "on-surface-variant": "#a098b0",
+                      "on-surface": "#e8e0f0",
+                      "surface-tint": "#ff2d78",
+                      "on-tertiary-fixed-variant": "#665200",
+                      "secondary-fixed": "#c0fff4",
+                      "secondary": "#00ffcc",
+                      "on-tertiary-container": "#fff0c0",
+                      "primary-fixed": "#ffe0ec",
+                      "on-secondary-fixed-variant": "#004d4d",
+                      "on-primary-fixed": "#3d0020",
+                      "on-error-container": "#ffa0a0",
+                      "surface-dim": "#0f0f1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": ["Sora"],
+                      "display": ["Sora"],
+                      "body": ["Inter"],
+                      "label": ["Space Grotesk"]
+              },
+              "fontSize": {}
+            },
+          },
+        }
+    </script>
+<style>
+        /* Neon Glow Effects */
+        .glow-text-primary { text-shadow: 0 0 8px currentColor; }
+        .glow-text-secondary { text-shadow: 0 0 8px currentColor; }
+        .glow-text-tertiary { text-shadow: 0 0 8px currentColor; }
+        
+        .glow-border-primary {
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+        
+        .glow-border-secondary {
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.05);
+        }
+
+        .hover-glow-button:hover {
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4);
+            border-color: #ff2d78;
+        }
+        
+        .hover-glow-card:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.15);
+            border-color: rgba(0, 255, 204, 0.5);
+        }
+
+        /* Ambient Background */
+        .ambient-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(90, 80, 104, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(90, 80, 104, 0.05) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a12; }
+        ::-webkit-scrollbar-thumb { background: #302840; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff2d78; }
+        
+        /* Interactive Timeline Dot */
+        .timeline-dot::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200%;
+            height: 200%;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 255, 204, 0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen overflow-x-hidden selection:bg-primary selection:text-white">
+<!-- Ambient Grid Background -->
+<div class="fixed inset-0 ambient-grid pointer-events-none z-0"></div>
+<!-- SideNavBar (Shared Component) -->
+<nav class="bg-surface-container-low dark:bg-surface-container-low text-primary dark:text-primary h-screen w-64 fixed left-0 top-0 border-r border-outline-variant/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.05)] transition-all duration-300 ease-in-out z-40 hidden md:block">
+<div class="flex flex-col h-full py-6">
+<!-- Brand -->
+<div class="px-6 mb-10 flex flex-col items-center">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-primary shadow-[0_0_15px_rgba(255,45,120,0.3)] mb-4">
+<img alt="Admin Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyWOu1YWiAVNbFi4mt62IPanKtLGleVMvjr0rO3UN3f8QvkFSo_6X3NXCJGiiw100L7PwbR6NyBXbw_ihZrVY7uuNZ6k51J5MuBx0fUryv4Oo4DuYvUJcjday9fl9O0ZrjrHpCXbCtIkQwYLNKC9KNBRekbhlyMw2EMFNF36TfHKPrlrFfiv0FsjhtcYJs558RKo6MbgY-SGPt8Xa4HkNamepni397mIQnqgefGpE7cAVpweHs2Ufl31Bo2ybzXmfqUtq6xGoE15bt"/>
+</div>
+<h1 class="text-xl font-headline font-bold tracking-wider text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)] text-center">Scroll Museum</h1>
+<p class="text-sm font-label text-on-surface-variant mt-1">Curator Portal</p>
+</div>
+<!-- Navigation Links -->
+<ul class="flex flex-col space-y-2 flex-grow">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 border-r-2 border-primary shadow-[0_0_15px_rgba(255,45,120,0.3)] font-label" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                        Overview
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300 font-label" href="#">
+<span class="material-symbols-outlined">museum</span>
+                        Exhibits
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300 font-label" href="#">
+<span class="material-symbols-outlined">collections_bookmark</span>
+                        Collections
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300 font-label" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+                        Guestbook
+                    </a>
+</li>
+<li class="mt-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300 font-label" href="#">
+<span class="material-symbols-outlined">settings</span>
+                        Settings
+                    </a>
+</li>
+</ul>
+<!-- CTA -->
+<div class="px-4 mt-6">
+<button class="w-full py-3 px-4 bg-surface-container rounded-DEFAULT border border-outline-variant text-primary font-headline font-bold hover-glow-button transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                    New Exhibit
+                </button>
+</div>
+</div>
+</nav>
+<!-- TopAppBar (Shared Component) -->
+<header class="bg-surface/80 backdrop-blur-md text-primary dark:text-primary fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] z-50 border-b border-outline-variant/30 flex justify-between items-center h-16 px-8">
+<!-- Search Bar (on_left) -->
+<div class="flex-1 flex items-center">
+<div class="relative w-full max-w-md focus-within:ring-1 focus-within:ring-secondary/50 rounded-DEFAULT transition-all group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-secondary transition-colors">search</span>
+<input class="w-full bg-surface-container border-b border-outline-variant focus:border-secondary focus:ring-0 text-on-surface font-body pl-10 pr-4 py-2 placeholder-on-surface-variant/50 outline-none transition-all rounded-DEFAULT bg-opacity-50" placeholder="Search exhibits, artifacts..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-all md:hidden">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="pt-24 pb-12 px-6 md:pl-[18rem] md:pr-8 min-h-screen relative z-10">
+<!-- Header Section -->
+<div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="text-3xl md:text-5xl font-headline font-bold text-on-surface mb-2">My Journey</h2>
+<p class="text-on-surface-variant font-label text-sm uppercase tracking-widest flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary glow-text-secondary inline-block"></span>
+                    Live Curator Feed
+                </p>
+</div>
+<!-- Quick Stats -->
+<div class="flex gap-4">
+<div class="bg-surface-container-high rounded-lg p-4 border border-outline-variant/50 glow-border-secondary min-w-[120px]">
+<div class="text-secondary font-headline text-2xl font-bold glow-text-secondary">342</div>
+<div class="text-xs font-label text-on-surface-variant uppercase tracking-wider mt-1">Artifacts<br/>Discovered</div>
+</div>
+<div class="bg-surface-container-high rounded-lg p-4 border border-outline-variant/50 min-w-[120px]">
+<div class="text-primary font-headline text-2xl font-bold glow-text-primary">12</div>
+<div class="text-xs font-label text-on-surface-variant uppercase tracking-wider mt-1">Exhibits<br/>Pinned</div>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[minmax(180px,auto)]">
+<!-- Timeline (Spans 4 cols on desktop) -->
+<section class="md:col-span-4 md:row-span-2 bg-surface-container-low rounded-xl p-6 border border-outline-variant/30 glow-border-primary relative overflow-hidden flex flex-col">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl" style="font-size: 120px;">history</span>
+</div>
+<h3 class="text-xl font-headline font-bold text-primary glow-text-primary mb-6 flex items-center gap-2 z-10">
+<span class="material-symbols-outlined">timeline</span>
+                    Visit Timeline
+                </h3>
+<div class="relative pl-6 border-l border-outline-variant/50 space-y-8 z-10 flex-grow overflow-y-auto pr-2 custom-scrollbar">
+<!-- Timeline Item 1 -->
+<div class="relative">
+<div class="absolute -left-[29px] top-1 w-3 h-3 bg-secondary rounded-full timeline-dot"></div>
+<div class="text-xs font-label text-secondary mb-1">Just Now</div>
+<h4 class="font-headline font-bold text-on-surface text-lg">Cybernetic Core</h4>
+<p class="text-sm text-on-surface-variant mt-1">Unlocked 'Neural Interface Alpha' artifact.</p>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative">
+<div class="absolute -left-[29px] top-1 w-3 h-3 bg-surface-variant rounded-full border border-outline"></div>
+<div class="text-xs font-label text-on-surface-variant mb-1">10:42 AM</div>
+<h4 class="font-headline font-bold text-on-surface text-lg">Neon Genesis Wing</h4>
+<p class="text-sm text-on-surface-variant mt-1">Spent 45 mins exploring early synth-wave prototypes.</p>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative">
+<div class="absolute -left-[29px] top-1 w-3 h-3 bg-tertiary rounded-full shadow-[0_0_10px_rgba(255,224,74,0.5)]"></div>
+<div class="text-xs font-label text-tertiary mb-1">09:15 AM</div>
+<h4 class="font-headline font-bold text-on-surface text-lg">Achievement Unlocked</h4>
+<p class="text-sm text-on-surface-variant mt-1">Early Bird Explorer Badge acquired.</p>
+</div>
+<!-- Timeline Item 4 -->
+<div class="relative">
+<div class="absolute -left-[29px] top-1 w-3 h-3 bg-surface-variant rounded-full border border-outline"></div>
+<div class="text-xs font-label text-on-surface-variant mb-1">09:00 AM</div>
+<h4 class="font-headline font-bold text-on-surface text-lg">Lobby Entry</h4>
+<p class="text-sm text-on-surface-variant mt-1">Checked in to Scroll Museum.</p>
+</div>
+</div>
+</section>
+<!-- Featured Pinned Exhibit (Spans 8 cols) -->
+<section class="md:col-span-8 bg-surface-container rounded-xl overflow-hidden border border-outline-variant/30 group hover-glow-card transition-all duration-500 relative flex flex-col justify-end min-h-[300px]">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/80 to-transparent z-10"></div>
+<img alt="Abstract glowing geometric shapes in a dark room." class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-80 transition-all duration-700 z-0" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant cyan and neon pink. The mood is serene yet technologically advanced, fitting a cyberpunk museum." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNA7gjf02KOZ5sjoeKTLwa1-U_kGTKjceLQPmQl0kLmdAFaBWjNxWwGItSZiNWyxeFrnnrujDPRDdEYIYJHwLaHVcJz6p_oQqLypP0vNCudp7s3nfna_4ixi6ESpNcerER1rB8iZt8pGHzKrXPF7pPMC5a4BjsaVRnMilWyiuGTcEkQ9Ns9ykfECVdUMZx0E-pdXeuMTLRRQxu7R0KuTnpH0otOBR_jnEYrWRZ_oax2Gq7ACyNiyMJoskMq7GAJRNxAVCR7gMa5AVz"/>
+<div class="relative z-20 p-8">
+<div class="flex items-center gap-3 mb-3">
+<span class="bg-primary/20 text-primary border border-primary/50 text-xs font-label px-2 py-1 rounded-sm uppercase tracking-wider glow-text-primary">Featured Pin</span>
+<span class="text-on-surface-variant text-sm font-label flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">visibility</span> 12.4k Views</span>
+</div>
+<h3 class="text-3xl font-headline font-bold text-on-surface mb-2">The Silicon Renaissance</h3>
+<p class="text-on-surface-variant max-w-2xl mb-6 font-body">An exploration of late 20th-century hardware design language and its evolution into modern cybernetic aesthetics. You spent 2 hours here.</p>
+<button class="bg-transparent border border-secondary text-secondary font-label px-6 py-2 rounded-DEFAULT hover:bg-secondary/10 transition-colors flex items-center gap-2 w-fit">
+                        Explore Collection <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Pinned Grid Items -->
+<!-- Pin 1 -->
+<article class="md:col-span-4 bg-surface-container-high rounded-xl p-5 border border-outline-variant/20 hover:border-outline-variant transition-all group flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-surface flex items-center justify-center border border-outline-variant/50 text-primary">
+<span class="material-symbols-outlined">memory</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">push_pin</span>
+</button>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1 group-hover:text-secondary transition-colors">Quantum Processors</h4>
+<p class="text-sm text-on-surface-variant font-body line-clamp-2">First generation entangled logic gates from the Neo-Tokyo institute.</p>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/30 flex justify-between items-center text-xs font-label">
+<span class="text-tertiary">Rare Artifact</span>
+<span class="text-on-surface-variant">Zone 4</span>
+</div>
+</article>
+<!-- Pin 2 -->
+<article class="md:col-span-4 bg-surface-container-high rounded-xl p-5 border border-outline-variant/20 hover:border-outline-variant transition-all group flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-surface flex items-center justify-center border border-outline-variant/50 text-secondary">
+<span class="material-symbols-outlined">headphones</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">push_pin</span>
+</button>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1 group-hover:text-secondary transition-colors">Neural Audio Logs</h4>
+<p class="text-sm text-on-surface-variant font-body line-clamp-2">Direct brain-to-audio transcripts from the 2040s resistance.</p>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/30 flex justify-between items-center text-xs font-label">
+<span class="text-primary">Audio Exhibit</span>
+<span class="text-on-surface-variant">Zone 2</span>
+</div>
+</article>
+<!-- Data Visualizer Placeholder -->
+<article class="md:col-span-4 bg-surface-container-lowest rounded-xl p-5 border border-secondary/30 glow-border-secondary relative overflow-hidden flex flex-col justify-center items-center text-center group cursor-pointer hover:bg-surface-container-low transition-colors">
+<div class="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-secondary via-transparent to-transparent"></div>
+<span class="material-symbols-outlined text-4xl text-secondary mb-3 glow-text-secondary group-hover:scale-110 transition-transform">analytics</span>
+<h4 class="font-headline font-bold text-lg text-on-surface mb-1">Deep Dive Stats</h4>
+<p class="text-sm text-on-surface-variant font-label">View your engagement metrics</p>
+</article>
+</div>
+</main>
+</body></html>

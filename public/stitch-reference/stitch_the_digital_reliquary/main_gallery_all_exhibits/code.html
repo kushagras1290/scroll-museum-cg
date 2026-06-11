@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Main Gallery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Sora:wght@400;600;700;800&amp;family=Space+Grotesk:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#0a0a12",
+                        "secondary-container": "#004d3d",
+                        "on-tertiary-container": "#fff0c0",
+                        "primary": "#ff2d78",
+                        "inverse-surface": "#e8e0f0",
+                        "secondary-fixed-dim": "#00e6b8",
+                        "on-secondary": "#001a1a",
+                        "on-primary-container": "#ffe0ec",
+                        "on-tertiary-fixed-variant": "#665200",
+                        "inverse-on-surface": "#0a0a12",
+                        "surface-container": "#141422",
+                        "on-primary": "#1a0010",
+                        "surface-container-low": "#111118",
+                        "on-tertiary": "#1a1000",
+                        "on-error": "#1a0000",
+                        "on-secondary-fixed-variant": "#004d4d",
+                        "surface-container-highest": "#28283e",
+                        "background": "#0a0a12",
+                        "tertiary-container": "#665200",
+                        "on-secondary-fixed": "#001a1a",
+                        "surface-bright": "#1a1a2e",
+                        "error": "#ff4444",
+                        "surface": "#0f0f1a",
+                        "outline-variant": "#302840",
+                        "secondary-fixed": "#c0fff4",
+                        "tertiary-fixed": "#fff0c0",
+                        "secondary": "#00ffcc",
+                        "on-surface-variant": "#a098b0",
+                        "on-background": "#e8e0f0",
+                        "surface-dim": "#0f0f1a",
+                        "surface-tint": "#ff2d78",
+                        "on-tertiary-fixed": "#1a1000",
+                        "inverse-primary": "#8c0038",
+                        "error-container": "#3d0f0f",
+                        "tertiary": "#ffe04a",
+                        "on-primary-fixed-variant": "#8c0038",
+                        "on-primary-fixed": "#3d0020",
+                        "on-secondary-container": "#c0fff4",
+                        "primary-fixed": "#ffe0ec",
+                        "on-error-container": "#ffa0a0",
+                        "primary-container": "#b3004e",
+                        "on-surface": "#e8e0f0",
+                        "primary-fixed-dim": "#ff80aa",
+                        "outline": "#5a5068",
+                        "tertiary-fixed-dim": "#ffe04a",
+                        "surface-variant": "#1e1e30",
+                        "surface-container-high": "#1e1e30"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    fontFamily: {
+                        "headline": ["Sora", "sans-serif"],
+                        "display": ["Sora", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Space Grotesk", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Ambient Background Shader effect using CSS radial gradients */
+        .ambient-lighting {
+            background: 
+                radial-gradient(circle at 50% 0%, rgba(255, 45, 120, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(0, 255, 204, 0.03) 0%, transparent 40%);
+        }
+        
+        /* Grid overlay for texture */
+        .cyber-grid {
+            background-image: 
+                linear-gradient(rgba(48, 40, 64, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(48, 40, 64, 0.2) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Scanline effect for images */
+        .scanline-overlay::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 0, 0, 0.1) 3px,
+                rgba(0, 0, 0, 0.1) 4px
+            );
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body overflow-x-hidden antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-3 bg-surface/80 backdrop-blur-md border-b border-primary/20 shadow-[0_0_20px_rgba(255,45,120,0.1)] transition-all">
+<!-- Logo -->
+<div class="text-2xl font-headline font-bold tracking-tighter text-primary dark:text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">
+            Scroll Museum
+        </div>
+<!-- Search Bar (on_left relative to center/right) -->
+<div class="flex-1 max-w-xl mx-8 relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-secondary group-focus-within:drop-shadow-[0_0_4px_rgba(0,255,204,0.6)] transition-all z-10">search</span>
+<input class="w-full bg-surface-container/50 text-on-surface border-b border-primary/30 rounded-none focus:outline-none focus:border-primary focus:bg-surface-container pl-10 pr-4 py-2 font-label text-sm tracking-wide transition-all focus:shadow-[inset_0_-2px_12px_rgba(255,45,120,0.1)]" placeholder="Query archives..." type="text"/>
+</div>
+<!-- Trailing Icons -->
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 flex flex-col pt-16 bg-surface-container dark:bg-surface-container border-r border-primary/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] z-40 hidden md:flex">
+<!-- Header Info -->
+<div class="p-6 border-b border-outline-variant/30 flex items-center gap-4">
+<div class="w-10 h-10 rounded border border-primary/40 shadow-[0_0_8px_rgba(255,45,120,0.2)] overflow-hidden shrink-0">
+<img alt="Curator Profile" class="w-full h-full object-cover grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-500" data-alt="A high-contrast profile picture of a mysterious curator in a cyberpunk setting. They are silhouetted against vibrant neon pink and cyan city lights. The lighting is moody and cinematic, illuminating the edges of their futuristic clothing. The aesthetic is dark, gritty, and deeply retro-futuristic, emphasizing anonymity and authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDygpS8hGMFGYY9j_cC2Z1MvtrrU_GM4FwVp0Z0NxKo9CBK6VP27vF1DFIKNuViCLNoDEjQ0eZ4Pd2NIPZpFHN-L3kYmIF6fvbukzlxs_M2nboFOrfMJ7PuiTfjTfTWD3JmU2vpkGdx3vbLVrcINC2mTeQd_U9XaQZX3hpJLwN8IHzfyO-PtU2EvoOUTcMCed-1jwYbKtiLfENC4Q9WEnLIq1-piI6A3u-BO2CyDu4ssuEC_Z4m5WpU7DsuAGPJyvHGkLXGFw8GNNpk"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-headline font-bold text-primary">Curator Portal</span>
+<span class="text-xs font-label uppercase tracking-widest text-on-surface-variant">Admin Access</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<div class="flex-1 overflow-y-auto py-4 flex flex-col font-label uppercase tracking-widest text-xs">
+<a class="flex items-center gap-3 px-6 py-4 text-on-surface-variant hover:bg-secondary/10 hover:text-secondary transition-colors duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all">dashboard</span> Overview
+            </a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-6 py-4 bg-primary/10 text-primary border-r-4 border-primary shadow-[inset_0_0_20px_rgba(255,45,120,0.05)]" href="#">
+<span class="material-symbols-outlined drop-shadow-[0_0_8px_rgba(255,45,120,0.6)]">museum</span> Exhibits
+            </a>
+<a class="flex items-center gap-3 px-6 py-4 text-on-surface-variant hover:bg-secondary/10 hover:text-secondary transition-colors duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all">folder_special</span> Collections
+            </a>
+<a class="flex items-center gap-3 px-6 py-4 text-on-surface-variant hover:bg-secondary/10 hover:text-secondary transition-colors duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all">menu_book</span> Guestbook
+            </a>
+<a class="flex items-center gap-3 px-6 py-4 text-on-surface-variant hover:bg-secondary/10 hover:text-secondary transition-colors duration-300 group mt-auto" href="#">
+<span class="material-symbols-outlined group-hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all">settings</span> Settings
+            </a>
+</div>
+<!-- CTA -->
+<div class="p-6 border-t border-outline-variant/30">
+<button class="w-full py-3 px-4 bg-surface-container-lowest border border-primary/50 text-primary font-headline text-sm uppercase tracking-wider hover:bg-primary/10 hover:shadow-[0_0_16px_rgba(255,45,120,0.4)] transition-all duration-300 flex justify-center items-center gap-2 group relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-[18px] relative z-10">add</span>
+<span class="relative z-10 font-bold drop-shadow-[0_0_4px_rgba(255,45,120,0.4)]">New Exhibit</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-[4.5rem] min-h-screen relative ambient-lighting">
+<div class="absolute inset-0 cyber-grid pointer-events-none z-0"></div>
+<div class="relative z-10 px-8 py-10 max-w-[1600px] mx-auto">
+<!-- Page Header & Filtering -->
+<header class="mb-12 flex flex-col md:flex-row justify-between items-end gap-6">
+<div>
+<h1 class="text-5xl font-headline font-bold text-on-surface tracking-tight mb-2 flex items-center gap-4">
+                        Main Gallery
+                        <span class="h-2 w-2 rounded-full bg-secondary drop-shadow-[0_0_8px_rgba(0,255,204,0.8)] animate-pulse"></span>
+</h1>
+<p class="font-label text-on-surface-variant text-sm tracking-wider uppercase">Archival Database Alpha-V2</p>
+</div>
+<!-- Category Filters -->
+<div class="flex gap-4 font-label text-xs uppercase tracking-widest">
+<button class="px-5 py-2 border border-primary text-primary bg-primary/10 shadow-[inset_0_0_12px_rgba(255,45,120,0.1),0_0_8px_rgba(255,45,120,0.2)] transition-all">
+                        All Exhibits
+                    </button>
+<button class="px-5 py-2 border border-outline-variant/50 text-on-surface-variant hover:border-secondary hover:text-secondary hover:bg-secondary/5 hover:shadow-[0_0_12px_rgba(0,255,204,0.2)] transition-all">
+                        AI Relics
+                    </button>
+<button class="px-5 py-2 border border-outline-variant/50 text-on-surface-variant hover:border-secondary hover:text-secondary hover:bg-secondary/5 hover:shadow-[0_0_12px_rgba(0,255,204,0.2)] transition-all">
+                        Interface Fossils
+                    </button>
+<button class="px-5 py-2 border border-outline-variant/50 text-on-surface-variant hover:border-secondary hover:text-secondary hover:bg-secondary/5 hover:shadow-[0_0_12px_rgba(0,255,204,0.2)] transition-all">
+                        Lost Algorithms
+                    </button>
+</div>
+</header>
+<!-- Exhibits Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 auto-rows-[380px]">
+<!-- Card 1: Featured (Spans 2 cols) -->
+<article class="group relative col-span-1 md:col-span-2 bg-surface-container border border-primary/20 overflow-hidden cursor-pointer transition-all duration-500 hover:border-primary/60 hover:shadow-[0_0_30px_rgba(255,45,120,0.15),inset_0_0_20px_rgba(255,45,120,0.05)] flex flex-col justify-end">
+<!-- Image/Visual -->
+<div class="absolute inset-0 z-0 scanline-overlay">
+<img alt="Core AI Relic" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700 ease-out" data-alt="A glowing, levitating metallic orb encased in a fractured glass cube, representing a corrupted artificial intelligence core. The object is illuminated by intense hot pink neon pulses against an abyss-like black background. Holographic code streams descend around it, casting faint reflections on a polished obsidian pedestal. The scene is cinematic, highly detailed, and evocative of a dystopian technological archive." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNZfuT5xfVwws7y3CyOd8O9xTv1kv1Tf2uQmiggpnqU84vc3be_T7gXhy9VlHAzktzkCkPsgyd9J8LOcU1ffAiujss5SYRt8munA2BnmIN0Qu7rcnUfjRZFVhdQDIde4xO5mhGu4X5vAxuraFt18nvCCaCWJjZAHkuQ2nX4rBCWrB-4kWQvGeiUhPvFuZMLs6yAncJJU-NP8iNY1pt1KW3_6q8a4ay0dZPYKNqHGVt16kCjsIRTa6UmptLtdb9R992qJBzyIrF7Bmy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+</div>
+<!-- Metadata -->
+<div class="relative z-10 p-8 w-full md:w-2/3">
+<div class="flex items-center gap-3 mb-4 font-label text-xs tracking-widest uppercase">
+<span class="text-tertiary border border-tertiary/30 px-2 py-0.5 bg-tertiary/5 backdrop-blur-sm shadow-[0_0_8px_rgba(255,224,74,0.3)]">AI Relic</span>
+<span class="text-on-surface-variant/60 flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">fingerprint</span> ID-77A9</span>
+</div>
+<h2 class="text-3xl font-headline font-bold text-on-surface mb-3 group-hover:text-primary transition-colors group-hover:drop-shadow-[0_0_8px_rgba(255,45,120,0.6)]">The Genesis Node</h2>
+<p class="text-on-surface-variant font-body text-sm line-clamp-2 mb-6">Recovered from the lower server levels of Neo-Kyoto. This core module exhibits unexpected quantum fluctuations and unauthorized self-compiling routines.</p>
+<div class="flex items-center gap-2 text-secondary font-label text-xs uppercase tracking-widest opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                            Access Record <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</div>
+</article>
+<!-- Card 2: Standard -->
+<article class="group relative bg-surface-container border border-outline-variant/40 overflow-hidden cursor-pointer transition-all duration-500 hover:border-secondary/60 hover:shadow-[0_0_20px_rgba(0,255,204,0.15),inset_0_0_12px_rgba(0,255,204,0.05)] flex flex-col justify-end">
+<div class="absolute inset-0 z-0 scanline-overlay">
+<img alt="Interface Console" class="w-full h-full object-cover opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-700 ease-out mix-blend-luminosity group-hover:mix-blend-normal" data-alt="A dusty, archaic holographic interface console from the late 21st century, sitting abandoned in a dimly lit museum display. Faded neon cyan schematics flicker weakly from its cracked projector lens. The surrounding environment is bathed in deep shadows with subtle blue undertones, creating a mood of forgotten history and technological decay. The surface is scored with microscopic scratches, rendered in ultra-high fidelity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEyHvvTe4lWDCjcNx8kJuiRBhMCy58sqiXNuTPn68JWpoZRegPrmZequ6AIV-rywUf6HNrMmMMSv65Gf-TISG2WXFBgoW3vKD9ihukSFn3_rkCWNjaCrXgG0nDSiH0QxB3nF-nvGht7kBhPjHjb5DZ8b67jWLdZZgEMhUyZAUBGgvJ8obdPiR484wzJEhdYyZDSYSShP6rwLzIhcp4_zKB06aJoYUfMxBpIAM66hm1MlklIXrjVDKYmiFk8zgKtdato7HUaXNzJqty"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+</div>
+<div class="relative z-10 p-6">
+<div class="flex items-center gap-3 mb-3 font-label text-xs tracking-widest uppercase">
+<span class="text-secondary border border-secondary/30 px-2 py-0.5 bg-secondary/5 backdrop-blur-sm">Interface Fossil</span>
+</div>
+<h2 class="text-xl font-headline font-bold text-on-surface mb-2 group-hover:text-secondary transition-colors group-hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)]">Optic Deck Mk.IV</h2>
+<div class="h-0 opacity-0 group-hover:h-auto group-hover:opacity-100 group-hover:mt-4 transition-all duration-300 overflow-hidden">
+<p class="text-on-surface-variant font-body text-sm mb-4">Standard issue neural-link deck. Significant burn-in damage detected on primary retinas.</p>
+<span class="text-secondary font-label text-xs uppercase flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">visibility</span> View Schematic</span>
+</div>
+</div>
+</article>
+<!-- Card 3: Standard -->
+<article class="group relative bg-surface-container border border-outline-variant/40 overflow-hidden cursor-pointer transition-all duration-500 hover:border-secondary/60 hover:shadow-[0_0_20px_rgba(0,255,204,0.15),inset_0_0_12px_rgba(0,255,204,0.05)] flex flex-col justify-end">
+<div class="absolute inset-0 z-0 scanline-overlay">
+<div class="w-full h-full bg-surface-container-highest opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-700 ease-out relative overflow-hidden">
+<!-- Abstract CSS pattern for algorithm -->
+<div class="absolute inset-0 opacity-30 group-hover:opacity-60 transition-opacity" style="background-image: radial-gradient(circle at 2px 2px, #00ffcc 1px, transparent 0); background-size: 20px 20px;"></div>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+</div>
+<div class="relative z-10 p-6">
+<div class="flex items-center gap-3 mb-3 font-label text-xs tracking-widest uppercase">
+<span class="text-primary border border-primary/30 px-2 py-0.5 bg-primary/5 backdrop-blur-sm">Lost Algorithm</span>
+</div>
+<h2 class="text-xl font-headline font-bold text-on-surface mb-2 group-hover:text-secondary transition-colors group-hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)]">Whisper Protocol</h2>
+<div class="h-0 opacity-0 group-hover:h-auto group-hover:opacity-100 group-hover:mt-4 transition-all duration-300 overflow-hidden">
+<p class="text-on-surface-variant font-body text-sm mb-4">A rogue encryption routine that communicates entirely through imperceptible thermal variations.</p>
+<span class="text-secondary font-label text-xs uppercase flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">terminal</span> Run Simulator</span>
+</div>
+</div>
+</article>
+<!-- Card 4: Standard -->
+<article class="group relative bg-surface-container border border-outline-variant/40 overflow-hidden cursor-pointer transition-all duration-500 hover:border-secondary/60 hover:shadow-[0_0_20px_rgba(0,255,204,0.15),inset_0_0_12px_rgba(0,255,204,0.05)] flex flex-col justify-end">
+<div class="absolute inset-0 z-0 scanline-overlay">
+<img alt="Neural Network Visual" class="w-full h-full object-cover opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-700 ease-out mix-blend-luminosity group-hover:mix-blend-normal" data-alt="A visual representation of a complex, sprawling neural network algorithm rendered as a three-dimensional wireframe landscape. Brilliant neon magenta and cyan pathways pulse with energy, contrasting sharply against a void-like dark background. Nodes flash irregularly, suggesting a chaotic, unpredictable data flow. The aesthetic is purely digital, abstract, and heavily influenced by 1980s retro-futurist cyberpunk visuals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLb3OoIWY_qxNnf7JxyEOKk1jKTQzYuBiMIP3n15pUhIRCRc6jU6gzbc6wxsmw6ze2z0XhWml2Omzf1e9hICQnsfwTsJPKVXKFRGWw2YoG9bFCbz9AYoANJiTs4m5q3V4yTeXnWPGxtTcmTaU3ny4TDEnUIZKBwy8MwiyRMH0DcUp67rKuhkdGiiDnMgXzduT_1kzX7GNee2Wl_GWfmhLEsBFb05A5E27QIFX8cTL4CweSBdKHZhyxrM4ViD1HC_napwewRmpG754k"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+</div>
+<div class="relative z-10 p-6">
+<div class="flex items-center gap-3 mb-3 font-label text-xs tracking-widest uppercase">
+<span class="text-secondary border border-secondary/30 px-2 py-0.5 bg-secondary/5 backdrop-blur-sm">Interface Fossil</span>
+</div>
+<h2 class="text-xl font-headline font-bold text-on-surface mb-2 group-hover:text-secondary transition-colors group-hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)]">Haptic Glove Array</h2>
+<div class="h-0 opacity-0 group-hover:h-auto group-hover:opacity-100 group-hover:mt-4 transition-all duration-300 overflow-hidden">
+<p class="text-on-surface-variant font-body text-sm mb-4">Early sensory feedback apparatus. Traces of phantom memory imprints remain in the fiber optics.</p>
+<span class="text-secondary font-label text-xs uppercase flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">pan_tool</span> Inspect</span>
+</div>
+</div>
+</article>
+</div>
+<!-- Loading Indicator -->
+<div class="w-full flex justify-center mt-16 mb-8">
+<div class="flex items-center gap-3 font-label text-sm text-on-surface-variant uppercase tracking-widest">
+<span class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style="animation-delay: 0ms;"></span>
+<span class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style="animation-delay: 150ms;"></span>
+<span class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" style="animation-delay: 300ms;"></span>
+<span class="ml-2">Connecting to Archives</span>
+</div>
+</div>
+</div>
+</main>
+</body></html>

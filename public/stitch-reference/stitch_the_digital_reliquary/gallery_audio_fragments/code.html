@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sound &amp; Audio Fragments - Scroll Museum</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700;800&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#3d0020",
+                      "on-tertiary-container": "#fff0c0",
+                      "on-secondary-container": "#c0fff4",
+                      "secondary-container": "#004d3d",
+                      "primary-fixed-dim": "#ff80aa",
+                      "primary-container": "#b3004e",
+                      "outline": "#5a5068",
+                      "surface-container-low": "#111118",
+                      "tertiary-fixed": "#fff0c0",
+                      "surface-tint": "#ff2d78",
+                      "surface-container-high": "#1e1e30",
+                      "on-secondary": "#001a1a",
+                      "on-primary-fixed-variant": "#8c0038",
+                      "secondary": "#00ffcc",
+                      "surface-container-lowest": "#0a0a12",
+                      "on-surface-variant": "#a098b0",
+                      "secondary-fixed": "#c0fff4",
+                      "inverse-primary": "#8c0038",
+                      "surface-variant": "#1e1e30",
+                      "surface-container": "#141422",
+                      "on-surface": "#e8e0f0",
+                      "on-tertiary": "#1a1000",
+                      "tertiary": "#ffe04a",
+                      "inverse-on-surface": "#0a0a12",
+                      "tertiary-container": "#665200",
+                      "on-error": "#1a0000",
+                      "background": "#0a0a12",
+                      "surface-bright": "#1a1a2e",
+                      "on-background": "#e8e0f0",
+                      "secondary-fixed-dim": "#00e6b8",
+                      "primary": "#ff2d78",
+                      "on-primary-container": "#ffe0ec",
+                      "on-error-container": "#ffa0a0",
+                      "primary-fixed": "#ffe0ec",
+                      "on-tertiary-fixed-variant": "#665200",
+                      "inverse-surface": "#e8e0f0",
+                      "surface-dim": "#0f0f1a",
+                      "error-container": "#3d0f0f",
+                      "on-secondary-fixed-variant": "#004d4d",
+                      "tertiary-fixed-dim": "#ffe04a",
+                      "surface-container-highest": "#28283e",
+                      "error": "#ff4444",
+                      "on-primary": "#1a0010",
+                      "outline-variant": "#302840",
+                      "on-tertiary-fixed": "#1a1000",
+                      "on-secondary-fixed": "#001a1a",
+                      "surface": "#0f0f1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Sora", "sans-serif"
+                      ],
+                      "display": [
+                              "Sora", "sans-serif"
+                      ],
+                      "body": [
+                              "Inter", "sans-serif"
+                      ],
+                      "label": [
+                              "Space Grotesk", "monospace"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+    </script>
+<style>
+        /* Neon Glow Utilities */
+        .neon-text-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-box-primary { box-shadow: 0 0 16px rgba(255, 45, 120, 0.4); }
+        .neon-border-primary { 
+            border: 1px solid rgba(255, 45, 120, 0.5); 
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+        
+        .neon-text-secondary { text-shadow: 0 0 8px currentColor; }
+        .neon-text-tertiary { text-shadow: 0 0 8px currentColor; }
+
+        /* Custom Scrollbar for the dark theme */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a12; }
+        ::-webkit-scrollbar-thumb { background: #302840; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #5a5068; }
+
+        /* Audio Bars Animation */
+        @keyframes eq {
+            0% { transform: scaleY(0.2); }
+            50% { transform: scaleY(1); }
+            100% { transform: scaleY(0.2); }
+        }
+        .eq-bar {
+            transform-origin: bottom;
+            animation: eq 1s infinite alternate ease-in-out;
+        }
+        .paused .eq-bar {
+            animation-play-state: paused;
+            transform: scaleY(0.1) !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body h-screen flex overflow-hidden">
+<!-- Shared Component: SideNavBar -->
+<nav class="bg-surface-container-low dark:bg-surface-container-low text-primary dark:text-primary font-headline h-screen w-64 fixed left-0 top-0 border-r border-outline-variant/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.05)] transition-all duration-300 ease-in-out flex flex-col py-6 z-40">
+<!-- Header -->
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden border border-outline-variant/50">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+<div>
+<h1 class="text-xl font-headline font-bold tracking-wider text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)] leading-tight">Scroll Museum</h1>
+<p class="font-label text-xs text-on-surface-variant mt-1">Curator Portal</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-1 font-label">
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span>Overview</span>
+</a>
+<!-- Active (Maps to Gallery View) -->
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 border-r-2 border-primary shadow-[0_0_15px_rgba(255,45,120,0.3)] transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">museum</span>
+<span>Exhibits</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">collections_bookmark</span>
+<span>Collections</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu_book</span>
+<span>Guestbook</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span>Settings</span>
+</a>
+</div>
+<!-- CTA -->
+<div class="px-4 mt-auto">
+<button class="w-full py-3 px-4 bg-surface-container-high border border-primary/50 text-primary font-headline font-bold text-sm tracking-wide hover:bg-primary hover:text-on-primary neon-box-primary transition-all duration-300 flex justify-center items-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                New Exhibit
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 ml-64 relative flex flex-col h-screen overflow-hidden">
+<!-- Shared Component: TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-md text-primary dark:text-primary font-headline fixed top-0 right-0 w-[calc(100%-16rem)] z-50 border-b border-outline-variant/30 flex justify-between items-center h-16 px-8">
+<!-- Search Bar (on_left as per JSON) -->
+<div class="flex-1 max-w-md focus-within:ring-1 focus-within:ring-secondary/50 rounded-full transition-all">
+<div class="relative flex items-center w-full h-10 rounded-full bg-surface-container-high border border-outline-variant/50 overflow-hidden">
+<div class="grid place-items-center h-full w-12 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">search</span>
+</div>
+<input class="peer h-full w-full outline-none text-sm text-on-surface bg-transparent pr-4 font-body placeholder-on-surface-variant/50" id="search" placeholder="Search exhibits..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary transition-all w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-all w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Gallery Canvas -->
+<main class="flex-1 overflow-y-auto mt-16 p-8 lg:p-12 pb-24 scroll-smooth">
+<!-- Section Header -->
+<div class="mb-12 max-w-3xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-secondary/10 border border-secondary/30 rounded-full mb-4">
+<span class="material-symbols-outlined text-secondary text-sm">graphic_eq</span>
+<span class="font-label text-xs font-bold tracking-widest text-secondary uppercase neon-text-secondary">Archive Sector 4</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-headline font-bold text-on-surface mb-4">Sound &amp; Audio Fragments</h2>
+<p class="text-on-surface-variant text-lg leading-relaxed font-body">
+                    A curated collection of discarded UI sonics, corrupted boot sequences, and early digital handshake patterns. These artifacts represent the raw, electric pulse of proto-networks before optimization smoothed their edges.
+                </p>
+</div>
+<!-- Audio Grid Layout (Bento-inspired) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 auto-rows-[minmax(280px,auto)]">
+<!-- Card 1: Featured Landscape -->
+<article class="col-span-1 md:col-span-2 bg-surface-container border border-outline-variant/30 rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-500 group relative flex flex-col">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+<!-- Visualizer Area -->
+<div class="h-40 w-full relative bg-surface-container-lowest border-b border-outline-variant/30 flex items-end justify-center gap-1 pb-4 px-6 overflow-hidden" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB5Q6TyrCJ2ui3JyIwcUVp4WlF3XqyNtiBAcJ4y7IhdQez7XuEbUd9kMc4xnvGiDzXzhpRhsFLbfvhysBrhfDcUQH6awM76o1stMwX9JUhdLCYvhQ-juDYJGpa_pkCQU0EOwWEk-XQnS_vOnmDlQW63hDBSv7HhXgl9KN1ak2xfvUU_HBN_N7o7XrNsN1xTnhEpyhbG7kotVPkw-cfW5CcNsSIiXGBL6tP1j_q34ggM6GY9-W55dfga4GN261_R3uxfKxo6kagDg4FA'); background-size: cover; background-position: center; background-blend-mode: overlay;">
+<!-- Data-Alt explicitly defines the cyberpunk audio visualizer aesthetic -->
+<div class="hidden" data-alt="A dark, moody digital art representation of an audio oscilloscope. The background is pitch black with subtle blue scanlines. Vibrant neon pink and cyan jagged waveform lines cut across the center, glowing intensely as if emitting physical light. The scene feels like the interface of a retro-futuristic synthesizer in a cyberpunk setting."></div>
+<div class="absolute inset-0 bg-background/80 backdrop-blur-[2px]"></div>
+<!-- Simulated EQ -->
+<div class="relative z-10 flex items-end gap-1 h-20 w-full max-w-md paused" id="eq1">
+<div class="w-2 bg-primary/80 eq-bar rounded-t" style="animation-delay: -0.1s;"></div>
+<div class="w-2 bg-primary/80 eq-bar rounded-t" style="animation-delay: -0.4s;"></div>
+<div class="w-2 bg-primary/80 eq-bar rounded-t" style="animation-delay: -0.2s;"></div>
+<div class="w-2 bg-primary/80 eq-bar rounded-t" style="animation-delay: -0.8s;"></div>
+<div class="w-2 bg-secondary/80 eq-bar rounded-t" style="animation-delay: -0.3s;"></div>
+<div class="w-2 bg-secondary/80 eq-bar rounded-t" style="animation-delay: -0.6s;"></div>
+<div class="w-2 bg-secondary/80 eq-bar rounded-t" style="animation-delay: -0.1s;"></div>
+<div class="w-2 bg-primary/80 eq-bar rounded-t" style="animation-delay: -0.5s;"></div>
+<div class="w-2 bg-primary/80 eq-bar rounded-t" style="animation-delay: -0.9s;"></div>
+<div class="w-2 bg-primary/80 eq-bar rounded-t" style="animation-delay: -0.2s;"></div>
+</div>
+</div>
+<!-- Content -->
+<div class="p-6 flex-1 flex flex-col justify-between z-10">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-headline font-bold text-on-surface group-hover:text-primary transition-colors">Mainframe Boot Sequence v0.9</h3>
+<span class="font-label text-xs text-tertiary neon-text-tertiary border border-tertiary/30 px-2 py-1 rounded bg-tertiary/10">CORRUPTED</span>
+</div>
+<p class="font-label text-sm text-on-surface-variant mb-4">Duration: 00:42 | Bitrate: 8kbps | Origin: Server Rack Sigma</p>
+</div>
+<!-- Playback Controls -->
+<div class="flex items-center gap-4 mt-auto">
+<button class="w-12 h-12 rounded-full bg-background border border-primary/50 text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary hover:neon-box-primary transition-all duration-300" onclick="document.getElementById('eq1').classList.toggle('paused')">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex-1 h-1 bg-surface-variant rounded-full relative overflow-hidden">
+<div class="absolute top-0 left-0 h-full w-1/3 bg-primary neon-box-primary"></div>
+</div>
+<span class="font-label text-xs text-on-surface-variant">00:14</span>
+</div>
+</div>
+</article>
+<!-- Card 2: Square -->
+<article class="bg-surface-container border border-outline-variant/30 rounded-xl overflow-hidden hover:border-secondary/50 transition-all duration-500 group relative flex flex-col">
+<div class="p-6 flex-1 flex flex-col z-10">
+<div class="mb-6 flex justify-between items-center">
+<span class="material-symbols-outlined text-secondary text-3xl">memory</span>
+<span class="font-label text-xs text-on-surface-variant">ID: SND-404</span>
+</div>
+<h3 class="text-lg font-headline font-bold text-on-surface mb-2 group-hover:text-secondary transition-colors">Discarded Notification Ping</h3>
+<p class="font-body text-sm text-on-surface-variant mb-6 line-clamp-2">Deemed too aggressive for user comfort. High frequency oscillation spike at 0.4s.</p>
+<!-- Abstract Waveform -->
+<div class="w-full h-16 bg-surface-container-lowest border border-outline-variant/30 rounded mt-auto flex items-center justify-center overflow-hidden relative">
+<div class="absolute w-[200%] h-[2px] bg-secondary opacity-50 transform -rotate-6"></div>
+<div class="absolute w-[150%] h-[1px] bg-primary opacity-30 transform rotate-3"></div>
+<button class="absolute z-10 w-8 h-8 rounded-full bg-secondary/20 border border-secondary text-secondary flex items-center justify-center hover:bg-secondary hover:text-on-secondary transition-colors backdrop-blur-sm">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 3: Vertical Emphasis -->
+<article class="bg-surface-container border border-outline-variant/30 rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-500 group relative flex flex-col md:row-span-2">
+<div class="h-48 w-full relative bg-surface-container-lowest border-b border-outline-variant/30 flex flex-col justify-center items-center p-6" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC-5X0JyhB3itSVg7irP6oNK7lQVOHw5-54EkfBZTV1YI7nTp7njUmoM-UycWQZCeXMK0UvT2BRQtVfc10Qof9dLAMtz4N8a0tp19FocPLprTxzojvD089C0QkiVBLfuI0VGDAa3UKVhbe_Rv_OUObzWgbzApNu-ABNqxb4NFr2oRPeWYSjmKwsw5LJu360yrue9ZjqtEynW65EY9RHohYeaGkoRqUUnLKiEW8a-SmcHTFbxy3EIWg5gZCw3-KTAyd6a39k7icyhLDQ'); background-size: cover; background-position: center; background-blend-mode: overlay;">
+<div class="hidden" data-alt="Close up macro shot of an intricate circuit board bathed in harsh neon pink and cyan light. The metallic traces on the board form complex, almost geometric patterns that resemble a cityscape viewed from directly above. The lighting creates deep, moody shadows that emphasize the retro-futuristic hardware aesthetic."></div>
+<div class="absolute inset-0 bg-background/90 backdrop-blur-sm"></div>
+<div class="relative z-10 text-center">
+<span class="material-symbols-outlined text-primary text-5xl mb-4" style="font-variation-settings: 'FILL' 0; font-weight: 200;">sensors</span>
+<div class="w-full h-12 flex items-center justify-center gap-1 opacity-50 group-hover:opacity-100 transition-opacity">
+<div class="w-1 h-8 bg-primary rounded-full"></div>
+<div class="w-1 h-12 bg-primary rounded-full"></div>
+<div class="w-1 h-6 bg-primary rounded-full"></div>
+<div class="w-1 h-10 bg-primary rounded-full"></div>
+<div class="w-1 h-4 bg-primary rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<span class="font-label text-xs text-primary mb-2 block uppercase tracking-wider">Raw Telemetry</span>
+<h3 class="text-xl font-headline font-bold text-on-surface mb-3">Dial-up Handshake (Incomplete)</h3>
+<p class="font-body text-sm text-on-surface-variant mb-6">
+                                The agonizing screech of machines attempting to find common ground over copper wire. This fragment cuts off abruptly before establishing a protocol.
+                            </p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded border border-outline-variant/20 font-label text-xs text-on-surface-variant flex flex-col gap-2">
+<div class="flex justify-between"><span>Format:</span> <span class="text-on-surface">.WAV (8-bit)</span></div>
+<div class="flex justify-between"><span>Sample Rate:</span> <span class="text-on-surface">11025 Hz</span></div>
+<div class="flex justify-between"><span>Status:</span> <span class="text-error">UNRESOLVED</span></div>
+</div>
+<button class="mt-6 w-full py-3 bg-surface-container-lowest border border-primary/30 text-primary font-label text-sm hover:bg-primary/10 transition-colors flex items-center justify-center gap-2 rounded">
+<span class="material-symbols-outlined text-sm">download</span>
+                            Extract Fragment
+                        </button>
+</div>
+</article>
+<!-- Card 4: Standard -->
+<article class="bg-surface-container border border-outline-variant/30 rounded-xl overflow-hidden hover:border-secondary/50 transition-all duration-500 group relative flex flex-col">
+<div class="p-6 flex-1 flex flex-col z-10">
+<div class="mb-4">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#00ffcc] mr-2"></span>
+<span class="font-label text-xs text-secondary tracking-widest uppercase">Active Node</span>
+</div>
+<h3 class="text-lg font-headline font-bold text-on-surface mb-2 group-hover:text-secondary transition-colors">System Error Tone 4B</h3>
+<div class="flex-1"></div>
+<div class="flex items-center gap-3 mt-6 border-t border-outline-variant/30 pt-4">
+<button class="w-10 h-10 rounded bg-surface-container-lowest border border-secondary/30 text-secondary flex items-center justify-center hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+<div class="flex-1">
+<div class="h-1 w-full bg-surface-variant rounded"></div>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 5: Standard -->
+<article class="bg-surface-container border border-outline-variant/30 rounded-xl overflow-hidden hover:border-primary/50 transition-all duration-500 group relative flex flex-col">
+<div class="p-6 flex-1 flex flex-col z-10">
+<div class="mb-4">
+<span class="inline-block w-2 h-2 rounded-full bg-outline shadow-[0_0_8px_#5a5068] mr-2"></span>
+<span class="font-label text-xs text-on-surface-variant tracking-widest uppercase">Archived</span>
+</div>
+<h3 class="text-lg font-headline font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">Terminal Keystroke (Mechanical)</h3>
+<div class="flex-1"></div>
+<div class="flex items-center gap-3 mt-6 border-t border-outline-variant/30 pt-4">
+<button class="w-10 h-10 rounded bg-surface-container-lowest border border-primary/30 text-primary flex items-center justify-center hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+<div class="flex-1">
+<div class="h-1 w-full bg-surface-variant rounded"></div>
+</div>
+</div>
+</div>
+</article>
+</div>
+</main>
+</div>
+</body></html>

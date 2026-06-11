@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hall of Contributors - Scroll Museum</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#ffe0ec",
+                    "on-tertiary-container": "#fff0c0",
+                    "on-background": "#e8e0f0",
+                    "on-secondary-container": "#c0fff4",
+                    "surface": "#0f0f1a",
+                    "on-error": "#1a0000",
+                    "on-primary-fixed": "#3d0020",
+                    "primary-fixed-dim": "#ff80aa",
+                    "on-primary-fixed-variant": "#8c0038",
+                    "on-error-container": "#ffa0a0",
+                    "on-tertiary-fixed-variant": "#665200",
+                    "secondary-fixed-dim": "#00e6b8",
+                    "error": "#ff4444",
+                    "surface-container-high": "#1e1e30",
+                    "tertiary-fixed": "#fff0c0",
+                    "inverse-surface": "#e8e0f0",
+                    "tertiary-container": "#665200",
+                    "primary-container": "#b3004e",
+                    "on-surface-variant": "#a098b0",
+                    "on-primary-container": "#ffe0ec",
+                    "outline": "#5a5068",
+                    "inverse-on-surface": "#0a0a12",
+                    "error-container": "#3d0f0f",
+                    "surface-tint": "#ff2d78",
+                    "surface-bright": "#1a1a2e",
+                    "outline-variant": "#302840",
+                    "surface-container": "#141422",
+                    "primary": "#ff2d78",
+                    "surface-variant": "#1e1e30",
+                    "tertiary": "#ffe04a",
+                    "secondary-container": "#004d3d",
+                    "on-secondary": "#001a1a",
+                    "surface-container-low": "#111118",
+                    "secondary-fixed": "#c0fff4",
+                    "surface-dim": "#0f0f1a",
+                    "on-tertiary-fixed": "#1a1000",
+                    "on-tertiary": "#1a1000",
+                    "tertiary-fixed-dim": "#ffe04a",
+                    "on-secondary-fixed-variant": "#004d4d",
+                    "surface-container-highest": "#28283e",
+                    "on-primary": "#1a0010",
+                    "on-surface": "#e8e0f0",
+                    "on-secondary-fixed": "#001a1a",
+                    "surface-container-lowest": "#0a0a12",
+                    "background": "#0a0a12",
+                    "secondary": "#00ffcc",
+                    "inverse-primary": "#8c0038"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Sora", "sans-serif"],
+                    "display": ["Sora", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Space Grotesk", "monospace"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            font-family: theme('fontFamily.body');
+            /* Subtle grid texture */
+            background-image: 
+                linear-gradient(rgba(0, 255, 204, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 204, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .neon-glow-primary {
+            text-shadow: 0 0 8px theme('colors.primary');
+        }
+        
+        .neon-glow-secondary {
+            text-shadow: 0 0 8px theme('colors.secondary');
+        }
+
+        .neon-border-primary {
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+
+        .neon-border-secondary {
+            border: 1px solid rgba(0, 255, 204, 0.5);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1);
+        }
+
+        .hover-glow-button:hover {
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4);
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: theme('colors.primary');
+            opacity: 0.3;
+            animation: scan 4s linear infinite;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @keyframes scan {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+
+        /* Ambient background glow */
+        .ambient-glow {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 45, 120, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .glass-panel {
+            background: rgba(20, 20, 34, 0.6); /* surface-container */
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(90, 80, 104, 0.3); /* outline */
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen relative overflow-x-hidden">
+<div class="ambient-glow"></div>
+<div class="scan-line"></div>
+<!-- TopNavBar -->
+<nav aria-label="Main Navigation" class="bg-transparent fixed top-0 w-full z-50 bg-gradient-to-b from-background/80 to-transparent flex justify-between items-center px-8 py-6 w-full hidden md:flex">
+<div class="font-headline font-bold text-xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">
+            Scroll Museum
+        </div>
+<div class="flex items-center gap-8">
+<a class="font-label text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Gallery</a>
+<a class="font-label text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Collections</a>
+<a class="font-label text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Guestbook</a>
+<a class="font-label text-primary border-b border-primary/50 drop-shadow-[0_0_8px_rgba(255,45,120,0.5)] hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300 scale-95 transition-transform" href="#">About</a>
+</div>
+<div class="flex items-center">
+<button aria-label="Toggle Audio" class="text-on-surface-variant hover:text-secondary transition-colors duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">volume_up</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar (Mobile/Tablet) -->
+<nav aria-label="Floor Navigation" class="bg-surface/40 backdrop-blur-md fixed left-6 top-1/2 -translate-y-1/2 rounded-full py-6 border border-primary/20 shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] shadow-[0_0_20px_rgba(10,10,18,0.5)] flex flex-col gap-4 px-2 z-40 md:hidden">
+<div class="text-center mb-4 hidden">
+<span class="font-headline text-primary block text-xs">Floor Map</span>
+<span class="font-body text-[10px] text-on-surface-variant">Museum Journey</span>
+</div>
+<a class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all group relative" href="#" title="Floor 1">
+<span class="material-symbols-outlined group-hover:text-secondary transition-colors" style="font-variation-settings: 'FILL' 0;">museum</span>
+<span class="absolute left-14 opacity-0 group-hover:opacity-100 font-label text-xs uppercase tracking-widest text-secondary whitespace-nowrap transition-opacity bg-surface-container-high px-2 py-1 rounded border border-outline-variant">Floor 1</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all group relative" href="#" title="Floor 2">
+<span class="material-symbols-outlined group-hover:text-secondary transition-colors" style="font-variation-settings: 'FILL' 0;">layers</span>
+<span class="absolute left-14 opacity-0 group-hover:opacity-100 font-label text-xs uppercase tracking-widest text-secondary whitespace-nowrap transition-opacity bg-surface-container-high px-2 py-1 rounded border border-outline-variant">Floor 2</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all group relative" href="#" title="Floor 3">
+<span class="material-symbols-outlined group-hover:text-secondary transition-colors" style="font-variation-settings: 'FILL' 0;">auto_awesome</span>
+<span class="absolute left-14 opacity-0 group-hover:opacity-100 font-label text-xs uppercase tracking-widest text-secondary whitespace-nowrap transition-opacity bg-surface-container-high px-2 py-1 rounded border border-outline-variant">Floor 3</span>
+</a>
+<a class="flex items-center justify-center bg-primary text-on-primary rounded-full w-10 h-10 drop-shadow-[0_0_12px_rgba(255,45,120,0.6)] hover:bg-surface-variant/50 transition-all scale-110 group relative" href="#" title="Zenith">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="absolute left-14 opacity-0 group-hover:opacity-100 font-label text-xs uppercase tracking-widest text-primary whitespace-nowrap transition-opacity bg-surface-container-high px-2 py-1 rounded border border-primary/30">Zenith</span>
+</a>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-32 pb-24 px-6 md:px-16 lg:px-24 max-w-screen-2xl mx-auto relative z-10">
+<!-- Header Section -->
+<header class="mb-16 text-center md:text-left relative">
+<div class="absolute -left-8 top-4 w-1 h-24 bg-primary neon-glow-primary hidden md:block"></div>
+<h1 class="font-headline font-bold text-4xl md:text-6xl text-on-surface mb-4 uppercase tracking-wider relative inline-block">
+                Hall of Contributors
+                <span class="absolute -bottom-2 left-0 w-1/3 h-1 bg-secondary shadow-[0_0_8px_rgba(0,255,204,0.8)]"></span>
+</h1>
+<p class="font-body text-on-surface-variant text-lg md:text-xl max-w-2xl mt-6 leading-relaxed">
+                The digital archaeologists, flux architects, and void engineers who constructed the museum's infrastructure across the semantic web.
+            </p>
+</header>
+<!-- Bento Grid Contributors -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
+<!-- Contributor Card 1 (Large/Featured) -->
+<article class="glass-panel rounded-xl overflow-hidden flex flex-col group hover:-translate-y-1 transition-transform duration-300 md:col-span-2 md:row-span-2 neon-border-primary relative">
+<div class="absolute top-4 right-4 z-20 bg-surface/80 backdrop-blur px-3 py-1 rounded-full border border-primary/30 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(255,45,120,0.8)] animate-pulse"></span>
+<span class="font-label text-xs text-primary uppercase tracking-widest">Lead</span>
+</div>
+<div class="h-64 md:h-80 w-full relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent z-10"></div>
+<img alt="A cinematic portrait of a female digital architect with neon rim lighting in a dark cyberpunk environment." class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 mix-blend-luminosity group-hover:mix-blend-normal" data-alt="A striking portrait of a female digital architect in a dark, cyberpunk-inspired environment. She is illuminated by cool cyan and hot pink neon rim lighting that catches the edges of her features. The background is a moody, deep black abyss with subtle geometric grid patterns barely visible. The aesthetic is highly futuristic, emphasizing a sophisticated retro-futurism with deep shadows and glowing electric accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3gscOdN3gmw8NWtDVRYEHUw-f52Ej-SEN4KcNzUfY9K0FoA7kTOVpA2oSKteh3SZXgxHNJ5mPWPk4y2TvXKUH9glfYgOrbER1cQmH1ttfep0CoPI4a1jRegbHQzjaLBLbNodK2GpF0mSHxwUiyhJOEfrGCVaQgKyxBcRhZ2nSnoYDCkvLoCRJR6GRhkM3_qhAeLeFmKk3RSu7SQgDSTYu9cUJRkEnxk9D0vs9iZ3VftVAmA-pRH-QJsfI8hxYVsABS9NOF8yggLU1"/>
+</div>
+<div class="p-6 md:p-8 flex-grow flex flex-col justify-end relative z-20 bg-surface-container">
+<div class="mb-4">
+<h2 class="font-headline font-bold text-2xl text-on-surface group-hover:text-primary transition-colors">Nova Kinsey</h2>
+<p class="font-label text-sm text-secondary tracking-widest uppercase mt-1">Flux Architect</p>
+</div>
+<p class="font-body text-sm text-on-surface-variant mb-6 line-clamp-3">
+                        Pioneered the volatile memory stabilization algorithms that keep the Zenith floor suspended in the digital ether. Specializes in non-Euclidean data structures.
+                    </p>
+<div class="flex items-center gap-4 mt-auto">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">link</span>
+</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined">code</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Contributor Card 2 -->
+<article class="glass-panel rounded-xl overflow-hidden flex flex-col group hover:-translate-y-1 transition-transform duration-300 border border-outline-variant/30 hover:border-secondary/50">
+<div class="h-48 w-full relative overflow-hidden bg-surface-container-lowest">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent z-10"></div>
+<img alt="A cinematic portrait of a male data archaeologist with neon lighting." class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-70 grayscale group-hover:grayscale-0" data-alt="A moody cinematic portrait of a male data archaeologist bathed in cool cyan neon light against a pitch-black background. His expression is focused and technical. The lighting highlights sharp contours and creates a stark, high-contrast cyberpunk aesthetic. Subtle digital artifacts and glowing particles faintly illuminate the dark void around him, emphasizing the electric nightscape theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp1-uUQklH3aXpIsCrSr9Mm-A6Dngu049JwLAJw76vmOpbMa9ZkvcuUAS3XKi-CBTaQ4sGSHu_g2tkCymhzFV4Uz63XKWY4F5iVx_SccUi0WPp9W_r8FLaPSrdWIWGz-SLDdkZD0OYs8dcYdSqC_OJBfM_qYf1eksFQ_ZL4E9sGYh5d8Vdri0gD17usFQOOIHV1BxFlGbdaFAQUMVGemWYWgyBR7D4efY54h8rBYiKT4soUW2WLSU_sjNzipvQIbtBmIJIryAirpzi"/>
+</div>
+<div class="p-5 flex-grow flex flex-col bg-surface-container">
+<h2 class="font-headline font-bold text-lg text-on-surface">Elias Thorne</h2>
+<p class="font-label text-xs text-secondary tracking-widest uppercase mt-1 mb-3">Data Archaeologist</p>
+<div class="flex items-center gap-3 mt-auto pt-4 border-t border-outline-variant/50">
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined text-sm">terminal</span></a>
+</div>
+</div>
+</article>
+<!-- Contributor Card 3 -->
+<article class="glass-panel rounded-xl overflow-hidden flex flex-col group hover:-translate-y-1 transition-transform duration-300 border border-outline-variant/30 hover:border-secondary/50">
+<div class="h-48 w-full relative overflow-hidden bg-surface-container-lowest">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent z-10"></div>
+<img alt="Portrait of a female void engineer in cyberpunk style." class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-70 grayscale group-hover:grayscale-0" data-alt="A striking cyberpunk-style portrait of a female void engineer looking directly at the camera. She is lit by a soft, warm neon yellow light that cuts through the deep, shadowy background. The environment feels technical and isolated, characterized by deep blacks and subtle glowing cyan geometric lines in the periphery. The overall mood is intense, futuristic, and highly stylized." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkc3fNSnBA55Gd-6HQ-h9uAqrfR5SSN_WiQdTb210aBOZ3svnE_p2aJMlbrz49O4HNVFEoH4NYP4tBnuq-HcsGvmsn4fuP_eIhCyIKUCvhcJp_po6oR5T7ajRRykPZC7MgF3tA9azqDqTxgF7rvTCNRTcYLXIhG3cMnLT2sC5vgKjhTzgc0KfCXNy4N_vZt1ZlGaTZZq3P1CWozh_FnoLXl5KWfOtIrStbUuYUeeIHSxrFBzwZrrDSisCl4GfRMurRDNZAaquJa-kL"/>
+</div>
+<div class="p-5 flex-grow flex flex-col bg-surface-container">
+<h2 class="font-headline font-bold text-lg text-on-surface">Aria Vance</h2>
+<p class="font-label text-xs text-secondary tracking-widest uppercase mt-1 mb-3">Void Engineer</p>
+<div class="flex items-center gap-3 mt-auto pt-4 border-t border-outline-variant/50">
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined text-sm">api</span></a>
+</div>
+</div>
+</article>
+<!-- Contributor Card 4 (Abstract Role) -->
+<article class="glass-panel rounded-xl overflow-hidden flex flex-col group hover:-translate-y-1 transition-transform duration-300 border border-outline-variant/30 hover:border-tertiary/50">
+<div class="h-48 w-full relative overflow-hidden bg-surface-container-lowest flex items-center justify-center">
+<div class="absolute inset-0 bg-gradient-to-br from-surface-container to-background z-10"></div>
+<span class="material-symbols-outlined text-6xl text-tertiary opacity-30 group-hover:opacity-80 transition-opacity z-20 neon-glow-secondary" style="font-variation-settings: 'FILL' 1;">memory</span>
+</div>
+<div class="p-5 flex-grow flex flex-col bg-surface-container relative">
+<div class="absolute top-0 right-0 w-8 h-8 bg-gradient-to-bl from-tertiary/20 to-transparent"></div>
+<h2 class="font-headline font-bold text-lg text-on-surface">Cipher-9</h2>
+<p class="font-label text-xs text-tertiary tracking-widest uppercase mt-1 mb-3">Protocol Sentinel</p>
+<div class="flex items-center gap-3 mt-auto pt-4 border-t border-outline-variant/50">
+<a class="text-on-surface-variant hover:text-tertiary transition-colors" href="#"><span class="material-symbols-outlined text-sm">lock</span></a>
+</div>
+</div>
+</article>
+<!-- Join CTA Card -->
+<article class="glass-panel rounded-xl overflow-hidden flex flex-col justify-center items-center text-center p-8 border border-dashed border-primary/30 hover:bg-surface-variant/30 transition-colors cursor-pointer group">
+<div class="w-16 h-16 rounded-full border-2 border-primary flex items-center justify-center mb-4 group-hover:shadow-[0_0_16px_rgba(255,45,120,0.4)] transition-shadow">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">add</span>
+</div>
+<h3 class="font-headline font-bold text-xl text-on-surface mb-2">Contribute Code</h3>
+<p class="font-body text-sm text-on-surface-variant">Access the museum's open APIs and submit architectural proposals.</p>
+</article>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/20 w-full py-12 relative z-20">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 max-w-7xl mx-auto">
+<div class="font-headline font-bold text-on-surface mb-6 md:mb-0">
+                Scroll Museum
+            </div>
+<div class="flex gap-8 mb-6 md:mb-0">
+<a class="font-label text-xs text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Curator Mode</a>
+<a class="font-label text-xs text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Privacy</a>
+<a class="font-label text-xs text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Terms</a>
+</div>
+<div class="font-body text-sm text-on-surface-variant">
+                © 2024 Scroll Museum. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

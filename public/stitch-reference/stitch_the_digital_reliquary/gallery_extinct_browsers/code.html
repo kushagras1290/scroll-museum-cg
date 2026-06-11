@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Archive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;900&amp;family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#3d0020",
+                    "on-tertiary-container": "#fff0c0",
+                    "on-secondary-container": "#c0fff4",
+                    "secondary-container": "#004d3d",
+                    "primary-fixed-dim": "#ff80aa",
+                    "primary-container": "#b3004e",
+                    "outline": "#5a5068",
+                    "surface-container-low": "#111118",
+                    "tertiary-fixed": "#fff0c0",
+                    "surface-tint": "#ff2d78",
+                    "surface-container-high": "#1e1e30",
+                    "on-secondary": "#001a1a",
+                    "on-primary-fixed-variant": "#8c0038",
+                    "secondary": "#00ffcc",
+                    "surface-container-lowest": "#0a0a12",
+                    "on-surface-variant": "#a098b0",
+                    "secondary-fixed": "#c0fff4",
+                    "inverse-primary": "#8c0038",
+                    "surface-variant": "#1e1e30",
+                    "surface-container": "#141422",
+                    "on-surface": "#e8e0f0",
+                    "on-tertiary": "#1a1000",
+                    "tertiary": "#ffe04a",
+                    "inverse-on-surface": "#0a0a12",
+                    "tertiary-container": "#665200",
+                    "on-error": "#1a0000",
+                    "background": "#0a0a12",
+                    "surface-bright": "#1a1a2e",
+                    "on-background": "#e8e0f0",
+                    "secondary-fixed-dim": "#00e6b8",
+                    "primary": "#ff2d78",
+                    "on-primary-container": "#ffe0ec",
+                    "on-error-container": "#ffa0a0",
+                    "primary-fixed": "#ffe0ec",
+                    "on-tertiary-fixed-variant": "#665200",
+                    "inverse-surface": "#e8e0f0",
+                    "surface-dim": "#0f0f1a",
+                    "error-container": "#3d0f0f",
+                    "on-secondary-fixed-variant": "#004d4d",
+                    "tertiary-fixed-dim": "#ffe04a",
+                    "surface-container-highest": "#28283e",
+                    "error": "#ff4444",
+                    "on-primary": "#1a0010",
+                    "outline-variant": "#302840",
+                    "on-tertiary-fixed": "#1a1000",
+                    "on-secondary-fixed": "#001a1a",
+                    "surface": "#0f0f1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Sora", "sans-serif"],
+                    "display": ["Sora", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Space Grotesk", "monospace"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .neon-glow-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-glow-secondary { text-shadow: 0 0 8px currentColor; }
+        .neon-glow-tertiary { text-shadow: 0 0 8px currentColor; }
+        .btn-glow:hover { box-shadow: 0 0 16px rgba(255, 45, 120, 0.4); }
+        .card-glow { border: 1px solid rgba(255, 45, 120, 0.3); box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.05); }
+        .card-glow:hover { border: 1px solid rgba(255, 45, 120, 0.5); box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1); }
+        .scanline {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen scanline selection:bg-primary/30 selection:text-primary">
+<!-- TopNavBar Component -->
+<nav class="fixed top-0 w-full bg-surface-container/80 backdrop-blur-md border-b border-primary/30 shadow-[0_4px_20px_rgba(255,45,120,0.1)] shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] flex justify-between items-center px-8 h-20 z-50">
+<div class="font-display font-black text-2xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">
+            SCROLL_MUSEUM
+        </div>
+<div class="hidden md:flex gap-8 items-center font-headline font-bold uppercase tracking-widest text-sm">
+<a class="text-primary drop-shadow-[0_0_8px_currentColor] border-b-2 border-primary pb-1 active:scale-95 transition-transform" href="#">ARCHIVE</a>
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300 active:scale-95" href="#">TIMELINE</a>
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300 active:scale-95" href="#">CITADEL</a>
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300 active:scale-95" href="#">DECRYPT</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/50">search</span>
+<input class="bg-surface-container-high border-b border-primary/30 focus:border-primary/80 focus:ring-0 text-sm font-label pl-10 pr-4 py-2 w-48 transition-all focus:w-64 focus:shadow-[inset_0_-2px_8px_rgba(255,45,120,0.2)] placeholder:text-on-surface-variant/30" placeholder="Search records..." type="text"/>
+</div>
+<button class="bg-surface-container-high border border-primary/50 text-primary font-headline font-bold text-xs uppercase tracking-widest px-6 py-2 btn-glow transition-all">
+                ACCESS_PORTAL
+            </button>
+</div>
+</nav>
+<!-- SideNavBar (Mobile Bottom Nav representation for completeness, but requested layout is primarily desktop-focused bento grid) -->
+<!-- Suppressed on desktop, visible on mobile -->
+<div class="md:hidden fixed bottom-0 w-full bg-surface-container-low/95 backdrop-blur-xl border-t border-secondary/20 shadow-[0_-4px_24px_rgba(0,255,204,0.05)] z-50 pb-safe">
+<div class="flex justify-around items-center h-16 px-4 font-label uppercase text-[10px] tracking-tighter">
+<a class="flex flex-col items-center gap-1 text-secondary drop-shadow-[0_0_8px_currentColor]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span>ARCHIVE</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant/60 hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined">timeline</span>
+<span>TIMELINE</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant/60 hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span>DECRYPT</span>
+</a>
+</div>
+</div>
+<!-- Main Content -->
+<main class="pt-28 pb-20 px-4 md:px-8 max-w-7xl mx-auto">
+<header class="mb-12 border-l-4 border-primary pl-6">
+<h1 class="font-display font-black text-4xl md:text-6xl text-on-background tracking-tight mb-2">
+                EXTINCT <span class="text-primary neon-glow-primary">BROWSERS</span>
+</h1>
+<p class="font-label text-secondary neon-glow-secondary tracking-widest uppercase text-sm md:text-base">
+                Specimen Gallery // Pre-Web3 Era Archives
+            </p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[minmax(200px,auto)]">
+<!-- Netscape Specimen -->
+<article class="col-span-1 md:col-span-8 bg-surface-container card-glow rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-secondary">explore</span>
+</div>
+<div class="flex flex-col md:flex-row gap-6 h-full z-10 relative">
+<div class="w-full md:w-1/3 aspect-square bg-surface-container-lowest border border-outline-variant/30 rounded-lg flex items-center justify-center p-4 relative overflow-hidden">
+<img alt="Abstract rendering of a ship's wheel against a starry digital void" class="object-cover w-full h-full opacity-60 mix-blend-screen filter grayscale contrast-150 group-hover:grayscale-0 transition-all duration-500" data-alt="A highly stylized, 3D render of a vintage maritime ship's wheel floating in a dark, neon-lit digital space. The wheel is illuminated by harsh cyan and magenta rim lighting, representing the collision of old exploration motifs with early internet cyber-culture. Deep black background with subtle, glowing grid lines. The mood is nostalgic yet distinctly cyberpunk and digital." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9f0TgnO7f7Ac74MKX-HcwEbaOX7QeXMsUFxhbcI9oY65v53tfUcAgX3K2oQw7r2TRfj8V_2wSCC8sOZEW5MSYiW9lZLnwqNr_6NlmClrVBXAb2NO7dyt-z6umAcwhQ6xyqIrB30usP-SlCWXDDWQQZkz2urOXWu_7Nk_oa8XUnd1UQtKA0Jc93f8DOoosjMRdK-GDGpFbEi-wcSxtBl8V35V8PFMVViY2XOY0H2wrXYAZsuFnLzAssygCqQGynDjZBKUhfpqgb4cQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+</div>
+<div class="w-full md:w-2/3 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-primary/20 text-primary font-label text-xs px-2 py-1 border border-primary/30 rounded">SPECIMEN-01</span>
+<h2 class="font-headline font-bold text-2xl tracking-wide">Netscape Navigator</h2>
+</div>
+<p class="text-on-surface-variant font-body text-sm leading-relaxed mb-4">
+                                The pioneer of the commercial web. Once holding a 90% market share, it introduced JavaScript and cookies, shaping the foundational architecture of modern digital interaction before succumbing to the First Browser War.
+                            </p>
+</div>
+<div class="bg-surface-container-low border border-secondary/20 rounded p-4">
+<h3 class="font-label text-secondary text-xs uppercase tracking-widest mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">terminal</span> Compatibility Log
+                            </h3>
+<ul class="font-label text-[11px] text-on-surface-variant space-y-1 font-mono">
+<li class="flex justify-between border-b border-outline-variant/20 pb-1"><span>v1.0 (1994)</span> <span class="text-tertiary">STABLE</span></li>
+<li class="flex justify-between border-b border-outline-variant/20 pb-1"><span>v3.0 (1996)</span> <span class="text-secondary">PEAK_ADOPTION</span></li>
+<li class="flex justify-between pt-1"><span>v4.0 (1997)</span> <span class="text-error">FATAL_BLOAT</span></li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+<!-- Mosaic Specimen (Smaller Card) -->
+<article class="col-span-1 md:col-span-4 bg-surface-container card-glow rounded-xl p-6 flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="bg-tertiary/10 text-tertiary font-label text-xs px-2 py-1 border border-tertiary/30 rounded">SPECIMEN-00</span>
+<span class="material-symbols-outlined text-on-surface-variant/50 group-hover:text-tertiary transition-colors">museum</span>
+</div>
+<h2 class="font-headline font-bold text-xl mb-2">NCSA Mosaic</h2>
+<p class="text-on-surface-variant font-body text-sm mb-4">
+                        The ancestor. The first to display images inline with text, transforming the web from a terminal into a visual medium.
+                    </p>
+</div>
+<div class="relative h-32 bg-surface-container-lowest border border-outline-variant/30 rounded-lg overflow-hidden flex items-center justify-center group-hover:border-tertiary/40 transition-colors">
+<img alt="Retro computer monitor displaying code" class="object-cover w-full h-full opacity-40 mix-blend-luminosity" data-alt="A macro shot of an ancient CRT monitor displaying glowing green text and a crude pixelated globe icon. The screen has pronounced scanlines and a slight convex curve. The lighting is dark, moody, and focused entirely on the phosphor glow of the screen, creating an oppressive but fascinating retro-hacker aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiSNe02TdCBF9Xu_QS65hhKSnX_Lrqq7flYiK094Hlbs79HEk9ND1r5Cfta2nUjcSWLFkzr0Vw7G0bSODsBrkPGsBLam6NAo0l-MlDUkDoS9RTazYuDuuaWYiGslfLvXId2BD0YrQV_EKDjr40uwMTneZM4_gWoOb-52777Cga1RGvzVcUJ-7yK_Vjzsd9ekB1ubpCOpRq941Wu1w98IuuvdjkGvWu9qRW7HLl1xfXMreZH9Qk6IFDQOlws-UjxO0Iq4rrJ9E2eR_h"/>
+<div class="absolute bottom-2 left-2 bg-background/80 backdrop-blur px-2 py-1 text-[10px] font-label text-on-surface">INIT: 1993</div>
+</div>
+</article>
+<!-- Early IE Specimen -->
+<article class="col-span-1 md:col-span-6 bg-surface-container card-glow rounded-xl p-6 flex flex-col">
+<div class="flex items-center gap-3 mb-4">
+<span class="bg-primary/20 text-primary font-label text-xs px-2 py-1 border border-primary/30 rounded">SPECIMEN-02</span>
+<h2 class="font-headline font-bold text-xl">Internet Explorer (v1-v6)</h2>
+</div>
+<div class="flex-grow flex flex-col md:flex-row gap-4">
+<div class="w-full md:w-1/2 flex flex-col justify-between">
+<p class="text-on-surface-variant font-body text-sm mb-4">
+                            The monopolist. Bundled with the OS, it crushed competitors but eventually stagnated, leaving a legacy of non-standard CSS and traumatic developer memories.
+                        </p>
+<div class="bg-surface-container-highest p-3 rounded border-l-2 border-error">
+<p class="font-label text-xs text-error mb-1">WARNING:</p>
+<p class="text-[10px] text-on-surface-variant font-mono">Box model inconsistencies detected. Active-X vulnerabilities present in archived state.</p>
+</div>
+</div>
+<div class="w-full md:w-1/2 h-full min-h-[150px] bg-surface-container-lowest border border-outline-variant/30 rounded-lg relative overflow-hidden">
+<div class="absolute inset-0 flex items-center justify-center flex-col opacity-30">
+<span class="material-symbols-outlined text-6xl text-secondary mb-2">public</span>
+<span class="font-display font-bold text-xl tracking-widest text-on-surface">IE4_OR_DIE</span>
+</div>
+<!-- Decorative glitch overlay -->
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+')] opacity-20"></div>
+</div>
+</div>
+</article>
+<!-- Data Visualizer / Placeholder for animation -->
+<article class="col-span-1 md:col-span-6 bg-surface-container card-glow rounded-xl p-6 flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline font-bold text-lg text-secondary">MARKET_SHARE_DECAY.DAT</h2>
+<span class="material-symbols-outlined text-secondary">monitoring</span>
+</div>
+<div class="flex-grow bg-surface-container-lowest border border-outline-variant/20 rounded-lg relative overflow-hidden min-h-[200px] flex items-center justify-center">
+<p class="font-label text-on-surface-variant/40 text-xs">AWAITING_TELEMETRY_DATA</p>
+<!-- In a real scenario with animation data, this would be: <webgl-shader src="{{DATA:ANIMATION:ANIMATION_1}}" class="absolute inset-0 w-full h-full"></webgl-shader> -->
+<!-- Decorative UI elements -->
+<div class="absolute bottom-0 left-0 w-full h-1 bg-surface-container-high">
+<div class="h-full bg-primary/50 w-1/3"></div>
+</div>
+</div>
+</article>
+</div>
+</main>
+<!-- Footer Component -->
+<footer class="bg-surface-container-lowest w-full py-8 border-t border-outline-variant/10 flex flex-col items-center gap-4 mt-auto">
+<div class="flex gap-6 font-label text-[10px] tracking-widest uppercase opacity-50">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">PROTOCOLS</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">ENCRYPTION_KEY</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">SUPPORT</a>
+</div>
+<p class="font-label text-[10px] tracking-widest uppercase opacity-50 text-on-surface-variant">
+            © 2077 NEON_TOKYO_ARCHIVE // ALL RIGHTS RESERVED
+        </p>
+</footer>
+</body></html>

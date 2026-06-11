@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Archival Search</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#001a1a",
+                        "surface-variant": "#1e1e30",
+                        "tertiary-fixed-dim": "#ffe04a",
+                        "surface-container-low": "#111118",
+                        "surface-container-lowest": "#0a0a12",
+                        "surface-bright": "#1a1a2e",
+                        "secondary-container": "#004d3d",
+                        "on-tertiary": "#1a1000",
+                        "on-error": "#1a0000",
+                        "on-primary-fixed-variant": "#8c0038",
+                        "tertiary-fixed": "#fff0c0",
+                        "tertiary-container": "#665200",
+                        "on-background": "#e8e0f0",
+                        "tertiary": "#ffe04a",
+                        "error-container": "#3d0f0f",
+                        "surface-container": "#141422",
+                        "on-primary": "#1a0010",
+                        "on-secondary-container": "#c0fff4",
+                        "inverse-on-surface": "#0a0a12",
+                        "error": "#ff4444",
+                        "on-tertiary-fixed": "#1a1000",
+                        "on-secondary": "#001a1a",
+                        "primary": "#ff2d78",
+                        "outline": "#5a5068",
+                        "inverse-primary": "#8c0038",
+                        "primary-fixed-dim": "#ff80aa",
+                        "surface-container-high": "#1e1e30",
+                        "surface": "#0f0f1a",
+                        "inverse-surface": "#e8e0f0",
+                        "primary-container": "#b3004e",
+                        "background": "#0a0a12",
+                        "secondary-fixed-dim": "#00e6b8",
+                        "surface-container-highest": "#28283e",
+                        "outline-variant": "#302840",
+                        "on-primary-container": "#ffe0ec",
+                        "on-surface-variant": "#a098b0",
+                        "on-surface": "#e8e0f0",
+                        "surface-tint": "#ff2d78",
+                        "on-tertiary-fixed-variant": "#665200",
+                        "secondary-fixed": "#c0fff4",
+                        "secondary": "#00ffcc",
+                        "on-tertiary-container": "#fff0c0",
+                        "primary-fixed": "#ffe0ec",
+                        "on-secondary-fixed-variant": "#004d4d",
+                        "on-primary-fixed": "#3d0020",
+                        "on-error-container": "#ffa0a0",
+                        "surface-dim": "#0f0f1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Sora"],
+                        "display": ["Sora"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .neon-text-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-glow-primary { box-shadow: 0 0 16px rgba(255, 45, 120, 0.4); }
+        .neon-border-primary { 
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+        
+        .neon-text-secondary { text-shadow: 0 0 8px currentColor; }
+        .neon-border-secondary {
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.05);
+        }
+
+        .glitch-hover:hover {
+            animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: #00ffcc;
+            text-shadow: 0 0 8px #00ffcc;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+
+        .scanline-bg {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+        }
+        
+        .glass-panel {
+            background: rgba(30, 30, 48, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(90, 80, 104, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen overflow-x-hidden scanline-bg relative">
+<!-- Background Decorative Element -->
+<div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+<div class="absolute top-1/4 left-1/4 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-secondary/5 rounded-full blur-[100px]"></div>
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LCAyNTUsIDI1NSwgMC4wNSkiLz48L3N2Zz4=')] [mask-image:linear-gradient(to_bottom,transparent,black)] pointer-events-none"></div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 flex justify-between items-center h-16 px-8 transition-all duration-300 ease-in-out">
+<div class="hidden">Scroll Museum</div>
+<div class="flex-1 flex items-center justify-start ml-4 md:ml-0">
+<div class="relative w-full max-w-md group focus-within:ring-1 focus-within:ring-secondary/50 rounded-DEFAULT">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-secondary group-focus-within:neon-text-secondary transition-colors text-xl">search</span>
+<input class="w-full bg-surface-container-high border border-outline-variant rounded-DEFAULT py-2 pl-10 pr-4 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-0 placeholder:text-on-surface-variant font-body" placeholder="Quick search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary hover:neon-text-secondary transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary hover:neon-text-secondary transition-all">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar (Hidden on Mobile) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.05)] py-6 z-40">
+<div class="px-6 mb-8 flex flex-col gap-1">
+<h1 class="text-xl font-headline font-bold tracking-wider text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">Scroll Museum</h1>
+<span class="text-xs font-label text-on-surface-variant uppercase tracking-widest">Curator Portal</span>
+</div>
+<div class="flex-1 flex flex-col gap-2 mt-4">
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 font-label text-sm mx-2 rounded-DEFAULT group" href="#">
+<span class="material-symbols-outlined group-hover:neon-text-secondary">dashboard</span>
+<span class="group-hover:glitch-hover">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 font-label text-sm mx-2 rounded-DEFAULT group" href="#">
+<span class="material-symbols-outlined group-hover:neon-text-secondary">museum</span>
+<span class="group-hover:glitch-hover">Exhibits</span>
+</a>
+<!-- Active Match: "Collections" loosely fits "Database/Archival Search" -->
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 border-r-2 border-primary shadow-[0_0_15px_rgba(255,45,120,0.3)] font-label text-sm mx-2 rounded-DEFAULT group" href="#">
+<span class="material-symbols-outlined neon-text-primary">collections_bookmark</span>
+<span class="font-bold tracking-wide">Collections</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 font-label text-sm mx-2 rounded-DEFAULT group" href="#">
+<span class="material-symbols-outlined group-hover:neon-text-secondary">menu_book</span>
+<span class="group-hover:glitch-hover">Guestbook</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50 font-label text-sm mx-2 rounded-DEFAULT group" href="#">
+<span class="material-symbols-outlined group-hover:neon-text-secondary">settings</span>
+<span class="group-hover:glitch-hover">Settings</span>
+</a>
+</div>
+<div class="px-4 mt-auto">
+<button class="w-full py-3 bg-surface-container-high border border-outline-variant text-primary font-label text-sm tracking-wider uppercase flex items-center justify-center gap-2 hover:neon-border-primary hover:neon-glow-primary hover:text-white transition-all duration-300 rounded-DEFAULT">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Exhibit
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-12 px-6 md:ml-64 min-h-screen flex flex-col relative z-10">
+<!-- Search Header Section -->
+<section class="max-w-4xl mx-auto w-full mb-12 flex flex-col items-center text-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high border border-outline-variant/50 rounded-DEFAULT mb-6">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse shadow-[0_0_8px_#00ffcc]"></div>
+<span class="font-label text-xs text-secondary uppercase tracking-widest">Archival Database Online</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-headline font-bold text-on-surface mb-4">Deep Archive Query</h2>
+<p class="text-on-surface-variant font-body max-w-2xl mb-10">Access decentralized exhibits, raw data packets, and fragmented historical logs from the museum mainframe.</p>
+<!-- Giant Search Input -->
+<div class="w-full relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary opacity-20 group-hover:opacity-40 blur transition duration-500 rounded-lg"></div>
+<div class="relative flex items-center w-full bg-surface-container border-b-2 border-outline focus-within:border-primary transition-colors duration-300 rounded-t-lg">
+<span class="material-symbols-outlined text-3xl ml-6 text-on-surface-variant group-focus-within:text-primary group-focus-within:neon-text-primary transition-colors">travel_explore</span>
+<input class="w-full bg-transparent border-none py-6 px-6 text-xl text-on-surface font-label placeholder:text-on-surface-variant/50 focus:ring-0 focus:outline-none" placeholder="Enter hash, artifact ID, or semantic query..." type="text" value="NEO-TOKYO_ARTIFACTS_*"/>
+<button class="mr-4 px-6 py-2 bg-surface-container-high text-primary font-label text-sm uppercase tracking-wider hover:bg-primary hover:text-on-primary transition-colors duration-300 rounded-DEFAULT border border-primary/30">
+                        Execute
+                    </button>
+</div>
+</div>
+<!-- Search Suggestions -->
+<div class="flex flex-wrap justify-center gap-3 mt-6">
+<span class="text-xs font-label text-on-surface-variant uppercase tracking-widest mr-2 py-1">Suggestions:</span>
+<button class="px-3 py-1 text-xs font-label text-on-surface bg-surface-container-high border border-outline-variant hover:border-secondary hover:text-secondary hover:neon-text-secondary transition-all rounded-DEFAULT">/SYS_LOGS_2084</button>
+<button class="px-3 py-1 text-xs font-label text-on-surface bg-surface-container-high border border-outline-variant hover:border-secondary hover:text-secondary hover:neon-text-secondary transition-all rounded-DEFAULT">CYBERNETIC_IMPLANTS</button>
+<button class="px-3 py-1 text-xs font-label text-on-surface bg-surface-container-high border border-outline-variant hover:border-secondary hover:text-secondary hover:neon-text-secondary transition-all rounded-DEFAULT">VOID_MATTER_SAMPLES</button>
+</div>
+</section>
+<!-- Results Section (Bento/List Hybrid) -->
+<section class="max-w-5xl mx-auto w-full">
+<div class="flex justify-between items-end mb-6 border-b border-outline-variant/30 pb-2">
+<h3 class="font-headline font-bold text-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">terminal</span>
+                    Query Results <span class="text-on-surface-variant text-sm font-body font-normal ml-2">(14 fragments found)</span>
+</h3>
+<div class="flex gap-4">
+<button class="text-on-surface-variant hover:text-secondary text-sm font-label flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filter
+                    </button>
+<button class="text-on-surface-variant hover:text-secondary text-sm font-label flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-sm">sort</span> Sort: Relevance
+                    </button>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Data Packet 1 -->
+<div class="glass-panel rounded-lg p-5 flex flex-col md:flex-row gap-6 items-start md:items-center hover:neon-border-secondary transition-all duration-300 group cursor-pointer relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary opacity-0 group-hover:opacity-100 transition-opacity shadow-[0_0_8px_#00ffcc]"></div>
+<!-- Visual Thumb -->
+<div class="w-full md:w-32 h-24 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT flex items-center justify-center shrink-0 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary group-hover:neon-text-primary transition-colors z-10">memory</span>
+<!-- Abstract scanline overlay for image -->
+<div class="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.5)_50%)] bg-[length:100%_4px] opacity-20 pointer-events-none"></div>
+</div>
+<!-- Meta & Content -->
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-3 mb-1">
+<span class="px-2 py-0.5 text-[10px] font-label font-bold uppercase tracking-widest bg-primary/20 text-primary border border-primary/30 rounded-DEFAULT">High Security</span>
+<span class="text-xs font-label text-secondary opacity-80">TS: 2084.11.04_23:14</span>
+</div>
+<h4 class="text-xl font-headline font-bold text-on-surface truncate group-hover:glitch-hover mb-2">Neon-Synapse Interface Blueprint V4</h4>
+<p class="text-sm text-on-surface-variant line-clamp-2 font-body">Recovered schematic detailing the neural pathways required for seamless cybernetic integration. Contains anomalies in sector 7.</p>
+</div>
+<!-- Tech Stats -->
+<div class="flex md:flex-col gap-4 md:gap-2 shrink-0 bg-surface-container-lowest p-3 rounded-DEFAULT border border-outline-variant/50 w-full md:w-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-on-surface-variant">tag</span>
+<span class="font-label text-xs text-on-surface font-mono">0x7F8B9C...</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-on-surface-variant">data_usage</span>
+<span class="font-label text-xs text-on-surface">4.2 TB</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-on-surface-variant">folder_zip</span>
+<span class="font-label text-xs text-on-surface">Encrypted</span>
+</div>
+</div>
+</div>
+<!-- Data Packet 2 -->
+<div class="glass-panel rounded-lg p-5 flex flex-col md:flex-row gap-6 items-start md:items-center hover:neon-border-secondary transition-all duration-300 group cursor-pointer relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary opacity-0 group-hover:opacity-100 transition-opacity shadow-[0_0_8px_#00ffcc]"></div>
+<div class="w-full md:w-32 h-24 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT flex items-center justify-center shrink-0 relative overflow-hidden">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-tertiary group-hover:neon-text-secondary transition-colors z-10">audio_file</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-3 mb-1">
+<span class="px-2 py-0.5 text-[10px] font-label font-bold uppercase tracking-widest bg-tertiary/10 text-tertiary border border-tertiary/30 rounded-DEFAULT">Fragmented</span>
+<span class="text-xs font-label text-secondary opacity-80">TS: 2042.02.18_09:00</span>
+</div>
+<h4 class="text-xl font-headline font-bold text-on-surface truncate group-hover:glitch-hover mb-2">Cityscape Ambient Noise_RAW</h4>
+<p class="text-sm text-on-surface-variant line-clamp-2 font-body">Unfiltered audio capture from the lower levels of Sector 4. High levels of magnetic interference detected.</p>
+</div>
+<div class="flex md:flex-col gap-4 md:gap-2 shrink-0 bg-surface-container-lowest p-3 rounded-DEFAULT border border-outline-variant/50 w-full md:w-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-on-surface-variant">tag</span>
+<span class="font-label text-xs text-on-surface font-mono">0x1A2B3C...</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-on-surface-variant">data_usage</span>
+<span class="font-label text-xs text-on-surface">850 MB</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-on-surface-variant">public</span>
+<span class="font-label text-xs text-on-surface">Public Auth</span>
+</div>
+</div>
+</div>
+<!-- Data Packet 3 -->
+<div class="glass-panel rounded-lg p-5 flex flex-col md:flex-row gap-6 items-start md:items-center hover:neon-border-secondary transition-all duration-300 group cursor-pointer relative overflow-hidden opacity-70">
+<div class="absolute inset-0 bg-surface-container-highest/20 z-20 pointer-events-none mix-blend-color-burn"></div>
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-full md:w-32 h-24 bg-surface-container-lowest border border-error/30 rounded-DEFAULT flex items-center justify-center shrink-0 relative overflow-hidden">
+<span class="material-symbols-outlined text-4xl text-error/50 group-hover:text-error transition-colors z-10">warning</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-3 mb-1">
+<span class="px-2 py-0.5 text-[10px] font-label font-bold uppercase tracking-widest bg-error/20 text-error border border-error/30 rounded-DEFAULT">Corrupted</span>
+<span class="text-xs font-label text-error opacity-80">ERR: DATA_LOSS</span>
+</div>
+<h4 class="text-xl font-headline font-bold text-on-surface/50 line-through decoration-error mb-2">Project: Icarus Flight Logs</h4>
+<p class="text-sm text-error/60 line-clamp-2 font-body font-mono">01010100 01101000 01100101 01111001 00100000 01101011 01101110 01101111 01110111...</p>
+</div>
+<div class="flex md:flex-col gap-4 md:gap-2 shrink-0 bg-surface-container-lowest p-3 rounded-DEFAULT border border-error/20 w-full md:w-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-error/50">tag</span>
+<span class="font-label text-xs text-error/50 font-mono">NULL</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-error/50">data_usage</span>
+<span class="font-label text-xs text-error/50">0 BYTES</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination/Load More -->
+<div class="mt-8 flex justify-center">
+<button class="px-8 py-3 bg-transparent border border-outline-variant text-on-surface font-label text-sm uppercase tracking-wider hover:border-secondary hover:text-secondary transition-all rounded-DEFAULT flex items-center gap-2 group">
+<span class="material-symbols-outlined text-sm group-hover:animate-bounce">keyboard_double_arrow_down</span>
+                    Load Next Sector
+                </button>
+</div>
+</section>
+</main>
+</body></html>

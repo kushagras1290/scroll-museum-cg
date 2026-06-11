@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Curator Notes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#665200",
+                      "on-tertiary-fixed": "#1a1000",
+                      "on-background": "#e8e0f0",
+                      "primary-fixed": "#ffe0ec",
+                      "tertiary": "#ffe04a",
+                      "on-surface-variant": "#a098b0",
+                      "inverse-on-surface": "#0a0a12",
+                      "surface-variant": "#1e1e30",
+                      "outline-variant": "#302840",
+                      "surface": "#0f0f1a",
+                      "inverse-primary": "#8c0038",
+                      "secondary-fixed-dim": "#00e6b8",
+                      "tertiary-fixed-dim": "#ffe04a",
+                      "on-secondary-fixed-variant": "#004d4d",
+                      "error-container": "#3d0f0f",
+                      "inverse-surface": "#e8e0f0",
+                      "surface-dim": "#0f0f1a",
+                      "secondary-container": "#004d3d",
+                      "on-primary-fixed": "#3d0020",
+                      "tertiary-fixed": "#fff0c0",
+                      "on-surface": "#e8e0f0",
+                      "on-error-container": "#ffa0a0",
+                      "surface-container": "#141422",
+                      "primary-fixed-dim": "#ff80aa",
+                      "background": "#0a0a12",
+                      "on-primary-fixed-variant": "#8c0038",
+                      "on-error": "#1a0000",
+                      "secondary": "#00ffcc",
+                      "on-tertiary-fixed-variant": "#665200",
+                      "on-tertiary": "#1a1000",
+                      "surface-container-lowest": "#0a0a12",
+                      "surface-container-highest": "#28283e",
+                      "surface-bright": "#1a1a2e",
+                      "surface-tint": "#ff2d78",
+                      "error": "#ff4444",
+                      "surface-container-high": "#1e1e30",
+                      "primary": "#ff2d78",
+                      "on-secondary-fixed": "#001a1a",
+                      "primary-container": "#b3004e",
+                      "surface-container-low": "#111118",
+                      "secondary-fixed": "#c0fff4",
+                      "on-tertiary-container": "#fff0c0",
+                      "on-primary-container": "#ffe0ec",
+                      "outline": "#5a5068",
+                      "on-secondary-container": "#c0fff4",
+                      "on-primary": "#1a0010",
+                      "on-secondary": "#001a1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": ["Sora"],
+                      "display": ["Sora"],
+                      "body": ["Inter"],
+                      "label": ["Space Grotesk"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .scanline {
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0),
+                rgba(255, 255, 255, 0) 50%,
+                rgba(0, 0, 0, 0.2) 50%,
+                rgba(0, 0, 0, 0.2)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        
+        .glitch-hover:hover {
+            animation: glitch-skew 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+            color: #00ffcc;
+            text-shadow: 2px 0 #ff2d78, -2px 0 #ffe04a;
+        }
+
+        @keyframes glitch-skew {
+            0% { transform: skew(0deg); }
+            20% { transform: skew(-20deg); }
+            40% { transform: skew(20deg); }
+            60% { transform: skew(-10deg); }
+            80% { transform: skew(10deg); }
+            100% { transform: skew(0deg); }
+        }
+
+        .typewriter-cursor {
+            border-right: 2px solid #ff2d78;
+            animation: blink 0.75s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: #ff2d78; }
+        }
+
+        .magnetic-btn {
+            transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body overflow-x-hidden">
+<!-- CRT Scanline Overlay -->
+<div class="fixed inset-0 z-0 scanline opacity-30 mix-blend-overlay"></div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-transparent bg-gradient-to-b from-background/80 to-transparent">
+<div class="flex justify-between items-center px-8 py-6 w-full max-w-7xl mx-auto">
+<div class="font-headline font-bold text-xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">
+                Scroll Museum
+            </div>
+<div class="hidden md:flex items-center gap-8 font-label">
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Gallery</a>
+<a class="text-primary border-b border-primary/50 drop-shadow-[0_0_8px_rgba(255,45,120,0.5)] scale-95 transition-transform" href="#">Collections</a>
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Guestbook</a>
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">About</a>
+</div>
+<div class="flex items-center">
+<button class="text-primary hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300 w-10 h-10 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="volume_up">volume_up</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow relative z-10 flex flex-col items-center justify-center px-6 py-32 min-h-screen">
+<div class="max-w-3xl w-full flex flex-col items-center space-y-16">
+<!-- Context Header -->
+<div class="flex items-center gap-3 text-secondary font-label text-sm tracking-widest uppercase opacity-80">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+<span>Curator_Log_Entry.dat</span>
+</div>
+<!-- Typing Content Area -->
+<div class="w-full text-center">
+<h1 class="font-headline font-bold text-3xl md:text-5xl lg:text-6xl text-on-surface leading-tight tracking-tight glitch-hover transition-colors duration-300 min-h-[150px]" id="typewriter-text">
+<!-- Text injected via JS -->
+</h1>
+</div>
+<!-- Action Button -->
+<button class="magnetic-btn mt-12 group relative px-8 py-4 bg-surface-container border border-primary/30 rounded-DEFAULT overflow-hidden flex items-center gap-3 hover:shadow-[0_0_16px_rgba(255,45,120,0.4)] transition-all duration-300" id="regenerate-btn">
+<!-- Inner glow -->
+<div class="absolute inset-0 shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] pointer-events-none"></div>
+<span class="material-symbols-outlined text-primary group-hover:text-secondary transition-colors duration-300 text-xl" style="font-variation-settings: 'FILL' 1;">refresh</span>
+<span class="font-label font-bold text-primary tracking-wider uppercase group-hover:text-secondary group-hover:drop-shadow-[0_0_8px_currentColor] transition-all duration-300">Regenerate Note</span>
+</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-surface-container-lowest border-t border-outline-variant/20 relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 max-w-7xl mx-auto">
+<div class="font-headline font-bold text-on-surface mb-6 md:mb-0">
+                © 2024 Scroll Museum. All rights reserved.
+            </div>
+<div class="flex items-center gap-6 font-label text-xs">
+<a class="text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Curator Mode</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Privacy</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Terms</a>
+</div>
+</div>
+</footer>
+<script>
+        // Typewriter Effect
+        const textElement = document.getElementById('typewriter-text');
+        const textToType = "This artifact was discovered inside an abandoned query cache. It appears to remember every search except the one that mattered.";
+        let i = 0;
+        let typingTimer;
+
+        function typeWriter() {
+            if (i < textToType.length) {
+                textElement.innerHTML = textToType.substring(0, i + 1) + '<span class="typewriter-cursor">&nbsp;</span>';
+                i++;
+                typingTimer = setTimeout(typeWriter, Math.random() * 50 + 30); // Random delay for realism
+            } else {
+                textElement.innerHTML = textToType; // Remove cursor when done
+                textElement.classList.add('cursor-pointer');
+            }
+        }
+
+        // Initialize typing
+        setTimeout(typeWriter, 1000);
+
+        // Regenerate Button Logic
+        const regenBtn = document.getElementById('regenerate-btn');
+        regenBtn.addEventListener('click', () => {
+            clearTimeout(typingTimer);
+            i = 0;
+            textElement.innerHTML = '<span class="typewriter-cursor">&nbsp;</span>';
+            textElement.classList.remove('cursor-pointer');
+            setTimeout(typeWriter, 500);
+        });
+
+        // Magnetic Button Effect
+        regenBtn.addEventListener('mousemove', (e) => {
+            const rect = regenBtn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            
+            // Subtle movement
+            regenBtn.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
+        });
+
+        regenBtn.addEventListener('mouseleave', () => {
+            regenBtn.style.transform = 'translate(0px, 0px)';
+        });
+    </script>
+</body></html>

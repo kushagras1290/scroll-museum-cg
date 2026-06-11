@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Exhibit Share Card - Scroll Museum</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Sora, Inter, Space Grotesk -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Sora:wght@600;800&amp;family=Space+Grotesk:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#0a0a12",
+                    "secondary-container": "#004d3d",
+                    "on-tertiary-container": "#fff0c0",
+                    "primary": "#ff2d78",
+                    "inverse-surface": "#e8e0f0",
+                    "secondary-fixed-dim": "#00e6b8",
+                    "on-secondary": "#001a1a",
+                    "on-primary-container": "#ffe0ec",
+                    "on-tertiary-fixed-variant": "#665200",
+                    "inverse-on-surface": "#0a0a12",
+                    "surface-container": "#141422",
+                    "on-primary": "#1a0010",
+                    "surface-container-low": "#111118",
+                    "on-tertiary": "#1a1000",
+                    "on-error": "#1a0000",
+                    "on-secondary-fixed-variant": "#004d4d",
+                    "surface-container-highest": "#28283e",
+                    "background": "#0a0a12",
+                    "tertiary-container": "#665200",
+                    "on-secondary-fixed": "#001a1a",
+                    "surface-bright": "#1a1a2e",
+                    "error": "#ff4444",
+                    "surface": "#0f0f1a",
+                    "outline-variant": "#302840",
+                    "secondary-fixed": "#c0fff4",
+                    "tertiary-fixed": "#fff0c0",
+                    "secondary": "#00ffcc",
+                    "on-surface-variant": "#a098b0",
+                    "on-background": "#e8e0f0",
+                    "surface-dim": "#0f0f1a",
+                    "surface-tint": "#ff2d78",
+                    "on-tertiary-fixed": "#1a1000",
+                    "inverse-primary": "#8c0038",
+                    "error-container": "#3d0f0f",
+                    "tertiary": "#ffe04a",
+                    "on-primary-fixed-variant": "#8c0038",
+                    "on-primary-fixed": "#3d0020",
+                    "on-secondary-container": "#c0fff4",
+                    "primary-fixed": "#ffe0ec",
+                    "on-error-container": "#ffa0a0",
+                    "primary-container": "#b3004e",
+                    "on-surface": "#e8e0f0",
+                    "primary-fixed-dim": "#ff80aa",
+                    "outline": "#5a5068",
+                    "tertiary-fixed-dim": "#ffe04a",
+                    "surface-variant": "#1e1e30",
+                    "surface-container-high": "#1e1e30"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Sora", "sans-serif"],
+                    "display": ["Sora", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Space Grotesk", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Neon Tokyo Specific Effects */
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        
+        .glow-text-primary {
+            text-shadow: 0 0 10px rgba(255, 45, 120, 0.8), 0 0 20px rgba(255, 45, 120, 0.4);
+        }
+        
+        .glow-text-secondary {
+            text-shadow: 0 0 8px rgba(0, 255, 204, 0.6);
+        }
+
+        .poster-glow {
+            box-shadow: 
+                0 0 40px rgba(255, 45, 120, 0.15),
+                inset 0 0 20px rgba(255, 45, 120, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col relative overflow-hidden font-body">
+<!-- Background Atmospheric Effects -->
+<div class="absolute inset-0 scanlines z-0"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] rounded-full bg-primary/5 blur-[120px] z-0 pointer-events-none"></div>
+<div class="absolute top-1/4 right-1/4 w-[30vw] h-[30vw] rounded-full bg-secondary/5 blur-[100px] z-0 pointer-events-none"></div>
+<!-- Minimal Brand Anchor (Nav suppressed for focused share view) -->
+<header class="relative z-10 w-full p-6 flex justify-between items-center">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">museum</span>
+<span class="font-headline font-bold text-xl tracking-tighter glow-text-primary uppercase">Scroll Museum</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2 font-label text-sm uppercase tracking-widest">
+<span class="material-symbols-outlined">close</span>
+            Exit Preview
+        </button>
+</header>
+<!-- Main Canvas -->
+<main class="relative z-10 flex-grow flex flex-col items-center justify-center p-6 pb-12">
+<!-- The Poster Card -->
+<article class="w-full max-w-[400px] aspect-[1/1.4] bg-surface-container border border-primary/40 rounded-xl overflow-hidden flex flex-col poster-glow relative group">
+<!-- Tech-border accents -->
+<div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-secondary/60 z-20 pointer-events-none"></div>
+<div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-primary/60 z-20 pointer-events-none"></div>
+<!-- Exhibit Image Area -->
+<div class="relative h-[45%] w-full overflow-hidden bg-surface-container-lowest border-b border-outline-variant/50">
+<!-- Subtle grid overlay on image -->
+<div class="absolute inset-0 bg-[linear-gradient(rgba(0,255,204,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,255,204,0.03)_1px,transparent_1px)] bg-[size:20px_20px] z-10 pointer-events-none mix-blend-screen"></div>
+<img alt="Exhibit Artifact" class="w-full h-full object-cover object-center mix-blend-lighten transition-transform duration-700 group-hover:scale-105" data-alt="A striking, futuristic cyber-artifact displayed against a pitch-black void. The object is a sleek, metallic relic with glowing hot pink and cyan circuitry pulsing beneath its dark chrome surface. Dramatic, high-contrast studio lighting highlights the geometric, retro-futuristic shapes, creating a moody, cyberpunk aesthetic typical of a high-end digital museum exhibit." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz7DCFii-C0wVkgdLeSv8I414vsbkgeItYSXZ6nvMjNlYXSxZbuGGBPX5mWm3ymAZ-aBsMXO6wXK4Ve8tWOOHpbGJx8d7SMert_GA67HiuD9_GZykb6ILaU2yszdasNNg3NQ2zuqozjF38laGAncXfX4hYf3OrQ8GDRCB4m_9GmJXh3zvWMwBTj7-R8K_ZgTNgSUjMOWMUHWWVvBHZXTUuzSCl7XwrhEkOmTyJAurtd7Deh_VjnuTWae4MZVRS4DqlpcN7ocfTozry"/>
+<!-- Gradient fade to content -->
+<div class="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-surface-container to-transparent z-10"></div>
+</div>
+<!-- Content Area -->
+<div class="flex-grow flex flex-col justify-between p-8 relative">
+<!-- Title & Identifier -->
+<div>
+<div class="flex items-center gap-3 mb-2 font-label text-xs text-secondary tracking-widest uppercase opacity-80">
+<span class="material-symbols-outlined text-[16px]">qr_code_scanner</span>
+                        Artifact // 004-X
+                    </div>
+<h1 class="font-headline text-3xl font-extrabold text-on-surface uppercase leading-tight mb-6">
+                        The Neural <br/>
+<span class="text-primary glow-text-primary">Loom</span>
+</h1>
+</div>
+<!-- Poetical Fragment -->
+<div class="relative pl-5 border-l border-secondary/40 py-2">
+<p class="font-body text-inverse-surface/90 text-sm leading-relaxed italic">
+                        "Threads of memory woven in glass,<br/>
+                        A digital tapestry of a forgotten class.<br/>
+                        Where neon pulses through silicon veins,<br/>
+                        Only the ghost of the machine remains."
+                    </p>
+</div>
+<!-- Footer: QR & Meta -->
+<div class="mt-8 flex justify-between items-end">
+<div class="font-label text-[10px] text-on-surface-variant tracking-[0.2em] uppercase flex flex-col gap-1">
+<span>SYS.DATE: 2049.11.04</span>
+<span>LOC: SECTOR 7G</span>
+<span class="text-tertiary">STATUS: ACTIVE</span>
+</div>
+<!-- QR Code Container -->
+<div class="w-16 h-16 bg-surface-container-lowest border border-secondary/30 p-1 flex items-center justify-center relative overflow-hidden group-hover:border-secondary/60 transition-colors">
+<img alt="Scan for Exhibit Details" class="w-full h-full object-cover mix-blend-screen opacity-80" data-alt="A stylized, high-tech QR code rendered in glowing cyan neon lines on a deep black background. The code appears complex and futuristic, resembling a data matrix from a cyberpunk interface. Soft glowing edges and slight chromatic aberration give it a digital, electric feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtmhJ_jclgqDHyImdABygbgIzLQrmhBgVajaDuyu0TF6fNd_Pl7WK1yKjHtnB4U0etRyqx2r22D-jMEHogjRFrgCg3VQaKClxVBkdn5RlELUQTAq1I2VURVWT0kyi_Y7aqlg8mtT4XpMD4UeS2d92n3OnwHL8aoxRV2NGzogv2jJQ58_rpfZbeurQ6gLnTDe8-OCPWoI5Pv22mAmH3QC8GmunuTL3-0o4ztYow3CaGVZPhWcqxou4YgNHl_Sj5PKSTuKOmFzN7-Crt"/>
+</div>
+</div>
+</div>
+</article>
+<!-- Call to Action -->
+<div class="mt-10 flex gap-4">
+<button class="px-8 py-4 bg-transparent border border-primary text-primary font-label uppercase tracking-widest text-sm hover:bg-primary/10 transition-all duration-300 flex items-center gap-3 rounded shadow-[0_0_15px_rgba(255,45,120,0.2)] hover:shadow-[0_0_25px_rgba(255,45,120,0.5)] focus:outline-none focus:ring-1 focus:ring-primary active:scale-95">
+<span class="material-symbols-outlined">download</span>
+                Download Poster
+            </button>
+<button class="px-4 py-4 bg-surface-container border border-outline-variant text-on-surface-variant hover:text-secondary hover:border-secondary/50 transition-all duration-300 flex items-center justify-center rounded focus:outline-none active:scale-95">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</main>
+</body></html>

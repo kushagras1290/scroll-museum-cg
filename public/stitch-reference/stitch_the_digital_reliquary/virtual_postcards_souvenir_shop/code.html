@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Postcards</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#001a1a",
+                        "surface-variant": "#1e1e30",
+                        "tertiary-fixed-dim": "#ffe04a",
+                        "surface-container-low": "#111118",
+                        "surface-container-lowest": "#0a0a12",
+                        "surface-bright": "#1a1a2e",
+                        "secondary-container": "#004d3d",
+                        "on-tertiary": "#1a1000",
+                        "on-error": "#1a0000",
+                        "on-primary-fixed-variant": "#8c0038",
+                        "tertiary-fixed": "#fff0c0",
+                        "tertiary-container": "#665200",
+                        "on-background": "#e8e0f0",
+                        "tertiary": "#ffe04a",
+                        "error-container": "#3d0f0f",
+                        "surface-container": "#141422",
+                        "on-primary": "#1a0010",
+                        "on-secondary-container": "#c0fff4",
+                        "inverse-on-surface": "#0a0a12",
+                        "error": "#ff4444",
+                        "on-tertiary-fixed": "#1a1000",
+                        "on-secondary": "#001a1a",
+                        "primary": "#ff2d78",
+                        "outline": "#5a5068",
+                        "inverse-primary": "#8c0038",
+                        "primary-fixed-dim": "#ff80aa",
+                        "surface-container-high": "#1e1e30",
+                        "surface": "#0f0f1a",
+                        "inverse-surface": "#e8e0f0",
+                        "primary-container": "#b3004e",
+                        "background": "#0a0a12",
+                        "secondary-fixed-dim": "#00e6b8",
+                        "surface-container-highest": "#28283e",
+                        "outline-variant": "#302840",
+                        "on-primary-container": "#ffe0ec",
+                        "on-surface-variant": "#a098b0",
+                        "on-surface": "#e8e0f0",
+                        "surface-tint": "#ff2d78",
+                        "on-tertiary-fixed-variant": "#665200",
+                        "secondary-fixed": "#c0fff4",
+                        "secondary": "#00ffcc",
+                        "on-tertiary-container": "#fff0c0",
+                        "primary-fixed": "#ffe0ec",
+                        "on-secondary-fixed-variant": "#004d4d",
+                        "on-primary-fixed": "#3d0020",
+                        "on-error-container": "#ffa0a0",
+                        "surface-dim": "#0f0f1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Sora"],
+                        "display": ["Sora"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .neon-text-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-border-primary { box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1); border: 1px solid rgba(255, 45, 120, 0.5); }
+        .neon-hover-btn:hover { box-shadow: 0 0 16px rgba(255, 45, 120, 0.4); }
+        .scan-line-bg { background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2)); background-size: 100% 4px; }
+        
+        /* Masonry Layout */
+        .masonry-grid { column-count: 1; column-gap: 1.5rem; }
+        @media (min-width: 640px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen scan-line-bg flex">
+<!-- SideNavBar (Predicted) -->
+<nav class="bg-surface-container-low dark:bg-surface-container-low text-primary dark:text-primary h-screen w-64 fixed left-0 top-0 border-r border-outline-variant/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.05)] transition-all duration-300 ease-in-out flex flex-col h-full py-6 z-40 hidden md:flex">
+<div class="px-6 mb-8 flex items-center gap-4">
+<img alt="Admin Avatar" class="w-10 h-10 rounded-full border border-primary object-cover" data-alt="A striking portrait of a cyberpunk museum curator. They have short neon-pink hair and are wearing sleek, dark tactical clothing. The lighting is moody, with harsh blue and hot pink neon reflections hitting their face. The background is pure dark aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6H9-wbAp3FuJkczJ0f9T8jhRcjI19FkA32NtN303T5iR-RZ1OCSxFrcKqm7LCzcosSNMJqDwwZ5CRIFVqw0nsVhWkrNzYQwDN1L2qIFW5aJDP-a8UbBMggg_JkrIVTGVNY2ijvkRbJmfDRAKAJINSVJaRyanneSnXFAZJFV3P9lgl6YC27rM7UtwGVIyoBbcVRf8OtVeTUkII-O8F3uSfoaQe30R2qjzYKEBHdpckAsXVkU5puMZmI09udaVueKywxp6q9ThYkbRn"/>
+<div>
+<h1 class="text-xl font-headline font-bold tracking-wider text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">Scroll Museum</h1>
+<p class="text-xs font-label text-on-surface-variant">Curator Portal</p>
+</div>
+</div>
+<ul class="flex flex-col gap-2 flex-grow">
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300" href="#"><span class="material-symbols-outlined">dashboard</span> <span class="font-label">Overview</span></a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300" href="#"><span class="material-symbols-outlined">museum</span> <span class="font-label">Exhibits</span></a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300" href="#"><span class="material-symbols-outlined">collections_bookmark</span> <span class="font-label">Collections</span></a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 border-r-2 border-primary shadow-[0_0_15px_rgba(255,45,120,0.3)]" href="#"><span class="material-symbols-outlined">menu_book</span> <span class="font-label">Guestbook</span></a></li>
+<li><a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300" href="#"><span class="material-symbols-outlined">settings</span> <span class="font-label">Settings</span></a></li>
+</ul>
+<div class="px-4 mt-auto">
+<button class="w-full bg-surface-container py-3 rounded-DEFAULT font-label text-primary border border-primary/50 hover:bg-primary/10 neon-hover-btn transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span> New Exhibit
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-64 relative min-h-screen">
+<!-- TopAppBar (Predicted) -->
+<header class="bg-surface/80 backdrop-blur-md fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] z-50 border-b border-outline-variant/30 flex justify-between items-center h-16 px-8 transition-all duration-300 ease-in-out">
+<div class="flex-1 max-w-md relative focus-within:ring-1 focus-within:ring-secondary/50 rounded-DEFAULT">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-highest border-b border-outline text-on-surface font-body pl-10 pr-4 py-2 focus:outline-none focus:border-secondary focus:bg-surface-container-high transition-colors placeholder:text-on-surface-variant/50" placeholder="Search postcards..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary transition-all p-2 rounded-full hover:bg-surface-variant/50 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full shadow-[0_0_6px_rgba(255,45,120,0.8)]"></span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-all p-2 rounded-full hover:bg-surface-variant/50">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 pt-24 px-4 sm:px-8 pb-12">
+<div class="mb-12">
+<h2 class="text-4xl md:text-5xl font-headline font-bold text-on-surface mb-2 tracking-tight">Digital <span class="text-primary neon-text-primary">Postcards</span></h2>
+<p class="text-on-surface-variant font-body max-w-2xl text-lg">Curated captures from the exhibits. Stamp, sign, and transmit across the grid.</p>
+</div>
+<!-- Masonry Grid -->
+<div class="masonry-grid">
+<!-- Postcard 1 -->
+<div class="masonry-item bg-surface-container rounded-lg overflow-hidden neon-border-primary group relative cursor-pointer">
+<div class="relative h-64 overflow-hidden">
+<img alt="Exhibit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A stark, minimalist digital art exhibit featuring a glowing cyan geometric cube suspended in a vast, dark industrial space. The cube casts dramatic, harsh reflections on the glossy black floor. The atmosphere is tense, moody, and deeply cyberpunk." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6I9p1WOIp2RnxQjRNY0JOWu_qLP7F29HH5215UjNi0kY7Hkca7OQvP13CjCj7MXbPo6qD2uyokulQLfdFzS6_iMK66IF_W9NxwV9_vqseqiWyDdcDbt3ALh7zpaMMBLDOhJvxKfCAs8eNLHyMjMqReFUDWAcmNfYpyekzJuWOaUAO70RblOfvyey-IBC54RrIa-KLF7tv5HW9G9pOTZq9m1QLTJ9xkhcsl3oed_43Ydr-01PTE515c8TcnsxvLJtDca3uLH_KOtxy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent opacity-80"></div>
+<div class="absolute bottom-4 left-4">
+<span class="font-label text-xs text-secondary border border-secondary px-2 py-1 rounded-sm bg-surface-container-lowest/50 backdrop-blur-sm tracking-widest uppercase">Exhibit #04</span>
+<h3 class="font-headline font-bold text-xl mt-1 text-on-surface">Neon Monolith</h3>
+</div>
+</div>
+<div class="p-4 flex justify-between items-end border-t border-outline-variant/30 bg-surface-container-low">
+<div class="font-label text-sm text-on-surface-variant">
+<p>To: Guest_099</p>
+<p class="text-xs opacity-70 mt-1">Transmitted: 2084.11.04</p>
+</div>
+<div class="w-12 h-12 bg-surface flex items-center justify-center border border-outline-variant rounded-sm group-hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-primary/70 text-2xl group-hover:text-primary transition-colors">qr_code_2</span>
+</div>
+</div>
+</div>
+<!-- Postcard 2 (Tall) -->
+<div class="masonry-item bg-surface-container rounded-lg overflow-hidden border border-outline-variant/30 hover:border-secondary/50 group relative cursor-pointer transition-colors duration-300">
+<div class="relative h-96 overflow-hidden">
+<img alt="Exhibit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale group-hover:grayscale-0" data-alt="A close-up of a retro-futuristic server rack glowing with hot pink and neon yellow lights in a dark room. Wires hang haphazardly. The lighting is cinematic, high-contrast, and very dense, evoking an electric nightscape." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6WMmUVph0l5seyxrs1mjN-Wlydx6RwUW6nVaNx9aQZHsuJhQAJ-E8YPR4FZSq1M6-sXX6vcRoKs7tdx0hY8-ElAhumj7aKT2be-jb2tnjAi_tWQYd_ShXUeRqGSfqgtLHH2Zj6ZvinAqJgjBIHLqBGuX8EHsqkZeSvkCcQVhU4mBgO3Gr_RI9UmQOmLbjirfNNhkdMcl6voCzQQ0-jRkq6BdNl1zn3qyNM3dxzlvYqK29pugnLnXHlGtYfad8OKtf5lVG_EUounaS"/>
+<div class="absolute inset-0 bg-secondary/10 mix-blend-overlay group-hover:opacity-0 transition-opacity duration-500"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/50 to-transparent"></div>
+<div class="absolute top-4 right-4">
+<span class="material-symbols-outlined text-tertiary drop-shadow-[0_0_8px_rgba(255,224,74,0.6)]">star</span>
+</div>
+<div class="absolute bottom-4 left-4 right-4">
+<span class="font-label text-xs text-primary bg-primary/10 px-2 py-1 rounded-sm border border-primary/30 tracking-widest uppercase">Archive</span>
+<h3 class="font-headline font-bold text-2xl mt-2 text-on-surface leading-tight">Server Room Alpha</h3>
+<p class="font-body text-sm text-on-surface-variant mt-2 line-clamp-2">The hum of the ancient machines still echoes in this sector. Data flows like water.</p>
+</div>
+</div>
+<div class="p-3 bg-surface-container-highest border-t border-outline-variant/30 flex justify-between items-center">
+<button class="font-label text-xs text-secondary hover:text-white transition-colors flex items-center gap-1 uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]">send</span> Transmit
+                        </button>
+</div>
+</div>
+<!-- Postcard 3 -->
+<div class="masonry-item bg-surface-container rounded-lg overflow-hidden border border-outline-variant/30 group relative cursor-pointer hover:shadow-[0_0_20px_rgba(0,255,204,0.15)] transition-shadow duration-300">
+<div class="p-6 bg-surface-bright border-b border-outline-variant/30">
+<h3 class="font-headline font-bold text-lg text-secondary mb-1">Syntax Error</h3>
+<p class="font-label text-xs text-on-surface-variant mb-4">Location: Sector 7G</p>
+<div class="font-body text-on-surface border-l-2 border-primary pl-4 py-1 italic">
+                            "A beautiful glitch in the system. The colors bleeding into the dark void."
+                        </div>
+</div>
+<div class="relative h-48 overflow-hidden">
+<img alt="Exhibit Code" class="w-full h-full object-cover" data-alt="Abstract macro shot of old computer circuitry illuminated purely by glowing neon cyan and hot pink lights. Deep dark background, the metallic lines of the circuits pop intensely against the darkness. High-energy cyberpunk texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGIuOiTJEgxe53TRgWFUcDoaw8TbNb9vvrBMiwGJUIKXGqhOsUbBOlz_F59STz4DZqOqOVJ-g5y_KVxDJGCN27NDLf350DMxXUkczBpYuiDybDgMkcOHiPB51di3O6eLYzRNYGCLjxXG5bGZAitUs7x0jUeTQHQTP7i36FDzMWGLrpER1mLMoRrZSAeEqIaZICpcJh0PjPM106d_o-lhG4CYj1IkAztqpvtA5QY32UJy0pF9L4KsGdCQKCU3ast-tALXiIKjfStQLv"/>
+<div class="absolute bottom-2 right-2 w-8 h-8 bg-surface-container-lowest/80 backdrop-blur rounded flex items-center justify-center border border-outline">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">fingerprint</span>
+</div>
+</div>
+</div>
+<!-- Postcard 4 -->
+<div class="masonry-item bg-surface-container rounded-lg overflow-hidden neon-border-primary group relative cursor-pointer">
+<div class="relative h-56 overflow-hidden">
+<img alt="Exhibit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A neon sign shaped like an eye glowing bright cyan against a completely black, textured wall. Subtle wisps of synthetic smoke pass in front of it. The mood is mysterious and distinctly retro-futuristic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCymR7pblMzslSzUO4QydskJ78bua6JkxlPuRYzUl5deSMqfMqVVTqYr0EVzqo925ScrIx7cG7rKvUyi1atlYgzWkn9Im2kBP5pA5CRF4TRoU-ztcZDkyTNsH2uIJs1MGIt_OJ8wks4r7KRvFH1SCt5PDSEG2JQkF8CVYbLNra0GddPpBF-WRvo3kSkVlpLHDhbhKPtCvv0BhQCdO9h6d_WSDO0WYwKpCbRPRZb3aOflgoMG1ahAV4syNJ5QpjeMSOgfBYNGN13_sCf"/>
+<div class="absolute inset-0 bg-gradient-to-b from-surface-container-lowest/80 to-transparent h-1/2"></div>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="font-label text-xs text-on-surface bg-surface-container-highest px-2 py-1 rounded-sm border border-outline">VIP</span>
+</div>
+</div>
+<div class="p-5 bg-surface-container-low border-t border-primary/20">
+<h3 class="font-headline font-bold text-xl text-on-surface mb-2">The Watcher</h3>
+<div class="flex justify-between items-center mt-4">
+<span class="font-label text-sm text-primary neon-text-primary">Limited Edition</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-secondary-container border border-surface flex items-center justify-center"><span class="text-[10px] text-on-secondary-container">#1</span></div>
+<div class="w-6 h-6 rounded-full bg-surface-variant border border-surface"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

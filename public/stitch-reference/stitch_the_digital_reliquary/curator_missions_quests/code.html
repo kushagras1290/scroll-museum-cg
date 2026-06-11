@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Curator Missions | SCROLL_MUSEUM</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;900&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#3d0020",
+                        "on-tertiary-container": "#fff0c0",
+                        "on-secondary-container": "#c0fff4",
+                        "secondary-container": "#004d3d",
+                        "primary-fixed-dim": "#ff80aa",
+                        "primary-container": "#b3004e",
+                        "outline": "#5a5068",
+                        "surface-container-low": "#111118",
+                        "tertiary-fixed": "#fff0c0",
+                        "surface-tint": "#ff2d78",
+                        "surface-container-high": "#1e1e30",
+                        "on-secondary": "#001a1a",
+                        "on-primary-fixed-variant": "#8c0038",
+                        "secondary": "#00ffcc",
+                        "surface-container-lowest": "#0a0a12",
+                        "on-surface-variant": "#a098b0",
+                        "secondary-fixed": "#c0fff4",
+                        "inverse-primary": "#8c0038",
+                        "surface-variant": "#1e1e30",
+                        "surface-container": "#141422",
+                        "on-surface": "#e8e0f0",
+                        "on-tertiary": "#1a1000",
+                        "tertiary": "#ffe04a",
+                        "inverse-on-surface": "#0a0a12",
+                        "tertiary-container": "#665200",
+                        "on-error": "#1a0000",
+                        "background": "#0a0a12",
+                        "surface-bright": "#1a1a2e",
+                        "on-background": "#e8e0f0",
+                        "secondary-fixed-dim": "#00e6b8",
+                        "primary": "#ff2d78",
+                        "on-primary-container": "#ffe0ec",
+                        "on-error-container": "#ffa0a0",
+                        "primary-fixed": "#ffe0ec",
+                        "on-tertiary-fixed-variant": "#665200",
+                        "inverse-surface": "#e8e0f0",
+                        "surface-dim": "#0f0f1a",
+                        "error-container": "#3d0f0f",
+                        "on-secondary-fixed-variant": "#004d4d",
+                        "tertiary-fixed-dim": "#ffe04a",
+                        "surface-container-highest": "#28283e",
+                        "error": "#ff4444",
+                        "on-primary": "#1a0010",
+                        "outline-variant": "#302840",
+                        "on-tertiary-fixed": "#1a1000",
+                        "on-secondary-fixed": "#001a1a",
+                        "surface": "#0f0f1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Sora"],
+                        "display": ["Sora"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            background-image: linear-gradient(theme('colors.surface-container-highest') 1px, transparent 1px),
+            linear-gradient(90deg, theme('colors.surface-container-highest') 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center top;
+        }
+
+        .neon-text-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-text-secondary { text-shadow: 0 0 8px currentColor; }
+        
+        .neon-border-primary {
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1), 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+
+        .neon-border-secondary {
+            border: 1px solid rgba(0, 255, 204, 0.5);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1), 0 0 12px rgba(0, 255, 204, 0.1);
+        }
+
+        .cyber-card {
+            background: rgba(20, 20, 34, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 204, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .cyber-card:hover {
+            border-color: rgba(0, 255, 204, 0.6);
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .glitch-effect:hover {
+            animation: glitch 0.2s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: theme('colors.primary');
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+
+        /* Hide scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: theme('colors.surface-container-lowest'); }
+        ::-webkit-scrollbar-thumb { background: theme('colors.outline-variant'); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.secondary'); }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col pt-20">
+<!-- TopNavBar -->
+<nav class="bg-surface-container/80 backdrop-blur-md fixed top-0 w-full border-b border-primary/30 shadow-[0_4px_20px_rgba(255,45,120,0.1)] shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] flex justify-between items-center px-8 h-20 w-full z-50">
+<div class="font-display font-black text-2xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">SCROLL_MUSEUM</div>
+<div class="hidden md:flex items-center gap-8 font-headline font-bold uppercase tracking-widest text-sm">
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300 active:scale-95 transition-transform" href="#">ARCHIVE</a>
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300 active:scale-95 transition-transform" href="#">TIMELINE</a>
+<a class="text-primary drop-shadow-[0_0_8px_currentColor] border-b-2 border-primary pb-1" href="#">CITADEL</a>
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300 active:scale-95 transition-transform" href="#">DECRYPT</a>
+</div>
+<button class="font-label text-sm uppercase tracking-widest px-6 py-2 bg-surface-container-high border border-primary/50 text-primary hover:bg-primary/10 hover:shadow-[0_0_16px_rgba(255,45,120,0.4)] transition-all duration-300 rounded">
+            ACCESS_PORTAL
+        </button>
+</nav>
+<!-- Main Layout Grid -->
+<div class="flex-grow flex w-full max-w-7xl mx-auto px-4 py-8 gap-8 relative">
+<!-- Optional SideNav overlay for desktop depth -->
+<aside class="hidden lg:flex flex-col w-64 flex-shrink-0 sticky top-28 h-[calc(100vh-8rem)]">
+<div class="bg-surface-container-low/95 backdrop-blur-xl h-full border-r border-secondary/20 shadow-[4px_0_24px_rgba(0,255,204,0.05)] flex flex-col py-6 rounded-lg overflow-hidden">
+<div class="px-6 mb-8">
+<h2 class="font-headline font-bold text-secondary text-lg neon-text-secondary tracking-widest">CURATOR_OS</h2>
+<p class="font-label text-xs text-on-surface-variant opacity-70 tracking-tighter mt-1">V.2077.A4</p>
+</div>
+<div class="flex-grow flex flex-col gap-2 font-label uppercase text-xs tracking-tighter">
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 hover:bg-secondary/10 hover:text-secondary transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span> DASHBOARD
+                    </a>
+<a class="bg-secondary-container/20 text-secondary border-l-4 border-secondary px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">inventory_2</span> RELIC_MANAGER
+                    </a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 hover:bg-secondary/10 hover:text-secondary transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span> SIGNAL_LOGS
+                    </a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 hover:bg-secondary/10 hover:text-secondary transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span> USER_PERMITS
+                    </a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 hover:bg-secondary/10 hover:text-secondary transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">terminal</span> SYSTEM_CORE
+                    </a>
+</div>
+<div class="px-4 mt-auto pt-6 border-t border-outline-variant/20 flex flex-col gap-2 font-label uppercase text-xs tracking-tighter">
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 hover:bg-secondary/10 hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span> SETTINGS
+                    </a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 hover:bg-error/10 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">power_settings_new</span> LOGOUT
+                    </a>
+<button class="mt-4 w-full py-2 border border-tertiary/50 text-tertiary hover:bg-tertiary/10 transition-colors">
+                        PURGE_CACHE
+                    </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area - Bento Grid Layout -->
+<main class="flex-grow grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[minmax(180px,auto)]">
+<!-- Header Banner -->
+<div class="md:col-span-12 cyber-card rounded-xl p-8 flex flex-col md:flex-row items-center justify-between relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent opacity-50"></div>
+<div class="relative z-10">
+<h1 class="font-headline font-bold text-4xl text-on-background mb-2">ACTIVE <span class="text-primary neon-text-primary">MISSIONS</span></h1>
+<p class="font-body text-on-surface-variant text-sm max-w-xl">Decrypt hidden archives by completing curated challenges across the Neon Tokyo sector. Signal integrity relies on your progression.</p>
+</div>
+<div class="relative z-10 mt-6 md:mt-0 flex flex-col items-end">
+<div class="font-label text-secondary text-2xl neon-text-secondary">RANK: CYBER_ADEPT</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="font-label text-xs text-on-surface-variant">XP PROGRESS</span>
+<div class="w-32 h-2 bg-surface-container-highest rounded-full overflow-hidden neon-border-secondary">
+<div class="h-full bg-secondary w-[65%] shadow-[0_0_8px_#00ffcc]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Large Mission Card (Feature) -->
+<div class="md:col-span-8 md:row-span-2 cyber-card rounded-xl overflow-hidden flex flex-col relative group">
+<div class="h-48 w-full relative bg-surface-container-highest overflow-hidden">
+<img alt="Cyberpunk alleyway" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500 mix-blend-luminosity group-hover:mix-blend-normal" data-alt="A moody, high-contrast cyberpunk alleyway illuminated by stark pink and cyan neon signs reflecting in rain puddles. The scene embodies a dark, gritty retro-futuristic aesthetic with deep shadows, glowing geometric shop fronts, and a dense, technological atmosphere. The color palette is dominated by deep blacks, hot pinks (#ff2d78), and vibrant cyans (#00ffcc)." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABCStPQudv9YlnbuIS5ZX4LjChHRkM1H46ySvZ3UGcAmHAyWRsa4vpVXVGxGQYf4O98fEvgdbb6Ypu9mZViF3vLatNPn1qkOEoO2Uo7VEMdtBOLNootLD7op9msj9w-rhASqYotHEKY4GO_w415NQXzDLLviDiEMEhqqg8ZEBqJ8keBlA0sWT4Z1FCultJ2xh-MhihYUc9qdkfKQqJTp_zOlIWT9cPMJ9jvJvjUypCzr5-b_b5kvheRG_NRdChvowFntCOkmSV6wWN"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+<div class="absolute top-4 left-4 px-3 py-1 bg-primary/20 border border-primary/50 text-primary font-label text-xs rounded uppercase neon-text-primary backdrop-blur-sm">Priority Objective</div>
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<h3 class="font-headline font-bold text-2xl mb-2 group-hover:text-secondary transition-colors">THE NEON CITADEL HEIST</h3>
+<p class="font-body text-on-surface-variant text-sm mb-6 flex-grow">Infiltrate the abandoned server farm in Sector 4. Recover the corrupted databanks before the automated defense systems purge the archives.</p>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant/30">
+<div class="flex gap-4">
+<div class="flex items-center gap-1 font-label text-xs text-tertiary">
+<span class="material-symbols-outlined text-[16px]">stars</span> 500 XP
+                            </div>
+<div class="flex items-center gap-1 font-label text-xs text-secondary">
+<span class="material-symbols-outlined text-[16px]">key</span> DECRYPT_KEY_A
+                            </div>
+</div>
+<button class="px-6 py-2 bg-primary/10 border border-primary text-primary font-label text-xs uppercase hover:bg-primary/20 hover:shadow-[0_0_16px_rgba(255,45,120,0.4)] transition-all rounded glitch-effect">
+                            INITIATE
+                        </button>
+</div>
+</div>
+</div>
+<!-- Stats/Progress Panel -->
+<div class="md:col-span-4 cyber-card rounded-xl p-6 flex flex-col">
+<h3 class="font-headline font-bold text-sm text-secondary mb-4 flex items-center gap-2 border-b border-secondary/20 pb-2">
+<span class="material-symbols-outlined text-[18px]">query_stats</span> SIGNAL INTEGRITY
+                </h3>
+<div class="space-y-6 flex-grow">
+<div>
+<div class="flex justify-between font-label text-xs mb-1">
+<span class="text-on-surface-variant">ARCHIVES UNLOCKED</span>
+<span class="text-primary neon-text-primary">12/48</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[25%] shadow-[0_0_8px_#ff2d78]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label text-xs mb-1">
+<span class="text-on-surface-variant">NODES DISCOVERED</span>
+<span class="text-secondary neon-text-secondary">89/100</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[89%] shadow-[0_0_8px_#00ffcc]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label text-xs mb-1">
+<span class="text-on-surface-variant">ENCRYPTION LEVEL</span>
+<span class="text-tertiary">TIER 3</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[60%]"></div>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant/30 text-center">
+<p class="font-label text-[10px] text-on-surface-variant opacity-60 uppercase tracking-widest">System Status: Optimal</p>
+</div>
+</div>
+<!-- Reward Node 1 -->
+<div class="md:col-span-4 cyber-card rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute -right-8 -top-8 w-24 h-24 bg-secondary/5 rounded-full blur-xl group-hover:bg-secondary/20 transition-all"></div>
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-4 block group-hover:text-secondary transition-colors" style="font-variation-settings: 'FILL' 1;">lock_open</span>
+<h4 class="font-headline font-bold text-lg mb-1">DATA CACHE ALPHA</h4>
+<p class="font-body text-xs text-on-surface-variant mb-4">Complete 5 Sector tasks to unlock.</p>
+<div class="font-label text-xs text-secondary/50 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">progress_activity</span> 3/5 COMPLETED
+                </div>
+</div>
+<!-- Reward Node 2 -->
+<div class="md:col-span-4 cyber-card rounded-xl p-6 relative overflow-hidden group neon-border-primary bg-primary/5">
+<div class="absolute -right-8 -top-8 w-24 h-24 bg-primary/10 rounded-full blur-xl"></div>
+<span class="material-symbols-outlined text-4xl text-primary mb-4 block neon-text-primary" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<h4 class="font-headline font-bold text-lg mb-1 text-primary">CYBER_RELIC FOUND</h4>
+<p class="font-body text-xs text-on-surface-variant mb-4">Awaiting extraction protocols.</p>
+<button class="w-full py-2 bg-primary/20 text-primary font-label text-xs border border-primary/50 hover:bg-primary/40 transition-colors uppercase">
+                    EXTRACT NOW
+                </button>
+</div>
+<!-- Log feed -->
+<div class="md:col-span-4 md:row-span-2 cyber-card rounded-xl p-0 flex flex-col overflow-hidden">
+<div class="p-4 border-b border-outline-variant/30 bg-surface-container-low/50">
+<h3 class="font-headline text-sm font-bold tracking-widest text-on-surface uppercase flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse shadow-[0_0_8px_#00ffcc]"></span>
+                        LIVE_FEED
+                    </h3>
+</div>
+<div class="flex-grow p-4 space-y-4 overflow-y-auto max-h-[300px]">
+<div class="flex gap-3 text-sm border-l-2 border-secondary pl-3">
+<span class="font-label text-secondary text-xs mt-1">10:42</span>
+<div>
+<p class="font-body text-on-surface">User <span class="text-secondary">N30N_R1D3R</span> unlocked Archive 7.</p>
+</div>
+</div>
+<div class="flex gap-3 text-sm border-l-2 border-primary pl-3">
+<span class="font-label text-primary text-xs mt-1">10:38</span>
+<div>
+<p class="font-body text-on-surface">Critical error in Sector 9 mainframe. Firewall breached.</p>
+</div>
+</div>
+<div class="flex gap-3 text-sm border-l-2 border-outline pl-3 opacity-60">
+<span class="font-label text-outline text-xs mt-1">10:15</span>
+<div>
+<p class="font-body text-on-surface">Routine system scan completed. No anomalies.</p>
+</div>
+</div>
+<div class="flex gap-3 text-sm border-l-2 border-secondary pl-3">
+<span class="font-label text-secondary text-xs mt-1">09:55</span>
+<div>
+<p class="font-body text-on-surface">New mission parameters downloaded.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-8 border-t border-outline-variant/10 flex flex-col items-center gap-4 mt-12">
+<div class="flex gap-6 font-label text-[10px] tracking-widest uppercase opacity-50">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">PROTOCOLS</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">ENCRYPTION_KEY</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">SUPPORT</a>
+</div>
+<div class="font-label text-[10px] tracking-widest uppercase opacity-50 text-on-surface-variant">
+            © 2077 NEON_TOKYO_ARCHIVE // ALL RIGHTS RESERVED
+        </div>
+</footer>
+</body></html>

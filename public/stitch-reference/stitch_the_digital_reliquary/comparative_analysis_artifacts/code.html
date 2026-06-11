@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - Artifact Comparison</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#ffe0ec",
+                        "on-tertiary-container": "#fff0c0",
+                        "on-background": "#e8e0f0",
+                        "on-secondary-container": "#c0fff4",
+                        "surface": "#0f0f1a",
+                        "on-error": "#1a0000",
+                        "on-primary-fixed": "#3d0020",
+                        "primary-fixed-dim": "#ff80aa",
+                        "on-primary-fixed-variant": "#8c0038",
+                        "on-error-container": "#ffa0a0",
+                        "on-tertiary-fixed-variant": "#665200",
+                        "secondary-fixed-dim": "#00e6b8",
+                        "error": "#ff4444",
+                        "surface-container-high": "#1e1e30",
+                        "tertiary-fixed": "#fff0c0",
+                        "inverse-surface": "#e8e0f0",
+                        "tertiary-container": "#665200",
+                        "primary-container": "#b3004e",
+                        "on-surface-variant": "#a098b0",
+                        "on-primary-container": "#ffe0ec",
+                        "outline": "#5a5068",
+                        "inverse-on-surface": "#0a0a12",
+                        "error-container": "#3d0f0f",
+                        "surface-tint": "#ff2d78",
+                        "surface-bright": "#1a1a2e",
+                        "outline-variant": "#302840",
+                        "surface-container": "#141422",
+                        "primary": "#ff2d78",
+                        "surface-variant": "#1e1e30",
+                        "tertiary": "#ffe04a",
+                        "secondary-container": "#004d3d",
+                        "on-secondary": "#001a1a",
+                        "surface-container-low": "#111118",
+                        "secondary-fixed": "#c0fff4",
+                        "surface-dim": "#0f0f1a",
+                        "on-tertiary-fixed": "#1a1000",
+                        "on-tertiary": "#1a1000",
+                        "tertiary-fixed-dim": "#ffe04a",
+                        "on-secondary-fixed-variant": "#004d4d",
+                        "surface-container-highest": "#28283e",
+                        "on-primary": "#1a0010",
+                        "on-surface": "#e8e0f0",
+                        "on-secondary-fixed": "#001a1a",
+                        "surface-container-lowest": "#0a0a12",
+                        "background": "#0a0a12",
+                        "secondary": "#00ffcc",
+                        "inverse-primary": "#8c0038"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Sora"],
+                        "display": ["Sora"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .neon-text-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-text-secondary { text-shadow: 0 0 8px currentColor; }
+        .neon-text-tertiary { text-shadow: 0 0 8px currentColor; }
+        
+        .neon-border-primary {
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+        .neon-border-secondary {
+            border: 1px solid rgba(0, 255, 204, 0.5);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1);
+        }
+        
+        .neon-button-hover:hover {
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4);
+            text-shadow: 0 0 8px currentColor;
+        }
+
+        .scanline-bg {
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 255, 204, 0.03) 51%
+            );
+            background-size: 100% 4px;
+        }
+
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-screen flex flex-col scanline-bg relative overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-transparent bg-gradient-to-b from-background/80 to-transparent">
+<div class="flex justify-between items-center px-8 py-6 w-full">
+<div class="font-headline font-bold text-xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">
+                Scroll Museum
+            </div>
+<div class="hidden md:flex gap-8">
+<a class="font-label text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Gallery</a>
+<a class="font-label text-primary border-b border-primary/50 drop-shadow-[0_0_8px_rgba(255,45,120,0.5)] scale-95 transition-transform" href="#">Collections</a>
+<a class="font-label text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Guestbook</a>
+<a class="font-label text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">About</a>
+</div>
+<button class="text-primary hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar -->
+<nav class="hidden md:flex fixed left-6 top-1/2 -translate-y-1/2 rounded-full py-6 bg-surface/40 backdrop-blur-md border border-primary/20 shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] shadow-[0_0_20px_rgba(10,10,18,0.5)] z-40">
+<div class="flex flex-col gap-4 px-2">
+<button aria-label="Floor 1" class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all group relative">
+<span class="material-symbols-outlined group-hover:text-secondary transition-colors">museum</span>
+<span class="absolute left-14 bg-surface-container px-2 py-1 rounded font-label text-xs uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap text-secondary border border-secondary/30 pointer-events-none">Floor 1</span>
+</button>
+<button aria-label="Floor 2" class="flex items-center justify-center bg-primary text-on-primary rounded-full w-10 h-10 drop-shadow-[0_0_12px_rgba(255,45,120,0.6)] scale-110 group relative">
+<span class="material-symbols-outlined">layers</span>
+<span class="absolute left-14 bg-surface-container px-2 py-1 rounded font-label text-xs uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap text-primary border border-primary/30 pointer-events-none">Floor 2</span>
+</button>
+<button aria-label="Floor 3" class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all group relative">
+<span class="material-symbols-outlined group-hover:text-secondary transition-colors">auto_awesome</span>
+<span class="absolute left-14 bg-surface-container px-2 py-1 rounded font-label text-xs uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap text-secondary border border-secondary/30 pointer-events-none">Floor 3</span>
+</button>
+<button aria-label="Zenith" class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all group relative">
+<span class="material-symbols-outlined group-hover:text-secondary transition-colors">explore</span>
+<span class="absolute left-14 bg-surface-container px-2 py-1 rounded font-label text-xs uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap text-secondary border border-secondary/30 pointer-events-none">Zenith</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-12 px-6 md:px-24 flex flex-col max-w-[1600px] mx-auto w-full relative z-10">
+<!-- Header -->
+<header class="mb-8 text-center md:text-left flex flex-col md:flex-row justify-between items-end gap-4 border-b border-outline-variant/30 pb-6">
+<div>
+<h1 class="font-headline font-bold text-4xl md:text-5xl text-on-surface tracking-tight mb-2">Artifact Analysis</h1>
+<p class="font-label text-secondary neon-text-secondary uppercase tracking-widest text-sm">Cross-Era Relic Comparison Protocol</p>
+</div>
+<div class="flex items-center gap-3 bg-surface-container px-4 py-2 rounded-full border border-outline-variant/50">
+<span class="material-symbols-outlined text-tertiary neon-text-tertiary text-sm">bolt</span>
+<span class="font-label text-sm">Convergence Score: <strong class="text-tertiary neon-text-tertiary font-bold">87.4%</strong></span>
+</div>
+</header>
+<!-- Split Screen Layout -->
+<div class="flex flex-col lg:flex-row gap-8 lg:gap-12 flex-grow min-h-0">
+<!-- Artifact 1: Past -->
+<section class="flex-1 flex flex-col gap-6 bg-surface-container rounded-xl neon-border-secondary p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 bg-secondary/10 px-3 py-1 rounded-bl-xl border-b border-l border-secondary/30">
+<span class="font-label text-secondary text-xs uppercase tracking-wider">Era: Digital Dawn</span>
+</div>
+<h2 class="font-headline font-bold text-2xl text-secondary neon-text-secondary">The 2009 Cursor</h2>
+<!-- Image Container -->
+<div class="aspect-video bg-surface-container-highest rounded-lg overflow-hidden border border-outline-variant/50 relative flex items-center justify-center">
+<div class="absolute inset-0 bg-gradient-to-tr from-secondary/5 to-transparent z-10 pointer-events-none mix-blend-screen"></div>
+<img alt="Retro computer mouse and cursor interface" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 grayscale group-hover:grayscale-0" data-alt="A macro shot of a retro, pixelated digital cursor hovering over a glowing CRT monitor screen in a dark, cyberpunk-inspired room. The lighting is moody, relying on the harsh cyan and magenta neon glow emitted from the screen, reflecting off the glossy plastic of an old 2000s computer mouse nearby. The aesthetic is strictly retro-futuristic, highlighting jagged, 8-bit edges and visible RGB phosphors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdK1lGR5XGD63ct6TuwWCywmTV3hEYmU3n3lydss03xwZ92BTG_gClEKbuJR64aBRi4in4qk2kruRcNVRxoJfd5ovFptvuESzbPPStDcBJIrrnFSl0X3CrmLFGB3ycVx72B8-waTSg2c2dt77rtIn6JbpezbuZ_hUKmEXAaFKaoDdlSO8OmCMxBqbD7purA0xBg5w76KEvGbyhw7DN7cOBtYBBaSWE1RiFtHyBCJMsvrFKxX5_6a7itha_Abo05arLHqvyeXJ11paT"/>
+</div>
+<!-- Data Table -->
+<div class="flex-grow bg-surface-container-low rounded-lg p-4 border border-outline-variant/30 overflow-y-auto">
+<table class="w-full text-left font-body text-sm">
+<tbody class="divide-y divide-outline-variant/20">
+<tr class="hover:bg-surface-variant/30 transition-colors">
+<td class="py-3 pr-4 font-label text-on-surface-variant w-1/3">Interface Type</td>
+<td class="py-3 text-on-surface">Mechanical / 2D Pointing</td>
+</tr>
+<tr class="hover:bg-bg-surface-variant/30 transition-colors">
+<td class="py-3 pr-4 font-label text-on-surface-variant">Material</td>
+<td class="py-3 text-on-surface">Pixels (Virtual), Plastic (Physical)</td>
+</tr>
+<tr class="hover:bg-surface-variant/30 transition-colors">
+<td class="py-3 pr-4 font-label text-on-surface-variant">Latency</td>
+<td class="py-3 text-on-surface"><span class="text-error">~15ms</span></td>
+</tr>
+<tr class="hover:bg-surface-variant/30 transition-colors">
+<td class="py-3 pr-4 font-label text-on-surface-variant">Bandwidth</td>
+<td class="py-3 text-on-surface">Low (X,Y Coordinates + Clicks)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Divider (Visual Only) -->
+<div class="hidden lg:flex flex-col items-center justify-center px-2 relative">
+<div class="w-px h-full bg-gradient-to-b from-secondary/50 via-outline-variant to-primary/50"></div>
+<div class="absolute bg-surface p-2 rounded-full border border-outline-variant z-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">compare_arrows</span>
+</div>
+</div>
+<!-- Artifact 2: Future -->
+<section class="flex-1 flex flex-col gap-6 bg-surface-container rounded-xl neon-border-primary p-6 relative overflow-hidden group">
+<div class="absolute top-0 left-0 bg-primary/10 px-3 py-1 rounded-br-xl border-b border-r border-primary/30">
+<span class="font-label text-primary text-xs uppercase tracking-wider">Era: Neural Sync</span>
+</div>
+<h2 class="font-headline font-bold text-2xl text-primary neon-text-primary text-right">The 2049 Neural Loom</h2>
+<!-- Image Container -->
+<div class="aspect-video bg-surface-container-highest rounded-lg overflow-hidden border border-outline-variant/50 relative flex items-center justify-center">
+<div class="absolute inset-0 bg-gradient-to-bl from-primary/10 to-transparent z-10 pointer-events-none mix-blend-screen"></div>
+<img alt="Abstract glowing neural network interface" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700" data-alt="A highly complex, abstract rendering of a futuristic neural interface device hovering in a dark, moody void. It resembles a delicate web of glowing hot pink neon threads intersecting at crystalline nodes, representing thought-to-digital translation. The lighting is intensely focused on the glowing hot pink elements against a near-black background with subtle blue undertones, evoking a high-end cyberpunk aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZRMKebx10iGXqYFLMMu_RvI0xtjyCTcPAGI32rz-W-6_-CMP8mFALr2nQdsqGu3TqQowkvm7PaP5d4QD0Hcgb6XNXJA8uq1ddZzwDcUgr9C7omyV3qvPWGyAzH5E4GeUDi0Kx9HfdxSj5H0ld0zu6oLIYJ2uywIgutFPJrdGSlR59zlnH3nElG-0qwty2h_gfH0ppFa98f9GCe-RtMuDHtloFAB9PHEN6sKGwd8sueSTp4d-CN7q9hKr9er5Uf458yq5wHv9VP-th"/>
+</div>
+<!-- Data Table -->
+<div class="flex-grow bg-surface-container-low rounded-lg p-4 border border-outline-variant/30 overflow-y-auto">
+<table class="w-full text-right font-body text-sm">
+<tbody class="divide-y divide-outline-variant/20">
+<tr class="hover:bg-surface-variant/30 transition-colors">
+<td class="py-3 text-on-surface">Direct Synaptic Threading</td>
+<td class="py-3 pl-4 font-label text-on-surface-variant w-1/3">Interface Type</td>
+</tr>
+<tr class="hover:bg-surface-variant/30 transition-colors">
+<td class="py-3 text-on-surface">Programmable Matter / Bio-Optics</td>
+<td class="py-3 pl-4 font-label text-on-surface-variant">Material</td>
+</tr>
+<tr class="hover:bg-surface-variant/30 transition-colors">
+<td class="py-3 text-on-surface"><span class="text-secondary neon-text-secondary">&lt; 0.1ms</span></td>
+<td class="py-3 pl-4 font-label text-on-surface-variant">Latency</td>
+</tr>
+<tr class="hover:bg-surface-variant/30 transition-colors">
+<td class="py-3 text-on-surface">Full Sensory Duplex</td>
+<td class="py-3 pl-4 font-label text-on-surface-variant">Bandwidth</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Action Area -->
+<div class="mt-8 flex justify-center">
+<button class="bg-surface-container border border-outline-variant px-8 py-3 rounded font-label text-on-surface hover:text-primary hover:border-primary/50 neon-button-hover transition-all duration-300 flex items-center gap-2">
+<span class="material-symbols-outlined">download</span>
+                Extract Full Diagnostic Report
+            </button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-12 border-t border-outline-variant/20 mt-auto relative z-20">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 max-w-7xl mx-auto gap-6 md:gap-0">
+<div class="font-headline font-bold text-on-surface">
+                Scroll Museum
+            </div>
+<div class="flex gap-6">
+<a class="font-label text-xs text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Curator Mode</a>
+<a class="font-label text-xs text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Privacy</a>
+<a class="font-label text-xs text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Terms</a>
+</div>
+<div class="font-body text-sm text-secondary">
+                © 2024 Scroll Museum. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

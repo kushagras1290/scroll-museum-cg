@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SCROLL_MUSEUM - Advanced Archive Search</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;900&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#3d0020",
+                    "on-tertiary-container": "#fff0c0",
+                    "on-secondary-container": "#c0fff4",
+                    "secondary-container": "#004d3d",
+                    "primary-fixed-dim": "#ff80aa",
+                    "primary-container": "#b3004e",
+                    "outline": "#5a5068",
+                    "surface-container-low": "#111118",
+                    "tertiary-fixed": "#fff0c0",
+                    "surface-tint": "#ff2d78",
+                    "surface-container-high": "#1e1e30",
+                    "on-secondary": "#001a1a",
+                    "on-primary-fixed-variant": "#8c0038",
+                    "secondary": "#00ffcc",
+                    "surface-container-lowest": "#0a0a12",
+                    "on-surface-variant": "#a098b0",
+                    "secondary-fixed": "#c0fff4",
+                    "inverse-primary": "#8c0038",
+                    "surface-variant": "#1e1e30",
+                    "surface-container": "#141422",
+                    "on-surface": "#e8e0f0",
+                    "on-tertiary": "#1a1000",
+                    "tertiary": "#ffe04a",
+                    "inverse-on-surface": "#0a0a12",
+                    "tertiary-container": "#665200",
+                    "on-error": "#1a0000",
+                    "background": "#0a0a12",
+                    "surface-bright": "#1a1a2e",
+                    "on-background": "#e8e0f0",
+                    "secondary-fixed-dim": "#00e6b8",
+                    "primary": "#ff2d78",
+                    "on-primary-container": "#ffe0ec",
+                    "on-error-container": "#ffa0a0",
+                    "primary-fixed": "#ffe0ec",
+                    "on-tertiary-fixed-variant": "#665200",
+                    "inverse-surface": "#e8e0f0",
+                    "surface-dim": "#0f0f1a",
+                    "error-container": "#3d0f0f",
+                    "on-secondary-fixed-variant": "#004d4d",
+                    "tertiary-fixed-dim": "#ffe04a",
+                    "surface-container-highest": "#28283e",
+                    "error": "#ff4444",
+                    "on-primary": "#1a0010",
+                    "outline-variant": "#302840",
+                    "on-tertiary-fixed": "#1a1000",
+                    "on-secondary-fixed": "#001a1a",
+                    "surface": "#0f0f1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Sora"],
+                    "display": ["Sora"],
+                    "body": ["Inter"],
+                    "label": ["Space Grotesk"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            background-image: 
+                linear-gradient(rgba(10, 10, 18, 0.9), rgba(10, 10, 18, 0.9)),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 204, 0.03) 2px, rgba(0, 255, 204, 0.03) 4px);
+            background-attachment: fixed;
+        }
+        
+        /* Custom Scrollbar for the dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: theme('colors.surface-container'); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.outline-variant'); 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.secondary'); 
+        }
+
+        .neon-glow-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-glow-secondary { text-shadow: 0 0 8px currentColor; }
+        .neon-border-primary { border-color: rgba(255, 45, 120, 0.5); box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1); }
+        .neon-border-secondary { border-color: rgba(0, 255, 204, 0.3); box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.05); }
+        
+        .cyber-panel {
+            background: theme('colors.surface-container-low');
+            border: 1px solid theme('colors.outline-variant');
+            position: relative;
+        }
+        .cyber-panel::before {
+            content: '';
+            position: absolute;
+            top: -1px; left: -1px; right: -1px; bottom: -1px;
+            border: 1px solid transparent;
+            background: linear-gradient(45deg, theme('colors.primary'), transparent, theme('colors.secondary')) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body selection:bg-primary/30 selection:text-primary">
+<!-- TopNavBar -->
+<nav class="bg-surface-container/80 backdrop-blur-md fixed top-0 w-full border-b border-primary/30 shadow-[0_4px_20px_rgba(255,45,120,0.1)] shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] flex justify-between items-center px-8 h-20 z-50">
+<div class="font-display font-black text-2xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">SCROLL_MUSEUM</div>
+<div class="hidden md:flex items-center gap-8 font-headline font-bold uppercase tracking-widest text-sm">
+<a class="text-primary drop-shadow-[0_0_8px_currentColor] border-b-2 border-primary pb-1 active:scale-95 transition-transform" href="#">ARCHIVE</a>
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300 active:scale-95 transition-transform" href="#">TIMELINE</a>
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300 active:scale-95 transition-transform" href="#">CITADEL</a>
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300 active:scale-95 transition-transform" href="#">DECRYPT</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<input class="bg-surface-container-high border-b border-primary/50 text-on-surface focus:outline-none focus:border-primary focus:shadow-[0_2px_8px_rgba(255,45,120,0.2)] px-3 py-1 font-label text-sm w-48 transition-all" placeholder="Search archive..." type="text"/>
+<span class="material-symbols-outlined absolute right-2 top-1 text-primary/70 text-sm">search</span>
+</div>
+<button class="bg-surface-container border border-primary/50 text-primary font-label text-sm px-4 py-2 hover:shadow-[0_0_16px_rgba(255,45,120,0.4)] hover:text-primary transition-all uppercase tracking-wider neon-glow-primary">ACCESS_PORTAL</button>
+</div>
+</nav>
+<!-- SideNavBar & Main Content Wrapper -->
+<div class="flex pt-20 flex-1">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-5rem)] py-6 bg-surface-container-low/95 backdrop-blur-xl border-r border-secondary/20 shadow-[4px_0_24px_rgba(0,255,204,0.05)] w-64 fixed left-0 top-20 z-40 overflow-y-auto">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-variant flex items-center justify-center border border-secondary/30 text-secondary">
+<span class="material-symbols-outlined">memory</span>
+</div>
+<div>
+<h2 class="font-headline font-bold text-secondary text-lg leading-tight">CURATOR_OS</h2>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">V.2077.A4</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1 font-label uppercase text-xs tracking-tighter">
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 hover:bg-secondary/10 hover:text-secondary transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span> DASHBOARD
+                </a>
+<a class="bg-secondary-container/20 text-secondary border-l-4 border-secondary px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">inventory_2</span> RELIC_MANAGER
+                </a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 hover:bg-secondary/10 hover:text-secondary transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span> SIGNAL_LOGS
+                </a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 hover:bg-secondary/10 hover:text-secondary transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span> USER_PERMITS
+                </a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 hover:bg-secondary/10 hover:text-secondary transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">terminal</span> SYSTEM_CORE
+                </a>
+</nav>
+<div class="px-4 mt-auto space-y-4">
+<button class="w-full bg-surface-container border border-primary/30 text-primary font-label text-[10px] py-2 uppercase tracking-widest hover:border-primary hover:shadow-[0_0_12px_rgba(255,45,120,0.2)] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">delete_sweep</span> PURGE_CACHE
+                </button>
+<div class="border-t border-outline-variant/30 pt-4 font-label uppercase text-[10px] tracking-tighter">
+<a class="text-on-surface-variant/60 px-2 py-2 flex items-center gap-3 hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-[16px]">settings</span> SETTINGS
+                    </a>
+<a class="text-on-surface-variant/60 px-2 py-2 flex items-center gap-3 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined text-[16px]">power_settings_new</span> LOGOUT
+                    </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-6 lg:p-10 bg-background min-h-screen">
+<header class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-variant/20 pb-6">
+<div>
+<h1 class="font-headline text-3xl md:text-4xl font-bold text-on-surface mb-2">ADVANCED_SEARCH <span class="text-secondary neon-glow-secondary animate-pulse">_</span></h1>
+<p class="font-body text-sm text-on-surface-variant max-w-2xl">Querying neural archives. Apply precise technical parameters to isolate target artifacts within the chronological database.</p>
+</div>
+<div class="font-label text-xs text-secondary flex items-center gap-2 bg-secondary/10 px-3 py-1 rounded border border-secondary/20">
+<span class="material-symbols-outlined text-[16px]">rss_feed</span> DB_LINK_ACTIVE
+                </div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Filter Sidebar (Filters) -->
+<div class="lg:col-span-3 space-y-6">
+<div class="cyber-panel p-5 rounded">
+<div class="flex items-center gap-2 mb-4 text-primary font-headline font-bold text-sm uppercase tracking-wider">
+<span class="material-symbols-outlined text-[18px]">tune</span> SEARCH_PARAMETERS
+                        </div>
+<div class="space-y-5 font-body">
+<!-- Filter Group: Era -->
+<div>
+<label class="block text-xs font-label text-on-surface-variant uppercase tracking-wider mb-2">Chronological Era</label>
+<select class="w-full bg-surface-container-high border-b border-secondary/30 text-on-surface text-sm p-2 focus:ring-0 focus:border-secondary focus:outline-none transition-colors rounded-t">
+<option>Pre-Collapse (2020-2045)</option>
+<option>Neon Dawn (2046-2060)</option>
+<option selected="">Current Epoch (2061-2077)</option>
+<option>Restricted Future</option>
+</select>
+</div>
+<!-- Filter Group: Volatility -->
+<div>
+<label class="block text-xs font-label text-on-surface-variant uppercase tracking-wider mb-2 flex justify-between">
+                                    Code Volatility <span class="text-secondary">High</span>
+</label>
+<input class="w-full h-1 bg-surface-variant rounded-full appearance-none cursor-pointer accent-secondary" max="100" min="1" type="range" value="85"/>
+<div class="flex justify-between text-[10px] mt-1 text-on-surface-variant/50 font-label">
+<span>STABLE</span>
+<span>UNSTABLE</span>
+</div>
+</div>
+<!-- Filter Group: Status -->
+<div>
+<label class="block text-xs font-label text-on-surface-variant uppercase tracking-wider mb-2">Artifact Status</label>
+<div class="space-y-2">
+<label class="flex items-center gap-2 text-sm cursor-pointer hover:text-secondary transition-colors">
+<input checked="" class="form-checkbox text-secondary bg-surface-container border-outline-variant focus:ring-secondary focus:ring-offset-background rounded-sm" type="checkbox"/>
+<span>Verified Pristine</span>
+</label>
+<label class="flex items-center gap-2 text-sm cursor-pointer hover:text-secondary transition-colors">
+<input checked="" class="form-checkbox text-secondary bg-surface-container border-outline-variant focus:ring-secondary focus:ring-offset-background rounded-sm" type="checkbox"/>
+<span>Corrupted / Partial</span>
+</label>
+<label class="flex items-center gap-2 text-sm cursor-pointer hover:text-primary transition-colors">
+<input class="form-checkbox text-primary bg-surface-container border-outline-variant focus:ring-primary focus:ring-offset-background rounded-sm" type="checkbox"/>
+<span class="text-primary">Quarantined (Bio-Digital)</span>
+</label>
+</div>
+</div>
+<button class="w-full bg-secondary/10 border border-secondary text-secondary font-label text-xs py-2 uppercase tracking-widest hover:bg-secondary/20 hover:shadow-[0_0_12px_rgba(0,255,204,0.2)] transition-all mt-4">
+                                EXECUTE_QUERY
+                            </button>
+</div>
+</div>
+</div>
+<!-- Results Area -->
+<div class="lg:col-span-9">
+<div class="flex justify-between items-center mb-4 text-sm">
+<span class="text-on-surface-variant font-label">FOUND: <span class="text-secondary neon-glow-secondary">1,024</span> RELICS</span>
+<div class="flex gap-2">
+<button class="text-on-surface hover:text-secondary transition-colors"><span class="material-symbols-outlined text-[20px]">grid_view</span></button>
+<button class="text-secondary transition-colors"><span class="material-symbols-outlined text-[20px]">view_list</span></button>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Result Item 1 -->
+<div class="cyber-panel p-4 flex flex-col sm:flex-row gap-4 hover:border-secondary/50 transition-colors group">
+<div class="w-full sm:w-48 h-32 bg-surface-container-highest border border-outline-variant/30 flex-shrink-0 relative overflow-hidden group-hover:border-secondary/50 transition-colors">
+<div class="absolute inset-0 bg-secondary/5 mix-blend-overlay"></div>
+<img alt="Abstract digital artifact resembling a glowing microchip floating in a dark void. Neon cyan lines trace complex circuitry across its surface, emitting a faint digital mist. The lighting is moody and high-contrast, perfectly embodying a retro-futuristic cyberpunk aesthetic. The object appears ancient yet technologically advanced." class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity" data-alt="Abstract digital artifact resembling a glowing microchip floating in a dark void. Neon cyan lines trace complex circuitry across its surface, emitting a faint digital mist. The lighting is moody and high-contrast, perfectly embodying a retro-futuristic cyberpunk aesthetic. The object appears ancient yet technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmj-mA9-K8yZD8tOKBkV8sc4APE7-XH1bB4A-ZGYORWbG-G-m32UmMdSVTcErmQDJRCl35RRX8eWu3KFnpBViGI-A-h0wQv53NQVW-P28ethhqbUPEZLXND3Gv5KBpHDEEgyaSAOwUDpc7-WEGkGhIv7qul6qfece32rW1Q6YnXM10-l6FYp3S5a3PvHR_PrWcIAbdCQP4o_uUqTHRn8P4eGqJVmhGdeUDRKpzLEazoHznAxiD88bfTVhoSiqbOf9_yvE7KitVxLFG"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline font-bold text-on-surface text-lg group-hover:text-secondary transition-colors">Neural_Weave_Core_v9</h3>
+<span class="font-label text-[10px] bg-primary/20 text-primary px-2 py-0.5 border border-primary/30 uppercase">Corrupted</span>
+</div>
+<p class="font-body text-xs text-on-surface-variant mb-3 line-clamp-2">A fragment of an early sensory network protocol. Contains heavily encrypted memory engrams from the Neon Dawn era. Significant degradation detected in sectors 4 through 9.</p>
+</div>
+<div class="flex gap-4 font-label text-[10px] text-on-surface-variant/70 uppercase">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> 2052.11.04</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">data_usage</span> 42.8 TB</span>
+<span class="flex items-center gap-1 text-secondary"><span class="material-symbols-outlined text-[14px]">bolt</span> VOL: 88%</span>
+</div>
+</div>
+</div>
+<!-- Result Item 2 -->
+<div class="cyber-panel p-4 flex flex-col sm:flex-row gap-4 hover:border-secondary/50 transition-colors group">
+<div class="w-full sm:w-48 h-32 bg-surface-container-highest border border-outline-variant/30 flex-shrink-0 relative overflow-hidden group-hover:border-secondary/50 transition-colors">
+<img alt="Close up view of chaotic green binary code cascading down a black screen in a classic matrix style. The numbers glow intensely, creating a sense of rapid data transfer and deep encryption. The lighting highlights the stark contrast between the bright green neon and the deep black background, fitting a tech-noir theme." class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity filter grayscale group-hover:grayscale-0" data-alt="Close up view of chaotic green binary code cascading down a black screen in a classic matrix style. The numbers glow intensely, creating a sense of rapid data transfer and deep encryption. The lighting highlights the stark contrast between the bright green neon and the deep black background, fitting a tech-noir theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV5WwQkDTiGwf1-r11Omh89mhaJVZiOsUUiaCtcO8mqL-Sp8PRs2VBAggR3reoFXVpL0_mCdwBscuJyk36xlGlJBwy8dO3MPjWCcp3THyMhN_TsJ3DNx1A1FWVZ4S5vZUNSr5pb4UQ3XwZxUmjtOBck442OC5dBU96HGaNbnu6Ts9VyglsUe-4PrzgOAlRq9xaOzJ8Q3aa3bVO1cEU75EUqphXtbsLYyDmmZ0MAk7RgIwM3R0AGQ3xnts1De78K1nIdFXGUNCRxdjw"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline font-bold text-on-surface text-lg group-hover:text-secondary transition-colors">Black_Ice_Algorithm_Raw</h3>
+<span class="font-label text-[10px] bg-secondary/20 text-secondary px-2 py-0.5 border border-secondary/30 uppercase">Verified</span>
+</div>
+<p class="font-body text-xs text-on-surface-variant mb-3 line-clamp-2">Pristine source code for defensive counter-intrusion protocols. Extracted from a decommissioned corporate mainframe in sector 7. Ready for immediate compilation.</p>
+</div>
+<div class="flex gap-4 font-label text-[10px] text-on-surface-variant/70 uppercase">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> 2068.02.19</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">data_usage</span> 1.2 PB</span>
+<span class="flex items-center gap-1 text-secondary"><span class="material-symbols-outlined text-[14px]">bolt</span> VOL: 12%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-8 border-t border-outline-variant/10 flex flex-col items-center gap-4 z-40 relative md:ml-64 w-[calc(100%-16rem)]">
+<div class="flex gap-6 font-label text-[10px] tracking-widest uppercase opacity-50">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">PROTOCOLS</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">ENCRYPTION_KEY</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">SUPPORT</a>
+</div>
+<p class="font-label text-[10px] tracking-widest uppercase opacity-50 text-on-surface-variant">
+            © 2077 NEON_TOKYO_ARCHIVE // ALL RIGHTS RESERVED
+        </p>
+</footer>
+</body></html>

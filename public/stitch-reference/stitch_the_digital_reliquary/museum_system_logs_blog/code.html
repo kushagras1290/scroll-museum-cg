@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - System Logs &amp; Announcements</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#3d0020",
+                        "on-tertiary-container": "#fff0c0",
+                        "on-secondary-container": "#c0fff4",
+                        "secondary-container": "#004d3d",
+                        "primary-fixed-dim": "#ff80aa",
+                        "primary-container": "#b3004e",
+                        "outline": "#5a5068",
+                        "surface-container-low": "#111118",
+                        "tertiary-fixed": "#fff0c0",
+                        "surface-tint": "#ff2d78",
+                        "surface-container-high": "#1e1e30",
+                        "on-secondary": "#001a1a",
+                        "on-primary-fixed-variant": "#8c0038",
+                        "secondary": "#00ffcc",
+                        "surface-container-lowest": "#0a0a12",
+                        "on-surface-variant": "#a098b0",
+                        "secondary-fixed": "#c0fff4",
+                        "inverse-primary": "#8c0038",
+                        "surface-variant": "#1e1e30",
+                        "surface-container": "#141422",
+                        "on-surface": "#e8e0f0",
+                        "on-tertiary": "#1a1000",
+                        "tertiary": "#ffe04a",
+                        "inverse-on-surface": "#0a0a12",
+                        "tertiary-container": "#665200",
+                        "on-error": "#1a0000",
+                        "background": "#0a0a12",
+                        "surface-bright": "#1a1a2e",
+                        "on-background": "#e8e0f0",
+                        "secondary-fixed-dim": "#00e6b8",
+                        "primary": "#ff2d78",
+                        "on-primary-container": "#ffe0ec",
+                        "on-error-container": "#ffa0a0",
+                        "primary-fixed": "#ffe0ec",
+                        "on-tertiary-fixed-variant": "#665200",
+                        "inverse-surface": "#e8e0f0",
+                        "surface-dim": "#0f0f1a",
+                        "error-container": "#3d0f0f",
+                        "on-secondary-fixed-variant": "#004d4d",
+                        "tertiary-fixed-dim": "#ffe04a",
+                        "surface-container-highest": "#28283e",
+                        "error": "#ff4444",
+                        "on-primary": "#1a0010",
+                        "outline-variant": "#302840",
+                        "on-tertiary-fixed": "#1a1000",
+                        "on-secondary-fixed": "#001a1a",
+                        "surface": "#0f0f1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Sora"],
+                        "display": ["Sora"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .scanline-bg {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+        }
+        .neon-text-glow-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-text-glow-secondary { text-shadow: 0 0 8px currentColor; }
+        .glitch-hover:hover {
+            animation: glitch 0.2s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: #00ffcc;
+        }
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen antialiased overflow-x-hidden">
+<div class="fixed inset-0 scanline-bg pointer-events-none opacity-50 z-0"></div>
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full py-6 h-screen w-64 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.05)] z-40 transition-all duration-300 ease-in-out">
+<div class="px-6 mb-10 flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-3xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">museum</span>
+<h2 class="text-xl font-headline font-bold tracking-wider text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">Scroll Museum</h2>
+</div>
+<p class="text-sm font-label text-on-surface-variant uppercase tracking-widest">Curator Portal</p>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 border-r-2 border-primary shadow-[0_0_15px_rgba(255,45,120,0.3)] transition-all duration-300 ease-in-out font-label" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all duration-300 ease-in-out font-label" href="#">
+<span class="material-symbols-outlined">museum</span>
+                Exhibits
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all duration-300 ease-in-out font-label" href="#">
+<span class="material-symbols-outlined">collections_bookmark</span>
+                Collections
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all duration-300 ease-in-out font-label" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+                Guestbook
+            </a>
+</div>
+<div class="mt-auto px-4 flex flex-col gap-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all duration-300 ease-in-out font-label" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<button class="w-full py-3 px-4 bg-surface-container border border-primary/50 text-primary font-label uppercase tracking-widest hover:bg-primary/10 hover:shadow-[0_0_16px_rgba(255,45,120,0.4)] transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                New Exhibit
+            </button>
+</div>
+</nav>
+<!-- TopAppBar -->
+<header class="hidden md:flex justify-between items-center h-16 px-8 fixed top-0 right-0 w-[calc(100%-16rem)] z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+<div class="flex-1 flex items-center">
+<div class="relative w-64 focus-within:ring-1 focus-within:ring-secondary/50 rounded transition-all">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant/50 text-on-surface text-sm font-label rounded py-2 pl-10 pr-4 focus:outline-none focus:border-secondary focus:shadow-[0_0_8px_rgba(0,255,204,0.3)] placeholder:text-on-surface-variant/50" placeholder="Search logs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary transition-all p-2 rounded hover:bg-surface-variant/50">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-all p-2 rounded hover:bg-surface-variant/50 flex items-center gap-2">
+<span class="material-symbols-outlined text-2xl">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-16 md:pt-24 min-h-screen p-4 md:p-8 relative z-10">
+<div class="max-w-6xl mx-auto space-y-12">
+<!-- Page Header -->
+<div class="flex flex-col gap-2 border-b border-outline-variant/30 pb-6">
+<h1 class="text-4xl font-headline font-bold text-on-surface flex items-center gap-3">
+<span class="material-symbols-outlined text-4xl text-primary neon-text-glow-primary">terminal</span>
+                    System Output
+                </h1>
+<p class="text-on-surface-variant font-label font-medium tracking-wide">Public Updates &amp; System Integrity Logs <span class="text-secondary opacity-70">v.4.9.2</span></p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Announcements (Bento Grid Style) -->
+<section class="lg:col-span-7 flex flex-col gap-6">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-2 h-2 bg-primary rounded-full animate-pulse shadow-[0_0_8px_rgba(255,45,120,0.8)]"></div>
+<h2 class="text-xl font-headline font-bold text-on-surface uppercase tracking-widest">Excavation Alerts</h2>
+</div>
+<!-- Announcement Card 1 -->
+<div class="group relative bg-surface-container rounded-lg border border-outline-variant/50 overflow-hidden transition-all duration-500 hover:border-secondary/50 hover:shadow-[0_0_20px_rgba(0,255,204,0.15)]">
+<div class="absolute inset-0 bg-gradient-to-b from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="p-6 relative z-10">
+<div class="flex justify-between items-start mb-4">
+<span class="text-xs font-label text-secondary px-2 py-1 bg-secondary/10 border border-secondary/30 rounded uppercase tracking-wider">Sector 7G Open</span>
+<span class="text-xs font-label text-on-surface-variant font-mono">TS: 1709483200</span>
+</div>
+<h3 class="text-2xl font-headline font-bold text-on-surface mb-3 group-hover:text-secondary transition-colors">Neo-Kyoto Artifacts Uncovered</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Autonomous dig-drones have breached the sub-level vaults of Sector 7G. Preliminary scans indicate preserved data-slates and cybernetic prosthetics dating back to the late 21st century. Retrieval protocols initiated.</p>
+<div class="h-48 w-full bg-surface-container-highest rounded border border-outline-variant/30 relative overflow-hidden mb-4">
+<!-- Image placeholder with prompt -->
+<img alt="Cyberpunk excavation site" class="object-cover w-full h-full opacity-60 mix-blend-luminosity group-hover:mix-blend-normal transition-all duration-500" data-alt="A moody, cyberpunk-inspired excavation site deep underground. Autonomous robotic drones with glowing cyan optical sensors illuminate a pile of metallic, futuristic artifacts. The scene is lit by harsh, high-contrast neon lighting against dark stone walls, emphasizing an electric, retro-futuristic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJwyo8J-kmw96VxsORMKr2afo380BCuetAN8Pl-LnD55eUbeFyiRKQ6kTQpZqRyWfyjmUyBO2ECwfqBj62LBoiy100KDoFypbReBrFahbsR4280Hr6s1Ekdb18t46q2b6CklENkE3QtfK_FDz5_1Y8Hkc9Db4Ju25c-RoW9PgIMFm6NQ6myjtlRdFoHhxWm2TvZZUz_INPZvYxlIKX6eRdslUK2juSls5gr_aevX9P-HG7PA2DwI47J4vFX1ORviLADzYh7mSOYaA3"/>
+<div class="absolute bottom-2 right-2 bg-background/80 backdrop-blur px-2 py-1 rounded text-[10px] font-label text-primary border border-primary/30 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">visibility</span>
+                                    LIVE FEED
+                                </div>
+</div>
+<button class="text-sm font-label text-on-surface hover:text-primary transition-colors flex items-center gap-1">
+                                Access Full Report <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Announcement Card 2 -->
+<div class="group relative bg-surface-container rounded-lg border border-outline-variant/50 overflow-hidden transition-all duration-500 hover:border-primary/50 hover:shadow-[inset_0_0_20px_rgba(255,45,120,0.1)]">
+<div class="p-6 relative z-10 flex gap-6 items-center">
+<div class="hidden sm:block w-24 h-24 rounded bg-surface-container-highest border border-primary/20 flex-shrink-0 relative overflow-hidden">
+<img alt="Holographic exhibit" class="object-cover w-full h-full opacity-50" data-alt="A close-up of a glowing, hot pink neon holographic projection displaying an ancient scroll. The background is a stark, almost black surface container. The projection has subtle scan-lines and a soft, diffused glow characteristic of retro-futuristic cyberpunk design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTMVllUsNq9yfuZuNzaoAVrRY95tAE2NoQQqUIVeerq4p3XqrkGbvFIcHRn76swzhkffsO8rVBKHcQ5tqUGFwwWhJ-ptblaaBT9nZsvmHZC_eBYJB62pAoLXUEbrlqDxSaVD_nZK9pA6ohoQr8hgV1hGRhQTmA731g3ofwDq50wyPgJJ0Lx7DifaITzCTsnbUZlroi1qExtPypw0yQf_JzX2LvRqMyljCCO7Ko9RAnbm5HLV_gXykx31aohcQpS_MyIvDXwEYb1QBv"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-label text-primary px-2 py-1 bg-primary/10 border border-primary/30 rounded uppercase tracking-wider">Exhibit Update</span>
+</div>
+<h3 class="text-lg font-headline font-bold text-on-surface mb-2">Holo-Deck Calibration Complete</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-4">The 'Early Net' exhibit interactive holo-emitters have been recalibrated. Visual fidelity improved by 34%. Patrons may experience mild sensory echo.</p>
+<button class="text-xs font-label text-on-surface hover:text-primary transition-colors flex items-center gap-1">
+                                    View Details <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: System Logs (Terminal Style) -->
+<section class="lg:col-span-5 flex flex-col gap-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary">warning</span>
+<h2 class="text-xl font-headline font-bold text-on-surface uppercase tracking-widest">Maintenance Logs</h2>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col h-[600px] shadow-[inset_0_0_30px_rgba(0,0,0,0.8)] relative">
+<!-- Terminal Header -->
+<div class="bg-surface-container-low border-b border-outline-variant px-4 py-2 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-error/80"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary/80"></div>
+<div class="w-3 h-3 rounded-full bg-secondary/80"></div>
+</div>
+<span class="text-xs font-label text-on-surface-variant">root@scroll-mainframe:~</span>
+</div>
+<!-- Terminal Body -->
+<div class="p-4 overflow-y-auto font-label text-sm space-y-4 flex-1 scrollbar-hide">
+<div class="border-l-2 border-secondary pl-3">
+<div class="flex items-center gap-2 text-secondary mb-1">
+<span class="material-symbols-outlined text-sm">sync</span>
+<span class="font-bold">[SYS_MAINTENANCE]</span>
+<span class="text-xs opacity-70">2024.04.12 04:00:00 UTC</span>
+</div>
+<p class="text-on-surface-variant">Executing nightly defragmentation of historical core drives.</p>
+<p class="text-secondary/70 text-xs mt-1">&gt; Process completed successfully in 14.2s.</p>
+</div>
+<div class="border-l-2 border-primary pl-3 bg-primary/5 py-1">
+<div class="flex items-center gap-2 text-primary mb-1">
+<span class="material-symbols-outlined text-sm">security</span>
+<span class="font-bold">[SECURITY_ALERT]</span>
+<span class="text-xs opacity-70">2024.04.11 23:14:05 UTC</span>
+</div>
+<p class="text-on-surface-variant">Unauthorized access attempt detected at Physical Portal 3.</p>
+<p class="text-primary/70 text-xs mt-1">&gt; Counter-measures deployed. Biometric scan logged. Status: SECURE.</p>
+</div>
+<div class="border-l-2 border-on-surface-variant pl-3">
+<div class="flex items-center gap-2 text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-sm">memory</span>
+<span class="font-bold">[HARDWARE_UPDATE]</span>
+<span class="text-xs opacity-70">2024.04.10 10:00:00 UTC</span>
+</div>
+<p class="text-on-surface-variant">Coolant systems in main server room replenished.</p>
+<p class="text-on-surface-variant/70 text-xs mt-1">&gt; Temp stable at 4°C.</p>
+</div>
+<div class="border-l-2 border-tertiary pl-3 bg-tertiary/5 py-1">
+<div class="flex items-center gap-2 text-tertiary mb-1">
+<span class="material-symbols-outlined text-sm">api</span>
+<span class="font-bold">[API_DEPRECATION]</span>
+<span class="text-xs opacity-70">2024.04.09 18:30:00 UTC</span>
+</div>
+<p class="text-on-surface-variant">Legacy connection protocol v1.2 will be terminated next cycle.</p>
+<p class="text-tertiary/70 text-xs mt-1">&gt; Please update client modules to v2.0.</p>
+</div>
+<div class="border-l-2 border-secondary pl-3">
+<div class="flex items-center gap-2 text-secondary mb-1">
+<span class="material-symbols-outlined text-sm">cloud_download</span>
+<span class="font-bold">[DATA_INGEST]</span>
+<span class="text-xs opacity-70">2024.04.08 12:45:11 UTC</span>
+</div>
+<p class="text-on-surface-variant">Received new dataset from Lunar Archive Node.</p>
+<p class="text-secondary/70 text-xs mt-1">&gt; Parsing 4TB... 100% complete.</p>
+</div>
+<!-- Terminal Prompt line -->
+<div class="pt-4 flex items-center gap-2">
+<span class="text-secondary">user@terminal:~$</span>
+<span class="w-2 h-4 bg-secondary animate-pulse inline-block"></span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>

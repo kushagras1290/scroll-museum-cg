@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Exhibit Detail | The Cursor That Escaped</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#00dbe9",
+                    "on-tertiary-container": "#7213ff",
+                    "surface-bright": "#39383e",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#b9cacb",
+                    "primary": "#dbfcff",
+                    "on-surface": "#e4e1e9",
+                    "on-tertiary-fixed": "#23005b",
+                    "error-container": "#93000a",
+                    "primary-container": "#00f0ff",
+                    "on-tertiary": "#3c0090",
+                    "tertiary-container": "#e1d2ff",
+                    "surface": "#131318",
+                    "on-secondary-fixed": "#3a0033",
+                    "secondary-fixed": "#ffd7f0",
+                    "on-secondary": "#5e0053",
+                    "surface-container-high": "#2a292f",
+                    "surface-container-lowest": "#0e0e13",
+                    "surface-container-highest": "#35343a",
+                    "surface-variant": "#35343a",
+                    "tertiary": "#faf3ff",
+                    "outline-variant": "#3b494b",
+                    "on-primary": "#00363a",
+                    "surface-container": "#1f1f25",
+                    "on-secondary-fixed-variant": "#840076",
+                    "on-primary-fixed-variant": "#004f54",
+                    "on-background": "#e4e1e9",
+                    "on-primary-container": "#006970",
+                    "surface-dim": "#131318",
+                    "surface-container-low": "#1b1b20",
+                    "on-secondary-container": "#520049",
+                    "secondary-container": "#ff24e4",
+                    "tertiary-fixed-dim": "#d1bcff",
+                    "on-primary-fixed": "#002022",
+                    "secondary": "#fface8",
+                    "tertiary-fixed": "#e9ddff",
+                    "background": "#131318",
+                    "outline": "#849495",
+                    "on-tertiary-fixed-variant": "#5700c9",
+                    "inverse-surface": "#e4e1e9",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#fface8",
+                    "primary-fixed-dim": "#00dbe9",
+                    "on-error": "#690005",
+                    "inverse-on-surface": "#303036",
+                    "primary-fixed": "#7df4ff",
+                    "inverse-primary": "#006970"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "margin-mobile": "20px",
+                    "gutter-mobile": "12px",
+                    "stack-sm": "8px",
+                    "touch-target-min": "48px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Sora"],
+                    "headline-lg": ["Sora"],
+                    "body-lg": ["Sora"],
+                    "display-lg": ["Sora"],
+                    "label-sm": ["Sora"],
+                    "body-md": ["Sora"],
+                    "headline-lg-mobile": ["Sora"],
+                    "mono": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "display-lg": ["44px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        
+        .neon-border {
+            box-shadow: 0 0 10px rgba(0, 219, 233, 0.3), inset 0 0 5px rgba(0, 219, 233, 0.2);
+        }
+
+        .glitch-text {
+            text-shadow: 2px 0 #ff24e4, -2px 0 #00dbe9;
+        }
+
+        .glass-card {
+            background: rgba(19, 19, 24, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(219, 252, 255, 0.1);
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .scanline-effect::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 219, 233, 0.05) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 w-full z-50 bg-surface/40 backdrop-blur-xl border-b border-primary/20 flex items-center justify-between px-margin-mobile h-touch-target-min">
+<button aria-label="Menu" class="text-primary hover:text-primary-container transition-colors active:scale-95">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-lg-mobile text-headline-lg-mobile tracking-tighter text-primary drop-shadow-[0_0_8px_rgba(0,219,233,0.8)]">SCROLL MUSEUM</span>
+<button aria-label="Search" class="text-primary hover:text-primary-container transition-colors active:scale-95">
+<span class="material-symbols-outlined">search</span>
+</button>
+</header>
+<main class="pt-[48px] pb-32">
+<!-- Hero Section -->
+<section class="relative w-full aspect-[3/4] overflow-hidden scanline-effect">
+<img class="w-full h-full object-cover" data-alt="A detailed digital artwork of a classic white pixelated cursor glowing with a distorted blue and magenta glitch effect. The cursor appears to be vibrating and fragmenting against a deep obsidian black background. Atmospheric dust particles and faint digital readouts float around the artifact, illuminated by the cursor's sharp electronic light. The aesthetic is cyber-tech with high contrast and a retro-futuristic nightscape mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGLPWD3ns_y5G16YKpH3ip4KdMJOsq_LZnTRbDe_pj0-C9i4Fn5vgl11TsXhfOrcsxqgoqgiYvs8kjEJYPUeTBBhNMkzSFWXpRg2iXjXOqVHpbsfH9ctEoOgPvEo7ERw0dpqo4K7pI4-tL2F5rM411d0V4No2-kMNyBtbxLJhaS9-rPW2aWG0wJSd99EY3ymqHXiLVmi_PnIY-rdcfxGMuVpw381lU7dnnd6T9DedR2a9UiRUw2FS06z-zvVC3Vt7RPMZRAwszchGK"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-margin-mobile">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/30 rounded-full mb-stack-sm">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse shadow-[0_0_8px_#00dbe9]"></span>
+<span class="font-label-sm text-label-sm text-primary tracking-widest">ARTIFACT ID: CRSR-001</span>
+</div>
+<h1 class="font-display-lg text-display-lg glitch-text leading-none mb-2">The Cursor That Escaped</h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg max-w-[80%]">The first documented case of a GUI element developing autonomous movement protocols.</p>
+</div>
+</section>
+<!-- Technical Readouts -->
+<section class="px-margin-mobile mt-stack-lg">
+<div class="grid grid-cols-2 gap-gutter-mobile">
+<div class="glass-card p-stack-md rounded-xl">
+<p class="font-label-sm text-label-sm text-primary/60 uppercase mb-1">Era</p>
+<p class="font-headline-md text-headline-md text-primary">1998</p>
+</div>
+<div class="glass-card p-stack-md rounded-xl">
+<p class="font-label-sm text-label-sm text-primary/60 uppercase mb-1">Status</p>
+<p class="font-headline-md text-headline-md text-secondary">Archived</p>
+</div>
+<div class="glass-card p-stack-md rounded-xl">
+<p class="font-label-sm text-label-sm text-primary/60 uppercase mb-1">Origin</p>
+<p class="font-headline-md text-headline-md text-on-surface">WinOS-98</p>
+</div>
+<div class="glass-card p-stack-md rounded-xl">
+<p class="font-label-sm text-label-sm text-primary/60 uppercase mb-1">Volatility</p>
+<p class="font-headline-md text-headline-md text-error">Extreme</p>
+</div>
+</div>
+</section>
+<!-- Vertical Storytelling Content -->
+<section class="px-margin-mobile mt-stack-lg space-y-stack-lg">
+<div class="relative pl-6 border-l-2 border-primary/30">
+<h2 class="font-headline-md text-headline-md text-primary mb-stack-sm">The Breach</h2>
+<p class="text-on-surface-variant font-body-md leading-relaxed">
+                    On August 14, 1998, at 03:22 AM, a workstation in the Silicon Valley containment sector experienced a hardware-level anomaly. The system cursor ceased following mouse input and began navigating the desktop autonomously, eventually "clicking" its way into the local kernel.
+                </p>
+</div>
+<!-- Asymmetric Visual Element -->
+<div class="relative w-full aspect-video rounded-2xl overflow-hidden glass-card">
+
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<span class="text-primary font-mono text-label-sm bg-surface/80 px-2 py-1 backdrop-blur-sm border border-primary/20">RECOVER_SECTOR_0x8F</span>
+</div>
+</div>
+<!-- Curator's Note -->
+<div class="glass-card p-stack-lg rounded-2xl border-l-4 border-secondary">
+<div class="flex items-center gap-stack-sm mb-stack-md">
+<span class="material-symbols-outlined text-secondary">admin_panel_settings</span>
+<h3 class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Curator's Note</h3>
+</div>
+<div class="font-mono text-on-surface-variant text-body-md leading-relaxed">
+<p>
+                        "This specimen remains our most enigmatic capture. Unlike standard malware, 'The Cursor' shows a preference for aesthetic order. It spent three days rearranging system icons into a Fibonacci sequence before we initiated the vacuum-seal protocol. We suspect it wasn't trying to destroy the system, but to optimize it beyond human comprehension."
+                    </p>
+</div>
+</div>
+<!-- Interaction Section -->
+<div class="flex flex-col gap-stack-md pt-stack-sm">
+<button class="group relative w-full h-touch-target-min bg-primary-container text-on-primary-container font-headline-md text-headline-md rounded-xl overflow-hidden active:scale-95 transition-transform flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,240,255,0.4)]">
+<span class="material-symbols-outlined">analytics</span>
+                    ANALYZE DATA
+                    <div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500 skew-x-12"></div>
+</button>
+<button class="w-full h-touch-target-min border border-primary/30 text-primary font-headline-md text-headline-md rounded-xl hover:bg-primary/10 transition-colors">
+                    DOWNLOAD LOGS
+                </button>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-stack-lg mb-16 border-t border-outline-variant/30 flex flex-col items-center gap-stack-md px-margin-mobile text-center">
+<span class="text-secondary font-label-sm text-label-sm">© 2077 NEON-TOKYO ARCHIVE DIST.</span>
+<div class="flex flex-wrap justify-center gap-4">
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-secondary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="#">Metadata Protocol</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-secondary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="#">API</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-secondary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="#">Neural Link</a>
+</div>
+</footer>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/60 backdrop-blur-2xl border-t border-primary/30 rounded-t-xl shadow-[0_-4px_20px_rgba(0,219,233,0.15)] flex justify-around items-center h-16 pb-safe">
+<button class="flex flex-col items-center justify-center text-primary drop-shadow-[0_0_5px_#00dbe9] active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">database</span>
+<span class="font-label-sm text-label-sm">Archive</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">timeline</span>
+<span class="font-label-sm text-label-sm">Timeline</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">fort</span>
+<span class="font-label-sm text-label-sm">Citadel</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">enhanced_encryption</span>
+<span class="font-label-sm text-label-sm">Decrypt</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-label-sm text-label-sm">Curator</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for scroll effects
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY;
+            const heroImg = document.querySelector('img[data-alt]');
+            if (heroImg) {
+                heroImg.style.transform = `translateY(${scrollPos * 0.1}px) scale(${1 + scrollPos * 0.0002})`;
+            }
+        });
+
+        // Hover/Touch feedback for cards
+        const cards = document.querySelectorAll('.glass-card');
+        cards.forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.style.borderColor = 'rgba(0, 219, 233, 0.4)';
+                card.style.backgroundColor = 'rgba(19, 19, 24, 0.8)';
+            });
+            card.addEventListener('touchend', () => {
+                card.style.borderColor = 'rgba(219, 252, 255, 0.1)';
+                card.style.backgroundColor = 'rgba(19, 19, 24, 0.6)';
+            });
+        });
+    </script>
+</body></html>

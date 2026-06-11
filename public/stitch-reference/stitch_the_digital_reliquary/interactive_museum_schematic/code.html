@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Museum Map - Scroll Museum</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#3d0020",
+                      "on-tertiary-container": "#fff0c0",
+                      "on-secondary-container": "#c0fff4",
+                      "secondary-container": "#004d3d",
+                      "primary-fixed-dim": "#ff80aa",
+                      "primary-container": "#b3004e",
+                      "outline": "#5a5068",
+                      "surface-container-low": "#111118",
+                      "tertiary-fixed": "#fff0c0",
+                      "surface-tint": "#ff2d78",
+                      "surface-container-high": "#1e1e30",
+                      "on-secondary": "#001a1a",
+                      "on-primary-fixed-variant": "#8c0038",
+                      "secondary": "#00ffcc",
+                      "surface-container-lowest": "#0a0a12",
+                      "on-surface-variant": "#a098b0",
+                      "secondary-fixed": "#c0fff4",
+                      "inverse-primary": "#8c0038",
+                      "surface-variant": "#1e1e30",
+                      "surface-container": "#141422",
+                      "on-surface": "#e8e0f0",
+                      "on-tertiary": "#1a1000",
+                      "tertiary": "#ffe04a",
+                      "inverse-on-surface": "#0a0a12",
+                      "tertiary-container": "#665200",
+                      "on-error": "#1a0000",
+                      "background": "#0a0a12",
+                      "surface-bright": "#1a1a2e",
+                      "on-background": "#e8e0f0",
+                      "secondary-fixed-dim": "#00e6b8",
+                      "primary": "#ff2d78",
+                      "on-primary-container": "#ffe0ec",
+                      "on-error-container": "#ffa0a0",
+                      "primary-fixed": "#ffe0ec",
+                      "on-tertiary-fixed-variant": "#665200",
+                      "inverse-surface": "#e8e0f0",
+                      "surface-dim": "#0f0f1a",
+                      "error-container": "#3d0f0f",
+                      "on-secondary-fixed-variant": "#004d4d",
+                      "tertiary-fixed-dim": "#ffe04a",
+                      "surface-container-highest": "#28283e",
+                      "error": "#ff4444",
+                      "on-primary": "#1a0010",
+                      "outline-variant": "#302840",
+                      "on-tertiary-fixed": "#1a1000",
+                      "on-secondary-fixed": "#001a1a",
+                      "surface": "#0f0f1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Sora"
+                      ],
+                      "display": [
+                              "Sora"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            font-family: theme('fontFamily.body');
+            background-image: 
+                linear-gradient(rgba(0, 255, 204, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 204, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            overflow-x: hidden;
+        }
+
+        /* Neon Glows */
+        .glow-primary-text { text-shadow: 0 0 8px theme('colors.primary'); }
+        .glow-secondary-text { text-shadow: 0 0 8px theme('colors.secondary'); }
+        .glow-primary-box { box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1), 0 0 16px rgba(255, 45, 120, 0.2); }
+        .glow-secondary-box { box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1), 0 0 16px rgba(0, 255, 204, 0.2); }
+        
+        .border-glow-primary {
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+
+        .border-glow-secondary {
+            border: 1px solid rgba(0, 255, 204, 0.5);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1);
+        }
+
+        /* Schematic Lines */
+        .schematic-line {
+            position: absolute;
+            background: linear-gradient(90deg, theme('colors.secondary') 0%, transparent 100%);
+            height: 2px;
+            opacity: 0.4;
+            transform-origin: left center;
+        }
+
+        /* Node Animation */
+        @keyframes pulse-node {
+            0% { transform: scale(1); box-shadow: 0 0 10px theme('colors.primary'); }
+            50% { transform: scale(1.1); box-shadow: 0 0 20px theme('colors.primary'), 0 0 40px theme('colors.primary'); }
+            100% { transform: scale(1); box-shadow: 0 0 10px theme('colors.primary'); }
+        }
+
+        .node-active {
+            animation: pulse-node 2s infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: theme('colors.surface-container-lowest'); }
+        ::-webkit-scrollbar-thumb { background: theme('colors.outline-variant'); border-radius: theme('borderRadius.full'); }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.primary'); }
+    </style>
+</head>
+<body class="antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low dark:bg-surface-container-low h-screen w-64 fixed left-0 top-0 border-r border-outline-variant/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.05)] transition-all duration-300 ease-in-out hidden md:flex flex-col z-50">
+<div class="flex flex-col h-full py-6">
+<!-- Header -->
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full border-glow-primary overflow-hidden relative">
+<img alt="Admin Avatar" class="w-full h-full object-cover" data-alt="A futuristic cyberpunk portrait of a curator in an electric nightscape. Moody dark background with neon hot pink and cyan glows reflecting on high-tech augmented reality glasses. Geometric patterns and subtle scanlines in the shadows. High energy, synthwave aesthetic, 8k resolution, highly detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFaA0LeKzj8IP3Z1vtlA2HNHoKUmmffEK1LbOSD_MPvssvMwAMsdnE9LNO0W7_4Pop2OTbDDTlL9_k51zPtfkylue0vLavomIdGbQeUJonGvYXPwz3TM4ue19bZn6sU7oRCY5cKdLD7xSQwkxqZ9Q5YGlm4V3r6He2I3kWKfH78gQNoJ3Dxa9B2n6VVq5vpIjRetse6-Jc0on521zrFFctSjOvSbtJhnLl-4sfJ4k2-XRi9ZhZJNHRut1GaU1VN3LwhAiYD2le9vhs"/>
+</div>
+<div>
+<h1 class="text-xl font-headline font-bold tracking-wider text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)] glow-primary-text">Scroll Museum</h1>
+<p class="font-label text-xs text-on-surface-variant">Curator Portal</p>
+</div>
+</div>
+<!-- Tabs -->
+<div class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50" href="#">
+<span class="material-symbols-outlined font-label">dashboard</span>
+<span class="font-label text-sm">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 border-r-2 border-primary shadow-[0_0_15px_rgba(255,45,120,0.3)] glow-primary-text" href="#">
+<span class="material-symbols-outlined font-label" style="font-variation-settings: 'FILL' 1;">museum</span>
+<span class="font-label text-sm font-bold">Exhibits</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50" href="#">
+<span class="material-symbols-outlined font-label">collections_bookmark</span>
+<span class="font-label text-sm">Collections</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50" href="#">
+<span class="material-symbols-outlined font-label">menu_book</span>
+<span class="font-label text-sm">Guestbook</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 hover:bg-surface-variant/50" href="#">
+<span class="material-symbols-outlined font-label">settings</span>
+<span class="font-label text-sm">Settings</span>
+</a>
+</div>
+<!-- CTA -->
+<div class="px-4 mt-auto">
+<button class="w-full bg-surface-container border border-primary/50 text-primary font-label py-3 rounded hover:bg-primary/10 transition-all duration-300 glow-primary-box flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                    New Exhibit
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-64 relative h-screen overflow-hidden bg-background">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-md fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] z-40 border-b border-outline-variant/30 flex justify-between items-center h-16 px-8 transition-all focus-within:ring-1 focus-within:ring-secondary/50">
+<div class="flex-1 flex items-center">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container-high border-b border-secondary/50 text-on-surface font-body text-sm py-2 pl-10 pr-4 focus:outline-none focus:border-secondary focus:shadow-[0_2px_8px_rgba(0,255,204,0.2)] transition-all bg-transparent border-t-0 border-l-0 border-r-0 focus:ring-0 placeholder:text-on-surface-variant" placeholder="Search schematic..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Canvas Area -->
+<div class="w-full h-full pt-16 relative" id="map-container">
+<!-- Map Controls Overlay -->
+<div class="absolute top-24 left-8 z-30 flex flex-col gap-4">
+<div class="bg-surface-container/80 backdrop-blur border-glow-secondary p-4 rounded-lg w-64">
+<h2 class="font-headline font-bold text-secondary text-lg mb-1 glow-secondary-text">Sector Map</h2>
+<p class="font-label text-xs text-on-surface-variant mb-4">Navigating Deep Storage</p>
+<div class="flex flex-col gap-2 font-label text-xs">
+<button class="flex items-center justify-between p-2 hover:bg-surface-variant/50 rounded transition-colors text-primary" onclick="highlightWing('ai')">
+<span>AI Relics Wing</span>
+<span class="material-symbols-outlined text-sm">memory</span>
+</button>
+<button class="flex items-center justify-between p-2 hover:bg-surface-variant/50 rounded transition-colors text-secondary" onclick="highlightWing('ui')">
+<span>Dead UI Sector</span>
+<span class="material-symbols-outlined text-sm">web_asset_off</span>
+</button>
+<button class="flex items-center justify-between p-2 hover:bg-surface-variant/50 rounded transition-colors text-tertiary" onclick="highlightWing('algo')">
+<span>Lost Algorithms</span>
+<span class="material-symbols-outlined text-sm">account_tree</span>
+</button>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="bg-surface-container border border-outline-variant p-2 rounded hover:border-secondary hover:text-secondary transition-colors" title="Zoom In">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="bg-surface-container border border-outline-variant p-2 rounded hover:border-secondary hover:text-secondary transition-colors" title="Zoom Out">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<button class="bg-surface-container border border-outline-variant p-2 rounded hover:border-secondary hover:text-secondary transition-colors ml-auto" title="Reset View">
+<span class="material-symbols-outlined">filter_center_focus</span>
+</button>
+</div>
+</div>
+<!-- The Schematic Canvas -->
+<div class="absolute inset-0 overflow-hidden cursor-move flex items-center justify-center" id="schematic-canvas">
+<!-- Central Hub -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 group">
+<div class="w-24 h-24 rounded-full border-2 border-primary bg-surface-container-lowest/80 flex items-center justify-center node-active relative backdrop-blur-sm cursor-pointer">
+<span class="material-symbols-outlined text-4xl text-primary glow-primary-text">hub</span>
+<!-- Pulsing rings -->
+<div class="absolute inset-0 rounded-full border border-primary/30 animate-[ping_3s_cubic-bezier(0,0,0.2,1)_infinite]"></div>
+</div>
+<!-- Tooltip -->
+<div class="absolute -bottom-16 left-1/2 -translate-x-1/2 bg-surface border-glow-primary p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity w-48 text-center pointer-events-none">
+<h3 class="font-headline font-bold text-primary text-sm glow-primary-text">Main Hub</h3>
+<p class="font-body text-xs text-on-surface-variant mt-1">Core Routing Matrix</p>
+</div>
+</div>
+<!-- Wing: AI Relics (Top Left) -->
+<div class="absolute top-[20%] left-[20%] z-20 group wing-node" data-wing="ai">
+<div class="w-16 h-16 rounded border border-primary bg-surface-container/90 flex items-center justify-center cursor-pointer hover:bg-primary/20 transition-colors shadow-[0_0_15px_rgba(255,45,120,0.2)]">
+<span class="material-symbols-outlined text-3xl text-primary">memory</span>
+</div>
+<div class="absolute top-full mt-4 left-1/2 -translate-x-1/2 bg-surface-container-high border border-outline-variant p-2 rounded w-40 text-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30">
+<h4 class="font-headline font-bold text-sm text-on-surface">AI Relics</h4>
+<p class="font-label text-[10px] text-primary mt-1">Status: Unstable</p>
+</div>
+</div>
+<!-- Wing: Dead UI (Right) -->
+<div class="absolute top-[40%] right-[15%] z-20 group wing-node" data-wing="ui">
+<div class="w-20 h-12 rounded-lg border border-secondary bg-surface-container/90 flex items-center justify-center cursor-pointer hover:bg-secondary/20 transition-colors shadow-[0_0_15px_rgba(0,255,204,0.2)]">
+<span class="material-symbols-outlined text-2xl text-secondary">web_asset_off</span>
+</div>
+<div class="absolute top-full mt-4 left-1/2 -translate-x-1/2 bg-surface-container-high border border-outline-variant p-2 rounded w-40 text-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30">
+<h4 class="font-headline font-bold text-sm text-on-surface">Dead UI Sector</h4>
+<p class="font-label text-[10px] text-secondary mt-1">Status: Deprecated</p>
+</div>
+</div>
+<!-- Wing: Lost Algorithms (Bottom Left) -->
+<div class="absolute bottom-[20%] left-[30%] z-20 group wing-node" data-wing="algo">
+<div class="w-14 h-14 rounded-full border border-tertiary bg-surface-container/90 flex items-center justify-center cursor-pointer hover:bg-tertiary/20 transition-colors shadow-[0_0_15px_rgba(255,224,74,0.2)]">
+<span class="material-symbols-outlined text-2xl text-tertiary">account_tree</span>
+</div>
+<div class="absolute top-full mt-4 left-1/2 -translate-x-1/2 bg-surface-container-high border border-outline-variant p-2 rounded w-40 text-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30">
+<h4 class="font-headline font-bold text-sm text-on-surface">Lost Algorithms</h4>
+<p class="font-label text-[10px] text-tertiary mt-1">Status: Processing</p>
+</div>
+</div>
+<!-- Decorative Data Nodes -->
+<div class="absolute top-[10%] right-[30%] w-3 h-3 bg-secondary rounded-full shadow-[0_0_10px_#00ffcc] animate-pulse"></div>
+<div class="absolute bottom-[15%] right-[20%] w-2 h-2 bg-primary rounded-full shadow-[0_0_8px_#ff2d78] animate-pulse" style="animation-delay: 1s;"></div>
+<div class="absolute top-[60%] left-[15%] w-4 h-4 border border-tertiary rotate-45 flex items-center justify-center"><div class="w-1 h-1 bg-tertiary shadow-[0_0_5px_#ffe04a]"></div></div>
+<!-- Lines connecting Hub to Wings (SVG for easier drawing) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-10" id="connection-lines">
+<!-- Lines will be drawn by JS to connect nodes -->
+<path class="ai-path" d="M 50% 50% L 20% 20%" fill="none" stroke="rgba(255, 45, 120, 0.4)" stroke-dasharray="5,5" stroke-width="2"></path>
+<path class="ui-path" d="M 50% 50% L 85% 40%" fill="none" stroke="rgba(0, 255, 204, 0.4)" stroke-width="2"></path>
+<path class="algo-path" d="M 50% 50% L 30% 80%" fill="none" stroke="rgba(255, 224, 74, 0.4)" stroke-dasharray="10,2" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Detail Panel (Right Side, Initially Hidden/Collapsed) -->
+<aside class="absolute top-16 right-0 bottom-0 w-80 bg-surface-container-low border-l border-outline-variant/30 transform translate-x-full transition-transform duration-300 z-30 flex flex-col" id="detail-panel">
+<div class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-surface-container/50">
+<h3 class="font-headline font-bold text-lg text-on-surface" id="panel-title">Sector Details</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors" onclick="closePanel()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-6 flex-1 overflow-y-auto">
+<div class="w-full h-32 rounded-lg border-glow-secondary mb-6 relative overflow-hidden bg-surface-container-highest">
+<!-- Placeholder for wing specific image -->
+<div class="absolute inset-0 bg-gradient-to-br from-surface to-background opacity-80"></div>
+<span class="material-symbols-outlined absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-4xl text-secondary opacity-50" id="panel-icon">data_object</span>
+</div>
+<div class="space-y-4 font-body text-sm text-on-surface-variant">
+<p id="panel-desc">Select a sector on the schematic to view detailed metrics and operational status.</p>
+<div class="border border-outline-variant/50 rounded p-3 bg-surface-container">
+<div class="flex justify-between mb-1">
+<span class="font-label text-xs text-on-surface">Data Integrity</span>
+<span class="font-label text-xs text-secondary" id="panel-integrity">--%</span>
+</div>
+<div class="w-full bg-surface-bright h-1 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-0 transition-all duration-1000" id="panel-integrity-bar"></div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<script>
+        const panel = document.getElementById('detail-panel');
+        const wingData = {
+            'ai': {
+                title: 'AI Relics Wing',
+                icon: 'memory',
+                desc: 'Storage facility for early machine learning models and neural net prototypes. Caution: Highly erratic energy signatures detected. Neon pink glows indicate active processing nodes.',
+                integrity: 42,
+                colorClass: 'text-primary'
+            },
+            'ui': {
+                title: 'Dead UI Sector',
+                icon: 'web_asset_off',
+                desc: 'A graveyard of forgotten interfaces, skeuomorphic buttons, and deprecated layout frameworks. Frozen in cyan stasis. Stable but inaccessible.',
+                integrity: 89,
+                colorClass: 'text-secondary'
+            },
+            'algo': {
+                title: 'Lost Algorithms',
+                icon: 'account_tree',
+                desc: 'Sorting algorithms that never quite worked perfectly. A tangled web of infinite loops suspended in warning-yellow data streams.',
+                integrity: 15,
+                colorClass: 'text-tertiary'
+            }
+        };
+
+        function highlightWing(wingId) {
+            // Reset highlights
+            document.querySelectorAll('.wing-node').forEach(n => {
+                n.classList.remove('scale-110');
+                n.style.zIndex = '20';
+            });
+            
+            // Highlight selected
+            const node = document.querySelector(`.wing-node[data-wing="${wingId}"]`);
+            if(node) {
+                node.classList.add('scale-110');
+                node.style.zIndex = '40';
+            }
+
+            // Update Panel
+            const data = wingData[wingId];
+            document.getElementById('panel-title').textContent = data.title;
+            document.getElementById('panel-title').className = `font-headline font-bold text-lg ${data.colorClass}`;
+            document.getElementById('panel-icon').textContent = data.icon;
+            document.getElementById('panel-desc').textContent = data.desc;
+            document.getElementById('panel-integrity').textContent = `${data.integrity}%`;
+            
+            setTimeout(() => {
+                document.getElementById('panel-integrity-bar').style.width = `${data.integrity}%`;
+                // Set bar color based on wing
+                const bar = document.getElementById('panel-integrity-bar');
+                bar.className = `h-full transition-all duration-1000 ${wingId === 'ai' ? 'bg-primary' : wingId === 'ui' ? 'bg-secondary' : 'bg-tertiary'}`;
+            }, 300);
+
+            // Open Panel
+            panel.classList.remove('translate-x-full');
+        }
+
+        function closePanel() {
+            panel.classList.add('translate-x-full');
+            document.querySelectorAll('.wing-node').forEach(n => n.classList.remove('scale-110'));
+            setTimeout(() => {
+                document.getElementById('panel-integrity-bar').style.width = '0%';
+            }, 300);
+        }
+
+        // Add click listeners to canvas nodes
+        document.querySelectorAll('.wing-node').forEach(node => {
+            node.addEventListener('click', (e) => {
+                highlightWing(node.dataset.wing);
+            });
+        });
+
+        // Simple pan effect (very basic implementation for visual feel)
+        const canvas = document.getElementById('schematic-canvas');
+        let isDragging = false;
+        let startX, startY, scrollLeft, scrollTop;
+
+        canvas.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            canvas.classList.add('cursor-grabbing');
+            startX = e.pageX - canvas.offsetLeft;
+            startY = e.pageY - canvas.offsetTop;
+            // For a real app, apply transform translate to a container div instead of scroll
+        });
+        
+        canvas.addEventListener('mouseleave', () => {
+            isDragging = false;
+            canvas.classList.remove('cursor-grabbing');
+        });
+        
+        canvas.addEventListener('mouseup', () => {
+            isDragging = false;
+            canvas.classList.remove('cursor-grabbing');
+        });
+    </script>
+</body></html>

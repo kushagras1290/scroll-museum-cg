@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lost Algorithms - Scroll Museum</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700;800&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#ffe0ec",
+                    "on-tertiary-container": "#fff0c0",
+                    "on-background": "#e8e0f0",
+                    "on-secondary-container": "#c0fff4",
+                    "surface": "#0f0f1a",
+                    "on-error": "#1a0000",
+                    "on-primary-fixed": "#3d0020",
+                    "primary-fixed-dim": "#ff80aa",
+                    "on-primary-fixed-variant": "#8c0038",
+                    "on-error-container": "#ffa0a0",
+                    "on-tertiary-fixed-variant": "#665200",
+                    "secondary-fixed-dim": "#00e6b8",
+                    "error": "#ff4444",
+                    "surface-container-high": "#1e1e30",
+                    "tertiary-fixed": "#fff0c0",
+                    "inverse-surface": "#e8e0f0",
+                    "tertiary-container": "#665200",
+                    "primary-container": "#b3004e",
+                    "on-surface-variant": "#a098b0",
+                    "on-primary-container": "#ffe0ec",
+                    "outline": "#5a5068",
+                    "inverse-on-surface": "#0a0a12",
+                    "error-container": "#3d0f0f",
+                    "surface-tint": "#ff2d78",
+                    "surface-bright": "#1a1a2e",
+                    "outline-variant": "#302840",
+                    "surface-container": "#141422",
+                    "primary": "#ff2d78",
+                    "surface-variant": "#1e1e30",
+                    "tertiary": "#ffe04a",
+                    "secondary-container": "#004d3d",
+                    "on-secondary": "#001a1a",
+                    "surface-container-low": "#111118",
+                    "secondary-fixed": "#c0fff4",
+                    "surface-dim": "#0f0f1a",
+                    "on-tertiary-fixed": "#1a1000",
+                    "on-tertiary": "#1a1000",
+                    "tertiary-fixed-dim": "#ffe04a",
+                    "on-secondary-fixed-variant": "#004d4d",
+                    "surface-container-highest": "#28283e",
+                    "on-primary": "#1a0010",
+                    "on-surface": "#e8e0f0",
+                    "on-secondary-fixed": "#001a1a",
+                    "surface-container-lowest": "#0a0a12",
+                    "background": "#0a0a12",
+                    "secondary": "#00ffcc",
+                    "inverse-primary": "#8c0038"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {},
+            "fontFamily": {
+                    "headline": ["Sora"],
+                    "display": ["Sora"],
+                    "body": ["Inter"],
+                    "label": ["Space Grotesk"]
+            },
+            "fontSize": {}
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            background-image: 
+                linear-gradient(rgba(0, 255, 204, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 204, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-position: center center;
+        }
+        
+        .neon-text-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-text-secondary { text-shadow: 0 0 8px currentColor; }
+        .neon-text-tertiary { text-shadow: 0 0 8px currentColor; }
+        
+        .neon-border-glow {
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.05);
+        }
+        .neon-border-glow:hover {
+            border-color: rgba(0, 255, 204, 0.6);
+            box-shadow: 0 0 16px rgba(0, 255, 204, 0.2), inset 0 0 12px rgba(0, 255, 204, 0.1);
+        }
+
+        .neon-border-glow-primary {
+            border: 1px solid rgba(255, 45, 120, 0.3);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.05);
+        }
+        .neon-border-glow-primary:hover {
+            border-color: rgba(255, 45, 120, 0.6);
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.2), inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+        
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 10;
+            position: absolute;
+            pointer-events: none;
+            background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(0,255,204,0.05) 50%, rgba(0,0,0,0) 100%);
+            opacity: 0.1;
+            animation: scanline 8s linear infinite;
+        }
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+    </style>
+</head>
+<body class="font-body antialiased relative min-h-screen flex flex-col overflow-x-hidden selection:bg-primary/30 selection:text-primary">
+<div class="scanline"></div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-gradient-to-b from-background/80 to-transparent">
+<div class="flex justify-between items-center px-8 py-6 w-full">
+<div class="font-headline font-bold text-xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)] neon-text-primary">
+                Scroll Museum
+            </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant font-label hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Gallery</a>
+<a class="text-primary border-b border-primary/50 drop-shadow-[0_0_8px_rgba(255,45,120,0.5)] font-label font-bold scale-95 transition-transform" href="#">Collections</a>
+<a class="text-on-surface-variant font-label hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">Guestbook</a>
+<a class="text-on-surface-variant font-label hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300" href="#">About</a>
+</div>
+<div>
+<button class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] transition-all duration-300 p-2">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col gap-4 px-2 fixed left-6 top-1/2 -translate-y-1/2 rounded-full py-6 bg-surface/40 backdrop-blur-md border border-primary/20 shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] z-40" style="box-shadow: 0 0 20px rgba(10,10,18,0.5);">
+<div class="text-center mb-4 hidden group-hover:block transition-opacity">
+<h3 class="font-headline text-primary text-xs font-bold neon-text-primary">Floor Map</h3>
+<p class="font-label text-[10px] text-on-surface-variant">Museum Journey</p>
+</div>
+<a class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all group relative" href="#" title="Floor 1">
+<span class="material-symbols-outlined">museum</span>
+<span class="absolute left-14 font-label text-xs uppercase tracking-widest text-on-surface opacity-0 group-hover:opacity-100 whitespace-nowrap bg-surface-container px-2 py-1 rounded neon-border-glow transition-opacity pointer-events-none">Floor 1</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all group relative" href="#" title="Floor 2">
+<span class="material-symbols-outlined">layers</span>
+<span class="absolute left-14 font-label text-xs uppercase tracking-widest text-on-surface opacity-0 group-hover:opacity-100 whitespace-nowrap bg-surface-container px-2 py-1 rounded neon-border-glow transition-opacity pointer-events-none">Floor 2</span>
+</a>
+<a class="flex items-center justify-center bg-primary text-on-primary rounded-full w-10 h-10 drop-shadow-[0_0_12px_rgba(255,45,120,0.6)] scale-110 group relative" href="#" title="Floor 3">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="absolute left-14 font-label text-xs uppercase tracking-widest text-primary opacity-0 group-hover:opacity-100 whitespace-nowrap bg-surface-container px-2 py-1 rounded neon-border-glow-primary transition-opacity pointer-events-none">Floor 3</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant w-10 h-10 hover:bg-surface-variant/50 rounded-full transition-all group relative" href="#" title="Zenith">
+<span class="material-symbols-outlined">explore</span>
+<span class="absolute left-14 font-label text-xs uppercase tracking-widest text-on-surface opacity-0 group-hover:opacity-100 whitespace-nowrap bg-surface-container px-2 py-1 rounded neon-border-glow transition-opacity pointer-events-none">Zenith</span>
+</a>
+</aside>
+<!-- Main Content -->
+<main class="flex-grow pt-32 pb-24 px-6 md:px-24 max-w-[1600px] mx-auto w-full relative z-10">
+<!-- Header -->
+<header class="mb-16 border-b border-secondary/20 pb-8 relative">
+<div class="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-secondary to-transparent opacity-50 shadow-[0_0_8px_rgba(0,255,204,0.8)]"></div>
+<div class="inline-flex items-center gap-3 px-3 py-1 bg-secondary/10 border border-secondary/30 rounded-full mb-6 neon-border-glow">
+<span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(0,255,204,1)] animate-pulse"></span>
+<span class="font-label text-secondary text-xs uppercase tracking-widest neon-text-secondary">Archive Sector 7G</span>
+</div>
+<h1 class="font-headline text-5xl md:text-7xl font-bold text-on-surface mb-4 tracking-tight">
+                Lost <span class="text-secondary neon-text-secondary inline-block">Algorithms</span>
+</h1>
+<p class="font-body text-on-surface-variant text-lg max-w-2xl leading-relaxed">
+                Recovered fragments of rogue code execution from the pre-collapse networks. These specimens exhibit emergent behaviors defying standard logic parameters. Proceed with analytical caution.
+            </p>
+</header>
+<!-- Data Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Specimen 01 -->
+<article class="bg-surface-container rounded-xl overflow-hidden neon-border-glow flex flex-col group relative transition-transform duration-500 hover:-translate-y-1">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+<div class="h-48 relative overflow-hidden bg-surface-container-highest border-b border-outline-variant/30">
+<img alt="Specimen Visualization" class="w-full h-full object-cover opacity-60 mix-blend-screen group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="Abstract macro shot of a complex cybernetic circuit board immersed in dark shadowy tones, illuminated by intense, glowing cyan and magenta data paths. The lighting is moody and atmospheric, typical of a high-tech cyberpunk nightscape, creating a feeling of mysterious digital artifacts. Intricate details of microchips and glowing pathways suggest advanced, perhaps alien, computational processes running in the dark." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeysKRFUqd219aotkNfLoS4JlM76q3pyPKh74rImAia426RHenOVNacLIUSx8uYDYULuza24cgaU3ai-vhZ3ndpyzL80NsctW81ZCbVSgsW_ZNuAerdQcjc6c3yjCADpWDrLn-G01NEolwUmoFoTr4tgTF8459LLhu2z3L_asRAejNtMkRF1jSIqumyLJdinHMnV8zODnY6MTDS7nmRXdm--wwe3M4oB4GjMFqBL7i0Jmx_RuQ-lr95QUhP9ecPEc3X-8So18oktkw"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-surface/80 backdrop-blur border border-secondary/40 text-secondary font-label text-[10px] uppercase px-2 py-1 rounded shadow-[0_0_8px_rgba(0,255,204,0.3)]">ID: #00F-C</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow relative z-10">
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline text-xl font-bold text-on-surface">Recursive Echo</h2>
+<div class="flex items-center gap-1.5 text-primary text-xs font-label">
+<span class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_5px_rgba(255,45,120,0.8)]"></span>
+                            Status: Encrypted
+                        </div>
+</div>
+<p class="font-body text-sm text-on-surface-variant mb-6 flex-grow">
+                        A self-replicating loop found dormant in abandoned server farms. Attempts to analyze its core routine result in temporary sensory data corruption.
+                    </p>
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-lg p-4 font-label text-xs text-on-surface-variant overflow-x-auto relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary/50"></div>
+<code class="text-secondary/80">
+<span class="text-tertiary">while</span> (true) {<br/>
+  <span class="text-primary">void</span> memory = consume(host);<br/>
+  <span class="text-tertiary">if</span> (memory.is_empty()) break;<br/>
+  echo(memory);<br/>
+}
+                        </code>
+</div>
+</div>
+</article>
+<!-- Specimen 02 -->
+<article class="bg-surface-container rounded-xl overflow-hidden neon-border-glow flex flex-col group relative transition-transform duration-500 hover:-translate-y-1">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+<div class="h-48 relative overflow-hidden bg-surface-container-highest border-b border-outline-variant/30">
+<img alt="Specimen Visualization" class="w-full h-full object-cover opacity-60 mix-blend-screen group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="Close up view of cascading green matrix-like digital rain code falling against a pitch black background. The chaotic stream of letters and numbers creates a hypnotic, deeply technical atmosphere characteristic of a retro-futuristic dystopia. Neon cyan and deep pink artifacts occasionally glitch through the falling text, adding a sense of corrupted, lost information in an electric nightscape." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBItZurrGkcVTNbHlLBrBAuTe_vS6LnyMJO81yxQSRH65Ic3Rl4Eo0wGfNiCd74aExUQU8-779HN-UeBKlqcTiun3zFuAd6frnnqmFIJUkDgoX2Iqpjj_hzSiJv7IrA-jv2L_j9AIpK5WKoMvVmY2FvZqe3WOGvhjTnTE_tuhKFVOVGcef1B6_7XyBSwdewUGO9dZ4VsnXfjxHPpk2Tbatw97h5enlGChBgdajbgVsrm7IxMBQe2i1RGQxs2yRNMhHngiTkYj6Fk3I8"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-surface/80 backdrop-blur border border-secondary/40 text-secondary font-label text-[10px] uppercase px-2 py-1 rounded shadow-[0_0_8px_rgba(0,255,204,0.3)]">ID: #9A2-X</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow relative z-10">
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline text-xl font-bold text-on-surface">Phantom Sorter</h2>
+<div class="flex items-center gap-1.5 text-secondary text-xs font-label">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary shadow-[0_0_5px_rgba(0,255,204,0.8)]"></span>
+                            Status: Decoded
+                        </div>
+</div>
+<p class="font-body text-sm text-on-surface-variant mb-6 flex-grow">
+                        An optimization algorithm that rearranges unstructured data files into geometrically perfect but human-unreadable patterns. Origin unknown.
+                    </p>
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-lg p-4 font-label text-xs text-on-surface-variant overflow-x-auto relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary/50"></div>
+<code class="text-secondary/80">
+<span class="text-tertiary">def</span> <span class="text-on-surface">sort_chaos</span>(data):<br/>
+  matrix = <span class="text-primary">hyper_dimensional_cast</span>(data)<br/>
+  <span class="text-tertiary">return</span> matrix.align(<span class="text-primary">void_state</span>)
+                        </code>
+</div>
+</div>
+</article>
+<!-- Specimen 03 -->
+<article class="bg-surface-container rounded-xl overflow-hidden neon-border-glow flex flex-col group relative transition-transform duration-500 hover:-translate-y-1 md:col-span-2 lg:col-span-1">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+<div class="h-48 relative overflow-hidden bg-surface-container-highest border-b border-outline-variant/30">
+<img alt="Specimen Visualization" class="w-full h-full object-cover opacity-60 mix-blend-screen group-hover:scale-105 transition-transform duration-700 ease-in-out filter saturate-150 hue-rotate-180" data-alt="Abstract digital rendering of a shattered, glowing geometric sphere floating in a vast, dark, cavernous space. Vibrant, electric pink and neon yellow cracks run through the structure, emitting a soft, diffused light that reflects off the unseen surrounding walls. The composition feels moody, dramatic, and intensely cyberpunk, representing a fractured piece of advanced, lost technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGo6eoVkFc14FhoieHCNIAHKaC6z2GV4PgyQc3V-iKF8Sfbvo6KlxC43-iQCBn5A6l0ahVQq9aK3dafQihwdULvGAKDAMTiSBmNwoqChRDyIFQgVNYT2XRcQN5gzEK0MhluoXe70W9MOFdbfBUVfKHXWtZ-KSo7M1WUyTI6CG_sbKekM8hTr7QyrESXvQ7PnIMzdViZRz4HkIqpbksdVWAyN1x5itHxqah88q-e1g7L7UYr9tiYb1ofWAF7xqaf1sJLPv4RfkrtbtB"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-surface/80 backdrop-blur border border-secondary/40 text-secondary font-label text-[10px] uppercase px-2 py-1 rounded shadow-[0_0_8px_rgba(0,255,204,0.3)]">ID: #ERR-1</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow relative z-10">
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline text-xl font-bold text-on-surface">Null Pointer Swarm</h2>
+<div class="flex items-center gap-1.5 text-tertiary text-xs font-label">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary shadow-[0_0_5px_rgba(255,224,74,0.8)] animate-ping"></span>
+                            Status: Volatile
+                        </div>
+</div>
+<p class="font-body text-sm text-on-surface-variant mb-6 flex-grow">
+                        A cluster of orphaned references that coalesced into a swarm intelligence. It aggressively seeks valid memory addresses to consume, leaving dead space in its wake.
+                    </p>
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-lg p-4 font-label text-xs text-on-surface-variant overflow-x-auto relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary/50"></div>
+<code class="text-secondary/80">
+ptr = <span class="text-tertiary">NULL</span>;<br/>
+<span class="text-primary">throw</span> <span class="text-on-surface">SegmentationFault</span>()<br/>
+<span class="text-on-surface-variant opacity-50">// system panic...</span><br/>
+<span class="text-primary">await</span> assimilation();
+                        </code>
+</div>
+</div>
+</article>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-12 border-t border-outline-variant/20 relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 max-w-7xl mx-auto gap-6">
+<div class="font-headline font-bold text-on-surface text-lg tracking-wide">
+                Scroll Museum
+            </div>
+<div class="flex gap-8">
+<a class="font-label text-xs text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Curator Mode</a>
+<a class="font-label text-xs text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Privacy</a>
+<a class="font-label text-xs text-on-surface-variant hover:text-tertiary transition-colors duration-200" href="#">Terms</a>
+</div>
+<div class="font-body text-sm text-secondary neon-text-secondary opacity-70">
+                © 2024 Scroll Museum. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

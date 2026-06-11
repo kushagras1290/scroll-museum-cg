@@ -1,0 +1,30 @@
+# Scroll Museum - Project Planning
+
+## Vision
+A premium, cinematic digital museum where scrolling is the primary interaction. Dark, retro-futuristic aesthetic (Neon Tokyo) with high-motion fidelity.
+
+## Phase 1: Core Experience (8 Screens)
+1. **Museum Entrance (Landing)**: Hero section with cinematic lighting and entrance animation.
+2. **First Exhibit Reveal**: 'The First Prompt Ever Written' - deep archival focus.
+3. **Hallway Transition**: A horizontal scroll section connecting exhibits.
+4. **Artifact Chamber**: 'A Database That Dreamed' - 3D/Interactive focus.
+5. **Curator Notes Section**: AI-style typed storytelling layout.
+6. **Collection Wall**: A thematic grid of 'AI Relics' and 'Dead Interfaces'.
+7. **Visitor Guestbook**: Interactive form for leaving museum notes.
+8. **Museum Exit**: Final CTA and closing credits.
+
+## Phase 2: Gallery & Discovery (6 Screens)
+9. **Main Gallery**: Full grid of all museum exhibits.
+10. **Category View**: Filtered view for 'Interface Fossils'.
+11. **Exhibit Detail (Standard)**: High-fidelity focus on 'The Cursor That Escaped'.
+12. **Exhibit Detail (3D)**: Interactive 3D viewer for 'The Forgotten Loading Screen'.
+13. **Collection Detail**: Story-driven page for 'The Dead UI Wing'.
+14. **About Page**: Technical documentation and credits.
+
+## Phase 3: Admin & Meta (6 Screens)
+15. **Admin Login**: Secure entry to the curator dashboard.
+16. **Admin Dashboard**: Overview of museum stats and latest visitor notes.
+17. **Exhibit Management**: Table view for curating artifacts.
+18. **New Exhibit Form**: Interface for creating surreal artifacts.
+19. **Guestbook Moderation**: Approval workflow for visitor messages.
+20. **Visual Settings**: Control over theme, effects, and particles.

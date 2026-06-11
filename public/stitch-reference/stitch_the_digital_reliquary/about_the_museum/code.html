@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - About</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#0a0a12",
+                      "secondary-container": "#004d3d",
+                      "on-tertiary-container": "#fff0c0",
+                      "primary": "#ff2d78",
+                      "inverse-surface": "#e8e0f0",
+                      "secondary-fixed-dim": "#00e6b8",
+                      "on-secondary": "#001a1a",
+                      "on-primary-container": "#ffe0ec",
+                      "on-tertiary-fixed-variant": "#665200",
+                      "inverse-on-surface": "#0a0a12",
+                      "surface-container": "#141422",
+                      "on-primary": "#1a0010",
+                      "surface-container-low": "#111118",
+                      "on-tertiary": "#1a1000",
+                      "on-error": "#1a0000",
+                      "on-secondary-fixed-variant": "#004d4d",
+                      "surface-container-highest": "#28283e",
+                      "background": "#0a0a12",
+                      "tertiary-container": "#665200",
+                      "on-secondary-fixed": "#001a1a",
+                      "surface-bright": "#1a1a2e",
+                      "error": "#ff4444",
+                      "surface": "#0f0f1a",
+                      "outline-variant": "#302840",
+                      "secondary-fixed": "#c0fff4",
+                      "tertiary-fixed": "#fff0c0",
+                      "secondary": "#00ffcc",
+                      "on-surface-variant": "#a098b0",
+                      "on-background": "#e8e0f0",
+                      "surface-dim": "#0f0f1a",
+                      "surface-tint": "#ff2d78",
+                      "on-tertiary-fixed": "#1a1000",
+                      "inverse-primary": "#8c0038",
+                      "error-container": "#3d0f0f",
+                      "tertiary": "#ffe04a",
+                      "on-primary-fixed-variant": "#8c0038",
+                      "on-primary-fixed": "#3d0020",
+                      "on-secondary-container": "#c0fff4",
+                      "primary-fixed": "#ffe0ec",
+                      "on-error-container": "#ffa0a0",
+                      "primary-container": "#b3004e",
+                      "on-surface": "#e8e0f0",
+                      "primary-fixed-dim": "#ff80aa",
+                      "outline": "#5a5068",
+                      "tertiary-fixed-dim": "#ffe04a",
+                      "surface-variant": "#1e1e30",
+                      "surface-container-high": "#1e1e30"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Sora"
+                      ],
+                      "display": [
+                              "Sora"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            background-image: linear-gradient(theme('colors.surface-container-lowest') 1px, transparent 1px),
+                              linear-gradient(90deg, theme('colors.surface-container-lowest') 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center;
+        }
+        
+        .neon-text-primary {
+            text-shadow: 0 0 8px currentColor;
+        }
+        
+        .neon-border-primary {
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+        
+        .neon-border-secondary {
+            border: 1px solid rgba(0, 255, 204, 0.5);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1);
+        }
+        
+        .neon-button:hover {
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4);
+            border-color: theme('colors.primary');
+        }
+        
+        .glass-card {
+            background: rgba(20, 20, 34, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="font-body min-h-screen flex flex-col pt-20">
+<!-- Top Navigation Anchor -->
+<nav class="bg-surface/80 backdrop-blur-md font-headline text-on-surface docked full-width top-0 border-b border-primary/20 shadow-[0_0_20px_rgba(255,45,120,0.1)] fixed top-0 w-full z-50 flex justify-between items-center px-6 py-3">
+<div class="text-2xl font-bold tracking-tighter text-primary dark:text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">
+            Scroll Museum
+        </div>
+<div class="hidden md:flex space-x-8">
+<!-- No active state for generic 'About' page based on JSON, defaulting to inactive styles for main flow items if they existed, but this is a standalone header derived from JSON -->
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all active:scale-95 duration-200" href="#">Exhibits</a>
+<a class="text-primary font-bold border-b-2 border-primary hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all active:scale-95 duration-200" href="#">About</a>
+<a class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all active:scale-95 duration-200" href="#">Collections</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary hover:drop-shadow-[0_0_8px_rgba(0,255,204,0.6)] transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow container mx-auto px-6 py-12 flex flex-col gap-16">
+<!-- Header / Vision -->
+<header class="text-center max-w-3xl mx-auto space-y-6">
+<h1 class="font-headline text-5xl font-bold text-primary neon-text-primary tracking-tight">The Architecture of Memory</h1>
+<p class="font-label text-xl text-secondary uppercase tracking-widest">System Documentation &amp; Vision</p>
+<p class="text-on-surface-variant text-lg leading-relaxed mt-6">
+                Scroll Museum is an exploration of digital permanence in an ephemeral age. We architect virtual spaces to catalog, preserve, and illuminate cultural artifacts through the lens of retro-futurism. This document serves as the technical schematic for our ongoing endeavor.
+            </p>
+</header>
+<!-- Tech Stack Bento Grid -->
+<section class="space-y-8">
+<h2 class="font-headline text-3xl font-bold border-b border-primary/30 pb-2 inline-block">Core Technologies</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Stack Item 1 -->
+<div class="glass-card p-8 rounded-lg neon-border-secondary flex flex-col items-start gap-4 hover:-translate-y-1 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl text-secondary" data-icon="memory">memory</span>
+<h3 class="font-label text-xl font-bold text-on-surface uppercase">Next.js Framework</h3>
+<p class="text-sm text-on-surface-variant flex-grow">Server-side rendering and static generation form the backbone of our archival infrastructure, ensuring lightning-fast retrieval of high-fidelity exhibits across the global network.</p>
+<div class="mt-4 px-3 py-1 bg-surface-container-high rounded text-xs font-label text-tertiary border border-tertiary/30">v14.x deployed</div>
+</div>
+<!-- Stack Item 2 -->
+<div class="glass-card p-8 rounded-lg neon-border-primary flex flex-col items-start gap-4 hover:-translate-y-1 transition-transform duration-300 md:col-span-2">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="view_in_ar">view_in_ar</span>
+<h3 class="font-label text-xl font-bold text-primary neon-text-primary uppercase">Three.js Engine</h3>
+<p class="text-sm text-on-surface-variant max-w-xl">Powering the immersive spatial galleries. We utilize WebGL to construct moody, neon-lit 3D environments that host artifacts. Custom shaders manipulate lighting to create the signature 'Electric Nightscape' aesthetic, ensuring every exhibit glows with digital vitality.</p>
+<div class="flex gap-2 mt-4">
+<span class="px-3 py-1 bg-surface-container-high rounded text-xs font-label text-secondary border border-secondary/30">WebGL2</span>
+<span class="px-3 py-1 bg-surface-container-high rounded text-xs font-label text-secondary border border-secondary/30">Custom Shaders</span>
+</div>
+</div>
+<!-- Stack Item 3 -->
+<div class="glass-card p-8 rounded-lg neon-border-secondary flex flex-col items-start gap-4 hover:-translate-y-1 transition-transform duration-300 md:col-span-2">
+<span class="material-symbols-outlined text-4xl text-secondary" data-icon="animation">animation</span>
+<h3 class="font-label text-xl font-bold text-on-surface uppercase">Framer Motion</h3>
+<p class="text-sm text-on-surface-variant max-w-xl">Choreographing the user journey. Fluid transitions between archival states prevent jarring context switches. Every interface element is physics-based, reacting to user input with mechanical precision and ethereal smoothness.</p>
+<div class="flex gap-2 mt-4">
+<span class="px-3 py-1 bg-surface-container-high rounded text-xs font-label text-secondary border border-secondary/30">Spring Physics</span>
+</div>
+</div>
+<!-- Stack Item 4 -->
+<div class="glass-card p-8 rounded-lg border border-outline-variant flex flex-col items-start gap-4 hover:-translate-y-1 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl text-on-surface" data-icon="database">database</span>
+<h3 class="font-label text-xl font-bold text-on-surface uppercase">Data Store</h3>
+<p class="text-sm text-on-surface-variant flex-grow">A distributed ledger of cultural heritage, heavily indexed for instantaneous cross-referencing of historical eras and artistic movements.</p>
+</div>
+</div>
+</section>
+<!-- Curators Gallery (Team) -->
+<section class="space-y-8 mt-12">
+<div class="flex justify-between items-end border-b border-primary/30 pb-2">
+<h2 class="font-headline text-3xl font-bold">The Curators</h2>
+<span class="font-label text-sm text-secondary uppercase tracking-widest">Active Personnel</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Profile 1 -->
+<div class="group relative overflow-hidden rounded-lg bg-surface-container glass-card border border-outline-variant hover:border-primary transition-colors duration-300">
+<div class="aspect-square w-full bg-surface-container-highest relative overflow-hidden">
+<img alt="Profile photo" class="object-cover w-full h-full opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 mix-blend-luminosity group-hover:mix-blend-normal" data-alt="A striking portrait of a female digital artist in a neon-lit cyberpunk environment. She is illuminated by a stark, hot pink glow from the left and a cool cyan glow from the right, reflecting off her dark clothing. The background is a moody, near-black blur hinting at a futuristic metropolis. The overall aesthetic is high-contrast, edgy, and technologically advanced, fitting a retro-futuristic theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQZyl_fN7pkOcr9zS-AfMmSpkhsUiK7oxooL1Arbb2MZbrvmkjDmwHPnXjDNCLGaBtM3cS5_p3SMMRfzUwoiTHSRUEGkYUJRjEKubPoa4k5sm47oQlYQ3Kfpay_xWfxRqNuOS-6MoEWKhSCIkbQH6kGoJlODMBBD7JvKsnx62udjgSh8f7MmPlJ4-rEg-ZwVxQSaihiWYepc8f4IF6gp4fabkQLb6l4GVc67dPFv-ivpqFwRn7UDeZj5gSXkpXzw1CmDjcX1zv56c2"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+<div class="p-4 absolute bottom-0 left-0 w-full backdrop-blur-md bg-background/50 border-t border-primary/20">
+<h3 class="font-headline font-bold text-lg text-primary">Elara Vance</h3>
+<p class="font-label text-xs text-secondary uppercase tracking-wider">Lead Architect</p>
+</div>
+</div>
+<!-- Profile 2 -->
+<div class="group relative overflow-hidden rounded-lg bg-surface-container glass-card border border-outline-variant hover:border-primary transition-colors duration-300">
+<div class="aspect-square w-full bg-surface-container-highest relative overflow-hidden">
+<img alt="Profile photo" class="object-cover w-full h-full opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 mix-blend-luminosity group-hover:mix-blend-normal" data-alt="A moody portrait of a male creative developer looking intently off-camera. His face is lit by the harsh glow of a monitor, casting deep shadows across his features. The environment is dark and technical, with subtle grid-like patterns barely visible in the background. The lighting emphasizes a stark, utilitarian cyberpunk aesthetic with a high contrast between dark blues and bright screens." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCewS5c66FCGwAmpBTmomoj5J317M5uX7UjQQ0a1ZpxJmdAaVnG3a-ERCDBKiAf9UYqd86NJuTMxel0505tCgY2BJHYhZHffck3cb8aDxb-rXWb7xqJpBytEWgxynPzj3sarJWx0ilfZGMd0XjlYcdvE-mr7JaI7LLZYja-rsH1jCmfXdwMDbKYMlulhRU9vpQi-TBssUFBPMtCTq7qGSXbL0y2Rs8wJu51jb-wyuHCJq1vhmimNx3lMuyu7hTKJYeHhdeteZFlmWOk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+<div class="p-4 absolute bottom-0 left-0 w-full backdrop-blur-md bg-background/50 border-t border-primary/20">
+<h3 class="font-headline font-bold text-lg text-primary">Julian Rex</h3>
+<p class="font-label text-xs text-secondary uppercase tracking-wider">Spatial Engineer</p>
+</div>
+</div>
+<!-- Profile 3 -->
+<div class="group relative overflow-hidden rounded-lg bg-surface-container glass-card border border-outline-variant hover:border-primary transition-colors duration-300">
+<div class="aspect-square w-full bg-surface-container-highest relative overflow-hidden">
+<img alt="Profile photo" class="object-cover w-full h-full opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 mix-blend-luminosity group-hover:mix-blend-normal" data-alt="An edgy portrait of a female archivist standing in a dark, structured corridor. She wears minimalist, futuristic attire in deep blacks. The lighting is dominated by a warm neon yellow rim light that creates a glowing silhouette against a dark, moody background. The scene feels immersive and cinematic, capturing the essence of a high-tech nightscape." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaSQ8mv60NM8ESDWf7UhEV8LY-tOWFbPysHaimUHNaSKM5T0yhKX5jAD9IAEdtw3yiwrJ_b0TFTra4LZLQkwHcX_S-yANmtX5MR7T3tBXowo8fd6e_FLLfrILuKI9mVmziNQIvVoqVdU9V3fGcKmaY0JDZZqERUIrs9kxEepFuKhDmQgcjrf8MH8ut43POS5XL42Nl9EA5YTN88SwJVw9zX--BHLTx_N5pIv3ZyH0vygUfy4TT5QuLftVeYtPngSfPpgIwmMJWHJhM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+<div class="p-4 absolute bottom-0 left-0 w-full backdrop-blur-md bg-background/50 border-t border-primary/20">
+<h3 class="font-headline font-bold text-lg text-primary">Sari Chen</h3>
+<p class="font-label text-xs text-secondary uppercase tracking-wider">Data Archivist</p>
+</div>
+</div>
+<!-- Join Us CTA -->
+<div class="flex items-center justify-center p-6 border-2 border-dashed border-outline-variant rounded-lg hover:border-secondary transition-colors duration-300 group cursor-pointer bg-surface/30">
+<div class="text-center space-y-4">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-secondary transition-colors" data-icon="add_circle">add_circle</span>
+<h3 class="font-label font-bold text-lg text-on-surface group-hover:text-secondary uppercase">Initiate Protocol</h3>
+<p class="text-xs text-on-surface-variant">Open positions available</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="mt-20 border-t border-surface-container-highest py-8 text-center text-sm text-on-surface-variant font-label">
+<p>SYSTEM.OP // SCROLL_MUSEUM v2.0.4</p>
+<p class="text-xs mt-2 opacity-50">All data encrypted. Connection secure.</p>
+</footer>
+</body></html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SCROLL_MUSEUM // Mobile Artifacts</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#3d0020",
+                    "on-tertiary-container": "#fff0c0",
+                    "on-secondary-container": "#c0fff4",
+                    "secondary-container": "#004d3d",
+                    "primary-fixed-dim": "#ff80aa",
+                    "primary-container": "#b3004e",
+                    "outline": "#5a5068",
+                    "surface-container-low": "#111118",
+                    "tertiary-fixed": "#fff0c0",
+                    "surface-tint": "#ff2d78",
+                    "surface-container-high": "#1e1e30",
+                    "on-secondary": "#001a1a",
+                    "on-primary-fixed-variant": "#8c0038",
+                    "secondary": "#00ffcc",
+                    "surface-container-lowest": "#0a0a12",
+                    "on-surface-variant": "#a098b0",
+                    "secondary-fixed": "#c0fff4",
+                    "inverse-primary": "#8c0038",
+                    "surface-variant": "#1e1e30",
+                    "surface-container": "#141422",
+                    "on-surface": "#e8e0f0",
+                    "on-tertiary": "#1a1000",
+                    "tertiary": "#ffe04a",
+                    "inverse-on-surface": "#0a0a12",
+                    "tertiary-container": "#665200",
+                    "on-error": "#1a0000",
+                    "background": "#0a0a12",
+                    "surface-bright": "#1a1a2e",
+                    "on-background": "#e8e0f0",
+                    "secondary-fixed-dim": "#00e6b8",
+                    "primary": "#ff2d78",
+                    "on-primary-container": "#ffe0ec",
+                    "on-error-container": "#ffa0a0",
+                    "primary-fixed": "#ffe0ec",
+                    "on-tertiary-fixed-variant": "#665200",
+                    "inverse-surface": "#e8e0f0",
+                    "surface-dim": "#0f0f1a",
+                    "error-container": "#3d0f0f",
+                    "on-secondary-fixed-variant": "#004d4d",
+                    "tertiary-fixed-dim": "#ffe04a",
+                    "surface-container-highest": "#28283e",
+                    "error": "#ff4444",
+                    "on-primary": "#1a0010",
+                    "outline-variant": "#302840",
+                    "on-tertiary-fixed": "#1a1000",
+                    "on-secondary-fixed": "#001a1a",
+                    "surface": "#0f0f1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {},
+            "fontFamily": {
+                    "headline": [
+                            "Sora"
+                    ],
+                    "display": [
+                            "Sora"
+                    ],
+                    "body": [
+                            "Inter"
+                    ],
+                    "label": [
+                            "Space Grotesk"
+                    ]
+            },
+            "fontSize": {}
+    },
+        },
+      }
+    </script>
+<style>
+        /* Custom Utilities and Animations */
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            /* Subtle scanline effect */
+            background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, rgba(10, 10, 18, 0.5) 50%);
+            background-size: 100% 4px;
+            overflow-x: hidden;
+        }
+
+        .neon-glow-primary {
+            text-shadow: 0 0 8px theme('colors.primary');
+        }
+        
+        .neon-glow-secondary {
+            text-shadow: 0 0 8px theme('colors.secondary');
+        }
+
+        .neon-border-primary {
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+
+        .neon-border-secondary {
+            border: 1px solid rgba(0, 255, 204, 0.5);
+            box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1);
+        }
+
+        .hover-neon-button:hover {
+            box-shadow: 0 0 16px rgba(255, 45, 120, 0.4);
+            border-color: theme('colors.primary');
+        }
+
+        .specimen-card {
+            transition: all 0.3s ease;
+        }
+        
+        .specimen-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(0, 255, 204, 0.15);
+            border-color: rgba(0, 255, 204, 0.8);
+        }
+
+        /* Glitch effect for hover states */
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+
+        .hover-glitch:hover .glitch-target {
+            animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: theme('colors.primary');
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body">
+<!-- TopNavBar -->
+<nav class="bg-surface-container/80 backdrop-blur-md fixed top-0 w-full border-b border-primary/30 shadow-[0_4px_20px_rgba(255,45,120,0.1)] shadow-[inset_0_0_12px_rgba(255,45,120,0.1)] flex justify-between items-center px-8 h-20 w-full z-50">
+<!-- Brand Logo -->
+<a class="font-display font-black text-2xl text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]" href="#">
+            SCROLL_MUSEUM
+        </a>
+<!-- Navigation Links -->
+<div class="hidden md:flex items-center gap-8 font-headline font-bold uppercase tracking-widest text-sm">
+<a class="text-primary drop-shadow-[0_0_8px_currentColor] border-b-2 border-primary pb-1 active:scale-95 transition-transform hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300" href="#">
+                ARCHIVE
+            </a>
+<a class="text-on-surface-variant active:scale-95 transition-transform hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300" href="#">
+                TIMELINE
+            </a>
+<a class="text-on-surface-variant active:scale-95 transition-transform hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300" href="#">
+                CITADEL
+            </a>
+<a class="text-on-surface-variant active:scale-95 transition-transform hover:text-secondary hover:drop-shadow-[0_0_8px_#00ffcc] transition-all duration-300" href="#">
+                DECRYPT
+            </a>
+</div>
+<!-- Trailing Action & Search -->
+<div class="flex items-center gap-6">
+<!-- Search Icon (Search on right) -->
+<button aria-label="Search" class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+</button>
+<button class="hidden md:block font-label uppercase text-xs tracking-widest text-primary border border-primary/50 px-4 py-2 rounded bg-surface hover-neon-button transition-all duration-300 active:scale-95">
+                ACCESS_PORTAL
+            </button>
+<!-- Mobile Menu Toggle -->
+<button aria-label="Menu" class="md:hidden text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Layout Container -->
+<div class="flex flex-1 pt-20">
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="hidden lg:flex bg-surface-container-low/95 backdrop-blur-xl fixed left-0 top-0 h-full w-64 border-r border-secondary/20 shadow-[4px_0_24px_rgba(0,255,204,0.05)] flex flex-col h-full py-6 z-40 mt-20">
+<!-- Header -->
+<div class="px-6 mb-8 flex flex-col items-start gap-4">
+<div class="w-12 h-12 rounded-full border border-secondary/50 overflow-hidden shadow-[0_0_12px_rgba(0,255,204,0.2)] bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">memory</span>
+</div>
+<div>
+<h2 class="font-headline font-bold text-secondary text-lg">CURATOR_OS</h2>
+<p class="font-label text-on-surface-variant/60 text-xs mt-1">V.2077.A4</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 flex flex-col gap-2 font-label uppercase text-xs tracking-tighter">
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 hover:bg-secondary/10 hover:text-secondary transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+                    DASHBOARD
+                </a>
+<a class="bg-secondary-container/20 text-secondary border-l-4 border-secondary px-4 py-3 flex items-center gap-3 hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+                    RELIC_MANAGER
+                </a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 hover:bg-secondary/10 hover:text-secondary transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">analytics</span>
+                    SIGNAL_LOGS
+                </a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 hover:bg-secondary/10 hover:text-secondary transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">admin_panel_settings</span>
+                    USER_PERMITS
+                </a>
+<a class="text-on-surface-variant/60 px-4 py-3 flex items-center gap-3 hover:bg-secondary/10 hover:text-secondary transition-colors hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">terminal</span>
+                    SYSTEM_CORE
+                </a>
+</nav>
+<!-- CTA -->
+<div class="px-6 mb-6 mt-auto">
+<button class="w-full font-label text-xs uppercase tracking-widest text-primary border border-primary/30 py-2 rounded bg-surface-container hover:bg-primary/10 transition-colors">
+                    PURGE_CACHE
+                </button>
+</div>
+<!-- Footer Links -->
+<div class="flex flex-col gap-2 font-label uppercase text-xs tracking-tighter border-t border-outline-variant/10 pt-4">
+<a class="text-on-surface-variant/60 px-4 py-2 flex items-center gap-3 hover:bg-secondary/10 hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+                    SETTINGS
+                </a>
+<a class="text-on-surface-variant/60 px-4 py-2 flex items-center gap-3 hover:bg-secondary/10 hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">power_settings_new</span>
+                    LOGOUT
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-64 p-6 md:p-10 lg:p-16 flex flex-col gap-12 max-w-7xl mx-auto w-full relative">
+<!-- Atmospheric Gradient Background Element -->
+<div class="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-secondary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-outline-variant/30 pb-8">
+<div class="max-w-2xl">
+<div class="flex items-center gap-3 mb-4">
+<span class="font-label text-secondary text-sm tracking-widest uppercase border border-secondary/30 px-2 py-1 rounded bg-secondary/5">Category: Mobile</span>
+<span class="w-12 h-[1px] bg-secondary/50"></span>
+<span class="font-label text-on-surface-variant text-xs uppercase tracking-widest">Extinct OS Paradigms</span>
+</div>
+<h1 class="text-4xl md:text-5xl font-headline font-bold text-on-surface mb-4 neon-glow-primary">MOBILE ARTIFACTS</h1>
+<p class="text-on-surface-variant font-body leading-relaxed">
+                        A curated exhibition of early cellular user interfaces. These specimen-framed digital relics map the evolutionary dead-ends and foundational triumphs of mobile operating systems before the unified glass slab era.
+                    </p>
+</div>
+<!-- Display Toggles -->
+<div class="flex gap-2 font-label">
+<button aria-label="Grid View" class="p-2 bg-surface-container text-primary border border-primary/50 rounded shadow-[inset_0_0_8px_rgba(255,45,120,0.1)] active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+</button>
+<button aria-label="List View" class="p-2 bg-surface-container-low text-on-surface-variant border border-outline-variant/30 rounded hover:text-secondary hover:border-secondary/50 transition-colors active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">view_list</span>
+</button>
+</div>
+</header>
+<!-- Grid Layout for Specimens -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Specimen 01: Symbian -->
+<article class="specimen-card bg-surface-container rounded-lg border border-outline-variant/20 overflow-hidden relative group hover-glitch">
+<!-- Specimen Frame UI -->
+<div class="absolute top-0 w-full flex justify-between p-3 border-b border-outline-variant/20 bg-surface-container-highest/80 backdrop-blur z-10 font-label text-[10px] tracking-widest text-on-surface-variant uppercase">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary/80 animate-pulse"></span> ID: SYM-60.v3</span>
+<span>YEAR: 2006</span>
+</div>
+<div class="h-64 bg-surface-dim relative overflow-hidden flex items-center justify-center p-8 mt-8 border-b border-outline-variant/10">
+<div class="w-full h-full bg-cover bg-center border border-primary/20 shadow-[0_0_20px_rgba(255,45,120,0.1)] glitch-target" data-alt="A highly detailed close-up of a retro mobile phone screen displaying a rudimentary, blocky operating system interface. The screen emits a faint, cool blue and green phosphor glow against the dark, moody cyberpunk background. Intricate grid lines and pixelated icons are visible, highlighting the extinct UI paradigm. Soft, neon pink light from off-camera reflects subtly on the plastic bezel." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAiI926-niRdOk65vOah5IpGI_7dmyJx3Pn2UTaFjbQOHO7MTJ2ecTiZSor1DjGark8Ye_0xq3bAopq1LIFVu4XGTreOYTAQBSO53utvyszd-UnEuQOphGkESVIFYm0Wjols8IqG7n9NwEfYmc4Ofqu1wvwzwkO_eSE4jina7leVKBz1XjcjExLZylIAqwpEprjwpuBPeOeCgVsOPAYsAhOdNNUEGLNHkfNZUHLia7MY1q0yBwPkhA_VpfHMm1-_wv8iE_fwFRi1CHs');">
+</div>
+<!-- Overlay scanning line -->
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/10 to-transparent h-4 w-full animate-[scan_3s_ease-in-out_infinite]"></div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline font-bold text-xl text-on-surface">Symbian S60</h3>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 0;">verified</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed line-clamp-3">
+                            The dominant force of the pre-smartphone era. Characterized by deep menus, soft-key navigation, and physical D-pad reliance. A testament to tactical, non-touch interaction.
+                        </p>
+<div class="flex items-center justify-between border-t border-outline-variant/20 pt-4">
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface-variant rounded text-xs font-label text-on-surface-variant">Nokia</span>
+<span class="px-2 py-1 bg-surface-variant rounded text-xs font-label text-on-surface-variant">Non-touch</span>
+</div>
+<button class="text-secondary font-label text-xs tracking-widest hover:text-primary transition-colors flex items-center gap-1 uppercase">
+                                Inspect <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Specimen 02: PalmOS -->
+<article class="specimen-card bg-surface-container rounded-lg border border-outline-variant/20 overflow-hidden relative group hover-glitch">
+<div class="absolute top-0 w-full flex justify-between p-3 border-b border-outline-variant/20 bg-surface-container-highest/80 backdrop-blur z-10 font-label text-[10px] tracking-widest text-on-surface-variant uppercase">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary/80"></span> ID: PLM-5.4</span>
+<span>YEAR: 2002</span>
+</div>
+<div class="h-64 bg-surface-dim relative overflow-hidden flex items-center justify-center p-8 mt-8 border-b border-outline-variant/10">
+<div class="w-full h-full bg-cover bg-center border border-secondary/20 shadow-[0_0_20px_rgba(0,255,204,0.1)] glitch-target" data-alt="A vintage Personal Digital Assistant (PDA) device resting on a dark, reflective glass surface. The monochrome green screen is illuminated, showing a simple stylus-driven interface with grid icons. The surrounding environment is shadowy, with sharp accents of neon cyan and pink lighting highlighting the textured plastic casing of the relic device. It looks like a high-tech specimen in a futuristic museum." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCC70yREb6BLe5NDqr9QBcUcM936Vi_unSoBTEp3RjsCc9Ms72FDiAmvMQw82KkGq8DbPMf6swmDoxVahPQPYCrZVu5NKQhRaoNcYkVaiiPk310DFj92qRJgRl_NEEm47B4Ckoo9RL-r9KLoHMWpIRvQ3JK0QXi8MbnTVyY8OS2jps16omtI5KecfEHxg0DekgJBN4hUewpxL_rtIEGPGZ6SBY-dgn_Rht_Fh-w6c6OIXzjzSoQyL8J5aGa2QLZ-LZbDF-UtZ0rHX2v');">
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline font-bold text-xl text-on-surface">Palm OS Garnet</h3>
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 0;">warning</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed line-clamp-3">
+                            Pioneered stylus-driven, resistive touch interfaces. Famous for Graffiti handwriting recognition and a rigid, unscrollable grid of monochromatic launcher icons.
+                        </p>
+<div class="flex items-center justify-between border-t border-outline-variant/20 pt-4">
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface-variant rounded text-xs font-label text-on-surface-variant">PDA</span>
+<span class="px-2 py-1 bg-surface-variant rounded text-xs font-label text-on-surface-variant">Stylus</span>
+</div>
+<button class="text-secondary font-label text-xs tracking-widest hover:text-primary transition-colors flex items-center gap-1 uppercase">
+                                Inspect <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Specimen 03: WebOS -->
+<article class="specimen-card bg-surface-container rounded-lg border border-outline-variant/20 overflow-hidden relative group hover-glitch">
+<div class="absolute top-0 w-full flex justify-between p-3 border-b border-outline-variant/20 bg-surface-container-highest/80 backdrop-blur z-10 font-label text-[10px] tracking-widest text-on-surface-variant uppercase">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary/80"></span> ID: WOS-1.0</span>
+<span>YEAR: 2009</span>
+</div>
+<div class="h-64 bg-surface-dim relative overflow-hidden flex items-center justify-center p-8 mt-8 border-b border-outline-variant/10">
+<div class="w-full h-full bg-cover bg-center border border-secondary/20 shadow-[0_0_20px_rgba(0,255,204,0.1)] glitch-target" data-alt="An early capacitive touchscreen smartphone with a sliding keyboard, isolated against a pitch-black background. The screen displays a 'card' based multitasking interface, glowing warmly. Subtle, futuristic scan lines cross the image, and a soft, hot pink neon glow emanates from beneath the device, emphasizing its status as an archived piece of technology history." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDohmjpDOEqwb9KEYEuxwB0_2DH8kyZ76bX64gehv8Jfa7O2Fh0Wm99h9AS15SLeeU7jiEUgppoA1JcMKYzSb5kKCCcwY4b_zt0FIhLvn2KAotv0UbLQIWUEBWI1muYJtj4kKpJIVgjZWr6yaRWjjUOuAnjwskuf-mdaQ2J9n38TMis1QO5M9rnejjuYlH2KgcYUk2YDTkdtZC3wIQJlGOlId1BmprfrjMjRlkw4OI-zSkFqnD1tL0GSnSiqx8JjqAFJurfp16oa2kT');">
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline font-bold text-xl text-on-surface">Palm webOS</h3>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 0;">verified</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed line-clamp-3">
+                            A tragic leap forward. Introduced the 'card' metaphor for multitasking, gesture areas below the screen, and over-the-air synergy. Too far ahead of its hardware.
+                        </p>
+<div class="flex items-center justify-between border-t border-outline-variant/20 pt-4">
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface-variant rounded text-xs font-label text-on-surface-variant">Gestures</span>
+<span class="px-2 py-1 bg-surface-variant rounded text-xs font-label text-on-surface-variant">Cards</span>
+</div>
+<button class="text-secondary font-label text-xs tracking-widest hover:text-primary transition-colors flex items-center gap-1 uppercase">
+                                Inspect <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-8 border-t border-outline-variant/10 flex flex-col items-center gap-4 w-full mt-auto relative z-50">
+<div class="flex gap-6 font-label text-[10px] tracking-widest uppercase opacity-50">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                PROTOCOLS
+            </a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                ENCRYPTION_KEY
+            </a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+                SUPPORT
+            </a>
+</div>
+<p class="font-label text-[10px] tracking-widest uppercase opacity-50 text-on-surface-variant text-center">
+            © 2077 NEON_TOKYO_ARCHIVE // ALL RIGHTS RESERVED
+        </p>
+</footer>
+<style>
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(600%); }
+        }
+    </style>
+</body></html>

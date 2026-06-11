@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Scroll Museum | Main Gallery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom Neon Glows */
+        .neon-border {
+            box-shadow: inset 0 0 10px rgba(0, 219, 233, 0.2), 0 0 5px rgba(0, 219, 233, 0.1);
+        }
+        
+        .neon-text-glow {
+            text-shadow: 0 0 8px rgba(0, 219, 233, 0.6);
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, rgba(31, 31, 37, 0.7) 0%, rgba(14, 14, 19, 0.9) 100%);
+            backdrop-filter: blur(12px);
+        }
+
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .scanline-effect::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 219, 233, 0.05) 50%, transparent);
+            animation: scanline 4s linear infinite;
+            pointer-events: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#00dbe9",
+                        "on-tertiary-container": "#7213ff",
+                        "surface-bright": "#39383e",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#b9cacb",
+                        "primary": "#dbfcff",
+                        "on-surface": "#e4e1e9",
+                        "on-tertiary-fixed": "#23005b",
+                        "error-container": "#93000a",
+                        "primary-container": "#00f0ff",
+                        "on-tertiary": "#3c0090",
+                        "tertiary-container": "#e1d2ff",
+                        "surface": "#131318",
+                        "on-secondary-fixed": "#3a0033",
+                        "secondary-fixed": "#ffd7f0",
+                        "on-secondary": "#5e0053",
+                        "surface-container-high": "#2a292f",
+                        "surface-container-lowest": "#0e0e13",
+                        "surface-container-highest": "#35343a",
+                        "surface-variant": "#35343a",
+                        "tertiary": "#faf3ff",
+                        "outline-variant": "#3b494b",
+                        "on-primary": "#00363a",
+                        "surface-container": "#1f1f25",
+                        "on-secondary-fixed-variant": "#840076",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-background": "#e4e1e9",
+                        "on-primary-container": "#006970",
+                        "surface-dim": "#131318",
+                        "surface-container-low": "#1b1b20",
+                        "on-secondary-container": "#520049",
+                        "secondary-container": "#ff24e4",
+                        "tertiary-fixed-dim": "#d1bcff",
+                        "on-primary-fixed": "#002022",
+                        "secondary": "#fface8",
+                        "tertiary-fixed": "#e9ddff",
+                        "background": "#131318",
+                        "outline": "#849495",
+                        "on-tertiary-fixed-variant": "#5700c9",
+                        "inverse-surface": "#e4e1e9",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#fface8",
+                        "primary-fixed-dim": "#00dbe9",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#303036",
+                        "primary-fixed": "#7df4ff",
+                        "inverse-primary": "#006970"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "margin-mobile": "20px",
+                        "gutter-mobile": "12px",
+                        "stack-sm": "8px",
+                        "touch-target-min": "48px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Sora"],
+                        "headline-lg": ["Sora"],
+                        "body-lg": ["Sora"],
+                        "display-lg": ["Sora"],
+                        "label-sm": ["Sora"],
+                        "body-md": ["Sora"],
+                        "headline-lg-mobile": ["Sora"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg": ["44px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/40 backdrop-blur-xl border-b border-primary/20 flex items-center justify-between px-margin-mobile h-touch-target-min">
+<button class="text-primary hover:text-primary-container transition-colors active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile tracking-tighter text-primary drop-shadow-[0_0_8px_rgba(0,219,233,0.8)]">SCROLL MUSEUM</h1>
+<button class="text-primary hover:text-primary-container transition-colors active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</header>
+<main class="pt-[64px] pb-[80px] px-margin-mobile">
+<!-- Header Section -->
+<section class="py-stack-lg">
+<div class="flex items-baseline justify-between mb-stack-sm">
+<h2 class="font-headline-md text-headline-md-mobile text-primary-fixed-dim">Main Gallery</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant opacity-60">DIST. 011</span>
+</div>
+<p class="text-on-surface-variant font-body-md opacity-80 leading-relaxed">
+                Exploring the digital remnants of Neon-Tokyo. A curated vertical archive of the city's architectural and cybernetic milestones.
+            </p>
+</section>
+<!-- Category Filter (Horizontal Scroll Chips) -->
+<div class="flex gap-gutter-mobile overflow-x-auto no-scrollbar pb-stack-md -mx-margin-mobile px-margin-mobile">
+<button class="flex-shrink-0 px-stack-md py-2 rounded-full bg-primary-container/20 text-primary border border-primary/40 font-label-sm text-label-sm">ALL EXHIBITS</button>
+<button class="flex-shrink-0 px-stack-md py-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/30 font-label-sm text-label-sm">ARCHITECTURAL</button>
+<button class="flex-shrink-0 px-stack-md py-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/30 font-label-sm text-label-sm">CYBERNETICS</button>
+<button class="flex-shrink-0 px-stack-md py-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/30 font-label-sm text-label-sm">DATAFORM</button>
+</div>
+<!-- High-Density Vertical Scroll -->
+<div class="grid grid-cols-1 gap-stack-lg mt-stack-md">
+<!-- Exhibit Card 1 -->
+<article class="glass-card rounded-xl border border-primary/20 overflow-hidden active:scale-[0.98] transition-all duration-300">
+<div class="relative h-64 w-full scanline-effect">
+<img alt="The Genesis Node" class="w-full h-full object-cover" data-alt="A highly detailed close-up of a futuristic cybernetic core glowing with electric cyan neon light. Complex circuit patterns and glowing data streams flow through translucent glass-like structures. The atmosphere is dark and immersive, characteristic of a high-tech Neon-Tokyo laboratory at night. Deep blue and cyan color palette with intense luminous highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtsARgZTgjie3S2nyiXNupMVtI_3LKnNr5NilTv6yVRTm0RSTqXJaE25ds0LMNRr90ltG4WyzRgoy-6nKZUchIlewMkycE96U-aKUXgiiEhRXqhgIkeXFtgGeX8vyYP5NNNWiGsYCGTLHyEGTLFc6vcb09pebMKXDQBlLF-l8PZMeDacfjxBLE0muQahohpU6E7hBNgsYKHjNqKXE-_viruqUaIE89O7KobMHC2TeXCH_n--8BUYpXzTMdczD9icBwpcoVi5a9F4wv"/>
+<div class="absolute top-4 right-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded-full border border-primary/30">
+<span class="font-label-sm text-label-sm text-primary">LVL 4</span>
+</div>
+</div>
+<div class="p-stack-md">
+<div class="flex gap-2 mb-2">
+<span class="font-label-sm text-[10px] uppercase tracking-widest text-secondary border border-secondary/30 px-2 py-0.5 rounded">Core-Tech</span>
+<span class="font-label-sm text-[10px] uppercase tracking-widest text-on-surface-variant opacity-60 px-2 py-0.5 border border-outline-variant/30 rounded">Year 2077</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary neon-text-glow mb-1">The Genesis Node</h3>
+<p class="text-on-surface-variant text-label-sm mb-4 line-clamp-2">The central processing unit that birthed the city's autonomous infrastructure grid.</p>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+<span class="font-label-sm text-label-sm">12.4k</span>
+</div>
+<button class="bg-primary text-on-primary font-label-sm text-label-sm px-stack-md py-2 rounded-lg font-bold active:bg-primary-fixed">VIEW ARCHIVE</button>
+</div>
+</div>
+</article>
+<!-- Exhibit Card 2 -->
+<article class="glass-card rounded-xl border border-primary/10 overflow-hidden active:scale-[0.98] transition-all duration-300">
+<div class="relative h-64 w-full">
+<img alt="Retro-Link Terminal" class="w-full h-full object-cover opacity-80" data-alt="A macro shot of a retro-futuristic computer terminal with glowing green mechanical keys and a CRT monitor displaying cryptic code. The background is a dark, cluttered workshop in Neo-Tokyo, lit by dim magenta and cyan ambient light. The scene is rich with textures like worn metal and glass reflections, creating a nostalgic yet advanced cyberpunk mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqoDe86qvfNOZpkOVIn_d07JPYD_TwxXCaVPqxvsftmVQeYjghfPQI8lOScNaTWmMGmT211Yd1wSlbUMtXdZxuK9HGvwHHuyJpmzVzYammF1IPlblpkz0Tb06bzNhygbCN4qIky7WfUodtfePXefFugZxK-_nZjgq2Rf8t4glZPxc-x2N6l-16au7_ysK51wGaBQMM0CodV8mk9R2ec8mwyTBSDIcKKxr3P8btRjlhXXejkqXrmE-tKaV31JxNVFQZjf04kQO55TZF"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<h3 class="font-headline-md text-headline-md text-white drop-shadow-lg">Retro-Link Terminal</h3>
+</div>
+</div>
+<div class="p-stack-md border-t border-primary/10">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">System Prototype X-1</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Verified Artifact</p>
+</div>
+</div>
+<div class="flex gap-2">
+<span class="font-label-sm text-[10px] bg-secondary-container/20 text-secondary-container px-2 py-1 rounded">HARDWARE</span>
+<span class="font-label-sm text-[10px] bg-tertiary-container/20 text-tertiary-container px-2 py-1 rounded">VINTAGE</span>
+</div>
+</div>
+</article>
+<!-- Exhibit Card 3 (Featured/Full Width Image) -->
+<article class="relative rounded-xl border border-secondary/30 overflow-hidden h-[400px] flex flex-col justify-end p-margin-mobile">
+<img alt="Skyline Citadel" class="absolute inset-0 w-full h-full object-cover z-0 brightness-75" data-alt="A breathtaking wide shot of a massive futuristic skyscraper known as the Skyline Citadel in the heart of a neon-drenched metropolis. The building is covered in glowing advertisements and vertical gardens, reaching into a hazy, purple-hued night sky. Vibrant streaks of flying vehicles move through the air, creating light trails of pink and cyan. The visual style is cinematic and grand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCeZgu4X-9WmWBSRUD6vvTmh2n_NnEtumy5zCa-Ok_wYO_T5i5Owwf-KO89-LCKvTCClDQb660zqygDKPrX825BRtlpU62tK3kvAvY3xwsTKa3gMxelwFPngsl4uOFl2KZawdet3LhkU2mMIMw92swyW8XF0m6B0rOo3V1_h-UdCthCzQLLLZ1IlfQrdjDt49DaXABzSNnw1pEGlqBk6Tek4YckcVXTbaze8osc8oXInGTbYmtlZZm-D8y1AhxTTabYJkJCH1WefWy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent z-10"></div>
+<div class="relative z-20">
+<span class="font-label-sm text-label-sm text-secondary bg-black/50 backdrop-blur-sm px-2 py-1 rounded mb-2 inline-block">MUSEUM CHOICE</span>
+<h3 class="font-display-lg text-headline-lg-mobile text-white leading-none mb-2">SKYLINE CITADEL</h3>
+<p class="text-on-surface-variant text-body-md mb-4 opacity-90">The last remaining megastructure of the original Shinjuku sector.</p>
+<div class="flex gap-stack-md">
+<button class="flex-1 bg-secondary text-on-secondary font-bold py-3 rounded-lg active:scale-95 transition-transform">EXPLORE LEVEL</button>
+<button class="w-12 h-12 flex items-center justify-center border border-white/20 bg-white/10 backdrop-blur-md rounded-lg text-white">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Exhibit Card 4 (Small Grid Item) -->
+<article class="glass-card rounded-xl border border-primary/20 overflow-hidden flex">
+<div class="w-1/3 h-full min-h-[120px]">
+<img alt="Neural Interface" class="w-full h-full object-cover" data-alt="A close-up of a delicate neural interface chip with gold filament connectors and glowing micro-LEDs in shades of violet and cyan. The chip rests on a dark carbon fiber surface, catching light from nearby neon sources. The aesthetic is clean, technical, and high-contrast, symbolizing advanced human-machine integration in a futuristic setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkmfkdHYWNJ4vWdnu_gEcM12KQSecnf0ln7myIX8kS3Wty1SJi4JIcj-oIS9zrKqEwzWe5cJnym0lYUOgkgQO4l0tuYqt9-FbHu9gwJb-XHWk1MvhsxhCwsEHzCGvgW8aCj0lfp5cTqC9BwxL-xxa29BdWXiO6a-Ikss1w69cOy-x2-VkOu3jAixCJj9tca6FN8tiFWhWYqHYBGrtO1oDxFW_paQHyqYHyxlCZ_FreAfWft_DltFO06_Jhm3HNbq5DoTumR-owQpPw"/>
+</div>
+<div class="w-2/3 p-stack-md flex flex-col justify-center">
+<h4 class="font-headline-md text-body-lg text-primary mb-1">Neural Link V3</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60 uppercase mb-2">Metadata Archive #882</p>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+<span class="text-[10px] text-error font-bold">REDACTED INFO</span>
+</div>
+</div>
+</article>
+</div>
+<!-- Footer -->
+<footer class="w-full py-stack-lg mb-16 border-t border-outline-variant/30 flex flex-col items-center gap-stack-md px-margin-mobile text-center">
+<h2 class="text-secondary font-headline-md text-headline-md tracking-widest opacity-40">SCROLL</h2>
+<nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">Metadata Protocol</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">API</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">Neural Link</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary-fixed-dim transition-colors" href="#">Support</a>
+</nav>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">© 2077 NEON-TOKYO ARCHIVE DIST.</p>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/60 backdrop-blur-2xl border-t border-primary/30 shadow-[0_-4px_20px_rgba(0,219,233,0.15)] flex justify-around items-center h-16 pb-safe">
+<!-- Archive (Active) -->
+<a class="flex flex-col items-center justify-center text-primary drop-shadow-[0_0_5px_#00dbe9] hover:opacity-100 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+<span class="font-label-sm text-label-sm">Archive</span>
+</a>
+<!-- Timeline -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="timeline">timeline</span>
+<span class="font-label-sm text-label-sm">Timeline</span>
+</a>
+<!-- Citadel -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="fort">fort</span>
+<span class="font-label-sm text-label-sm">Citadel</span>
+</a>
+<!-- Decrypt -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="enhanced_encryption">enhanced_encryption</span>
+<span class="font-label-sm text-label-sm">Decrypt</span>
+</a>
+<!-- Curator -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-label-sm text-label-sm">Curator</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for cards
+        document.querySelectorAll('article').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.style.borderColor = 'rgba(0, 219, 233, 0.6)';
+                card.style.boxShadow = '0 0 20px rgba(0, 219, 233, 0.15)';
+            });
+            card.addEventListener('touchend', () => {
+                card.style.borderColor = '';
+                card.style.boxShadow = '';
+            });
+        });
+
+        // Floating action bubble logic (Contextual: Suppress on Detail pages, but here it acts as a "Fast Travel" to Top)
+        const fab = document.createElement('button');
+        fab.innerHTML = '<span class="material-symbols-outlined">arrow_upward</span>';
+        fab.className = "fixed bottom-24 right-6 w-12 h-12 bg-primary text-on-primary rounded-full shadow-lg z-40 flex items-center justify-center transition-all duration-300 scale-0 opacity-0";
+        document.body.appendChild(fab);
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                fab.classList.remove('scale-0', 'opacity-0');
+                fab.classList.add('scale-100', 'opacity-100');
+            } else {
+                fab.classList.add('scale-0', 'opacity-0');
+                fab.classList.remove('scale-100', 'opacity-100');
+            }
+        });
+
+        fab.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body></html>

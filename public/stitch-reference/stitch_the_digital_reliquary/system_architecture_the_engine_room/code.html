@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scroll Museum - System Architecture</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Sora (Headline), Inter (Body), Space Grotesk (Label/Mono) -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Sora:wght@400;600;700;800&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from Design System -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#001a1a",
+                    "surface-variant": "#1e1e30",
+                    "tertiary-fixed-dim": "#ffe04a",
+                    "surface-container-low": "#111118",
+                    "surface-container-lowest": "#0a0a12",
+                    "surface-bright": "#1a1a2e",
+                    "secondary-container": "#004d3d",
+                    "on-tertiary": "#1a1000",
+                    "on-error": "#1a0000",
+                    "on-primary-fixed-variant": "#8c0038",
+                    "tertiary-fixed": "#fff0c0",
+                    "tertiary-container": "#665200",
+                    "on-background": "#e8e0f0",
+                    "tertiary": "#ffe04a",
+                    "error-container": "#3d0f0f",
+                    "surface-container": "#141422",
+                    "on-primary": "#1a0010",
+                    "on-secondary-container": "#c0fff4",
+                    "inverse-on-surface": "#0a0a12",
+                    "error": "#ff4444",
+                    "on-tertiary-fixed": "#1a1000",
+                    "on-secondary": "#001a1a",
+                    "primary": "#ff2d78",
+                    "outline": "#5a5068",
+                    "inverse-primary": "#8c0038",
+                    "primary-fixed-dim": "#ff80aa",
+                    "surface-container-high": "#1e1e30",
+                    "surface": "#0f0f1a",
+                    "inverse-surface": "#e8e0f0",
+                    "primary-container": "#b3004e",
+                    "background": "#0a0a12",
+                    "secondary-fixed-dim": "#00e6b8",
+                    "surface-container-highest": "#28283e",
+                    "outline-variant": "#302840",
+                    "on-primary-container": "#ffe0ec",
+                    "on-surface-variant": "#a098b0",
+                    "on-surface": "#e8e0f0",
+                    "surface-tint": "#ff2d78",
+                    "on-tertiary-fixed-variant": "#665200",
+                    "secondary-fixed": "#c0fff4",
+                    "secondary": "#00ffcc",
+                    "on-tertiary-container": "#fff0c0",
+                    "primary-fixed": "#ffe0ec",
+                    "on-secondary-fixed-variant": "#004d4d",
+                    "on-primary-fixed": "#3d0020",
+                    "on-error-container": "#ffa0a0",
+                    "surface-dim": "#0f0f1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Sora", "sans-serif"],
+                    "display": ["Sora", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Space Grotesk", "monospace"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Neon Glow Effects (Core Pattern) */
+        .neon-text-primary { text-shadow: 0 0 8px currentColor; }
+        .neon-text-secondary { text-shadow: 0 0 8px currentColor; }
+        .neon-text-tertiary { text-shadow: 0 0 8px currentColor; }
+        
+        .neon-btn:hover { box-shadow: 0 0 16px rgba(255, 45, 120, 0.4); }
+        
+        .neon-border {
+            border: 1px solid rgba(255, 45, 120, 0.5);
+            box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1);
+        }
+        
+        /* Moving Grid Background (Subtle) */
+        .bg-grid-animation {
+            background-image: 
+                linear-gradient(to right, rgba(90, 80, 104, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(90, 80, 104, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(40px); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen overflow-x-hidden selection:bg-primary/30 selection:text-primary relative">
+<!-- Subtle Moving Grid Background -->
+<div class="fixed inset-0 pointer-events-none z-0">
+<div class="absolute inset-0 bg-grid-animation h-[200%] w-full -top-[100%]"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-background/80 to-background z-10"></div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 hidden md:flex justify-between items-center h-16 px-8 transition-all duration-300 ease-in-out focus-within:ring-1 focus-within:ring-secondary/50">
+<div class="hidden">Scroll Museum</div>
+<!-- Search (on_left logic) -->
+<div class="flex items-center bg-surface-container-high rounded border border-outline-variant/50 focus-within:border-secondary/50 focus-within:shadow-[0_0_8px_rgba(0,255,204,0.2)] transition-all overflow-hidden w-64 h-10">
+<span class="material-symbols-outlined text-on-surface-variant ml-3 text-sm">search</span>
+<input class="w-full bg-transparent border-none text-on-surface text-sm font-body focus:ring-0 placeholder:text-on-surface-variant/50 h-full py-0" placeholder="Search systems..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary transition-all flex items-center justify-center h-10 w-10 rounded hover:bg-surface-variant/50 group">
+<span class="material-symbols-outlined group-hover:neon-text-secondary">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-all flex items-center justify-center h-10 w-10 rounded hover:bg-surface-variant/50 group">
+<span class="material-symbols-outlined group-hover:neon-text-secondary">account_circle</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low border-r border-outline-variant/30 shadow-[inset_0_0_12px_rgba(255,45,120,0.05)] h-screen w-64 fixed left-0 top-0 hidden md:flex flex-col py-6 z-50">
+<!-- Brand / Header -->
+<div class="px-6 mb-8 flex flex-col gap-2">
+<h1 class="text-xl font-headline font-bold tracking-wider text-primary drop-shadow-[0_0_8px_rgba(255,45,120,0.8)]">Scroll Museum</h1>
+<p class="text-xs font-label text-on-surface-variant uppercase tracking-widest">Curator Portal</p>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-2 mt-4">
+<!-- Settings is active based on context (System Architecture) -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label text-sm tracking-wide">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined">museum</span>
+<span class="font-label text-sm tracking-wide">Exhibits</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined">collections_bookmark</span>
+<span class="font-label text-sm tracking-wide">Collections</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-variant/50 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label text-sm tracking-wide">Guestbook</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 border-r-2 border-primary shadow-[0_0_15px_rgba(255,45,120,0.3)] transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label text-sm tracking-wide font-bold neon-text-primary">Settings</span>
+</a>
+</div>
+<!-- CTA -->
+<div class="px-4 mt-auto">
+<button class="w-full py-3 bg-surface-container-high border border-primary/50 text-primary font-label text-sm tracking-wider uppercase flex justify-center items-center gap-2 neon-btn transition-all duration-300 shadow-[inset_0_0_12px_rgba(255,45,120,0.1)]">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Exhibit
+            </button>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="relative z-20 md:ml-64 pt-20 px-4 md:px-8 pb-12 min-h-screen">
+<!-- Page Header -->
+<div class="mb-12">
+<h2 class="font-headline font-bold text-4xl md:text-5xl text-on-background mb-3 tracking-tight">
+                System Architecture
+                <span class="text-secondary neon-text-secondary text-2xl md:text-3xl block mt-2 opacity-80">v2.4 "Electric Nightscape"</span>
+</h2>
+<p class="font-body text-on-surface-variant max-w-2xl leading-relaxed">
+                Overview of the underlying infrastructure powering the volumetric rendering and distributed neural-storage layer for historical archives.
+            </p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-min">
+<!-- Primary Diagram Canvas (Large Area) -->
+<div class="md:col-span-8 md:row-span-2 bg-surface-container/60 backdrop-blur-md rounded-lg neon-border overflow-hidden relative min-h-[500px] flex flex-col p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline font-bold text-xl text-primary neon-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">schema</span>
+                        Storage &amp; Render Pipeline
+                    </h3>
+<div class="font-label text-xs text-secondary/70 tracking-widest bg-secondary/10 px-3 py-1 rounded border border-secondary/20">LIVE_TELEMETRY_ACTIVE</div>
+</div>
+<!-- Abstract Technical Diagram (CSS/HTML Based) -->
+<div class="flex-1 relative w-full h-full flex items-center justify-center p-4 border border-outline-variant/30 rounded bg-surface-container-lowest/50">
+<!-- Nodes Layer -->
+<div class="absolute inset-0 flex justify-around items-center opacity-80">
+<!-- Node 1 -->
+<div class="flex flex-col items-center gap-2 z-10 group">
+<div class="w-16 h-16 rounded border-2 border-secondary/60 bg-surface flex items-center justify-center shadow-[0_0_15px_rgba(0,255,204,0.1)] group-hover:shadow-[0_0_20px_rgba(0,255,204,0.4)] transition-all">
+<span class="material-symbols-outlined text-secondary">memory</span>
+</div>
+<span class="font-label text-xs text-on-surface-variant">NODE_ALPHA</span>
+</div>
+<!-- Connectors -->
+<div class="w-32 h-px bg-gradient-to-r from-secondary/50 via-primary/50 to-secondary/50 relative">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-surface-container border border-primary/50 flex items-center justify-center z-10">
+<div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(255,45,120,0.8)]"></div>
+</div>
+</div>
+<!-- Central Engine -->
+<div class="flex flex-col items-center gap-3 z-10 group relative">
+<div class="w-24 h-24 rounded-full border-2 border-primary bg-surface-container-low flex items-center justify-center shadow-[0_0_30px_rgba(255,45,120,0.2)] group-hover:shadow-[0_0_40px_rgba(255,45,120,0.5)] transition-all relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/10 animate-ping opacity-20"></div>
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<span class="font-label text-sm text-primary neon-text-primary font-bold">NIGHTSCAPE_CORE</span>
+</div>
+<!-- Connectors -->
+<div class="w-32 h-px bg-gradient-to-r from-primary/50 via-secondary/50 to-secondary/50 relative"></div>
+<!-- Render Output -->
+<div class="flex flex-col items-center gap-2 z-10 group">
+<div class="w-16 h-16 rounded border-2 border-secondary/60 bg-surface flex items-center justify-center shadow-[0_0_15px_rgba(0,255,204,0.1)] group-hover:shadow-[0_0_20px_rgba(0,255,204,0.4)] transition-all">
+<span class="material-symbols-outlined text-secondary">view_in_ar</span>
+</div>
+<span class="font-label text-xs text-on-surface-variant">WEBGL_OUT</span>
+</div>
+</div>
+<!-- Monospaced Annotations Overlay -->
+<div class="absolute bottom-4 left-4 font-label text-xs text-tertiary/80 flex flex-col gap-1">
+<p>&gt; init.sequence.start()</p>
+<p>&gt; neural_cache: synchronized [12.4ms]</p>
+<p>&gt; volumetric_pass: optimal</p>
+</div>
+</div>
+</div>
+<!-- Stats/Metrics (Side) -->
+<div class="md:col-span-4 bg-surface-container/40 rounded-lg border border-outline-variant/20 p-5 flex flex-col gap-4">
+<h3 class="font-headline font-bold text-lg text-on-surface">Engine Metrics</h3>
+<div class="bg-surface-container-lowest/80 p-4 rounded border-l-2 border-secondary">
+<p class="font-label text-xs text-on-surface-variant mb-1 uppercase tracking-wider">Frame Latency</p>
+<div class="flex items-end gap-2">
+<span class="font-headline text-3xl text-secondary neon-text-secondary">4.2</span>
+<span class="font-label text-sm text-on-surface-variant pb-1">ms</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest/80 p-4 rounded border-l-2 border-primary">
+<p class="font-label text-xs text-on-surface-variant mb-1 uppercase tracking-wider">Active Nodes</p>
+<div class="flex items-end gap-2">
+<span class="font-headline text-3xl text-primary neon-text-primary">128</span>
+<span class="font-label text-sm text-on-surface-variant pb-1">/ 256</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest/80 p-4 rounded border-l-2 border-tertiary">
+<p class="font-label text-xs text-on-surface-variant mb-1 uppercase tracking-wider">Cache Hit Rate</p>
+<div class="flex items-end gap-2">
+<span class="font-headline text-3xl text-tertiary neon-text-tertiary">98.5</span>
+<span class="font-label text-sm text-on-surface-variant pb-1">%</span>
+</div>
+</div>
+</div>
+<!-- Log Terminal (Bottom) -->
+<div class="md:col-span-12 bg-[#050508] rounded-lg border border-outline-variant/30 p-4 font-label text-sm overflow-hidden h-48 relative">
+<div class="absolute top-0 left-0 w-full h-8 bg-surface-container-highest flex items-center px-4 border-b border-outline-variant/50">
+<span class="text-xs text-on-surface-variant uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">terminal</span> system.log
+                    </span>
+</div>
+<div class="mt-8 flex flex-col gap-1 text-on-surface-variant/80">
+<p><span class="text-secondary/70">[14:32:01]</span> SYS_START: Establishing connection to Nightscape Core...</p>
+<p><span class="text-secondary/70">[14:32:02]</span> INFO: Neural cache warming up. Allocating 4096MB.</p>
+<p><span class="text-tertiary/70">[14:32:03]</span> WARN: Sub-optimal routing detected on Node_Delta. Rerouting...</p>
+<p><span class="text-secondary/70">[14:32:05]</span> INFO: WebGL context initialized. Shaders compiled successfully.</p>
+<p class="text-primary animate-pulse">&gt; Ready for rendering requests_</p>
+</div>
+</div>
+</div>
+</main>
+</body></html>
